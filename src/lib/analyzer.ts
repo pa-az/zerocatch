@@ -114,6 +114,14 @@ async function callGemini(options: GeminiCallOptions): Promise<string> {
   const apiKey = process.env.GEMINI_API_KEY;
   const tools = options.useGoogleSearch ? [{ google_search: {} }] : undefined;
 
+  const generationConfig: Record<string, unknown> = {
+    temperature: 0.1,
+    responseMimeType: options.useGoogleSearch ? "text/plain" : "application/json",
+  };
+  if (!apiKey) {
+    generationConfig.thinkingConfig = { thinkingLevel: "LOW" };
+  }
+
   const body: Record<string, unknown> = {
     contents: [
       {
@@ -121,11 +129,7 @@ async function callGemini(options: GeminiCallOptions): Promise<string> {
         parts: [{ text: options.prompt }],
       },
     ],
-    generationConfig: {
-      temperature: 0.1,
-      responseMimeType: options.useGoogleSearch ? "text/plain" : "application/json",
-      thinkingConfig: { thinkingLevel: "LOW" },
-    },
+    generationConfig,
   };
   if (tools) {
     body.tools = tools;
@@ -137,7 +141,7 @@ async function callGemini(options: GeminiCallOptions): Promise<string> {
   };
 
   if (apiKey) {
-    const model = process.env.GEMINI_API_MODEL || "gemini-2.5-flash";
+    const model = process.env.GEMINI_API_MODEL || "gemini-3.5-flash-lite";
     endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${encodeURIComponent(apiKey)}`;
   } else {
     const token = await getGcloudAccessToken();
