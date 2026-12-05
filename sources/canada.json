@@ -1,0 +1,92 @@
+[
+  {
+    "id": "cibc-smart",
+    "slug": "cibc-smart-account-cash",
+    "institution": "CIBC",
+    "institutionColor": "#c41f3e",
+    "category": "chequing",
+    "promoUrl": "https://www.cibc.com/en/special-offers/smart-cash-offer.html",
+    "searchHint": "CIBC Smart Account cash offer Canada terms monthly fee waiver clawback"
+  },
+  {
+    "id": "simplii-chequing",
+    "slug": "simplii-no-fee-chequing",
+    "institution": "Simplii Financial",
+    "institutionColor": "#d9272e",
+    "category": "chequing",
+    "promoUrl": "https://www.simplii.com/en/bank-accounts/no-fee-chequing.html",
+    "searchHint": "Simplii Financial No Fee Chequing Account cash bonus offer Canada terms direct deposit"
+  },
+  {
+    "id": "tangerine-chequing",
+    "slug": "tangerine-no-fee-chequing",
+    "institution": "Tangerine",
+    "institutionColor": "#ea7024",
+    "category": "chequing",
+    "promoUrl": "https://www.tangerine.ca/en/personal/spend/chequing-account",
+    "searchHint": "Tangerine No-Fee Daily Chequing Account payroll cash bonus Canada terms"
+  },
+  {
+    "id": "td-chequing",
+    "slug": "td-unlimited-chequing-cash",
+    "institution": "TD Canada Trust",
+    "institutionColor": "#008a00",
+    "category": "chequing",
+    "promoUrl": "https://www.td.com/ca/en/personal-banking/products/bank-accounts/chequing-accounts/unlimited-chequing-account",
+    "searchHint": "TD Unlimited Chequing Account cash bonus offer Canada terms expiry monthly fee waiver"
+  },
+  {
+    "id": "bmo-performance",
+    "slug": "bmo-performance-chequing",
+    "institution": "BMO",
+    "institutionColor": "#0075be",
+    "category": "bundle",
+    "promoUrl": "https://www.bmo.com/main/personal/bank-accounts/new-bank-account-offers-and-promotions/",
+    "searchHint": "BMO Everyday Banking cash bonus offer Performance Chequing Canada terms"
+  },
+  {
+    "id": "scotiabank-preferred",
+    "slug": "scotiabank-preferred-package",
+    "institution": "Scotiabank",
+    "institutionColor": "#ec111a",
+    "category": "bundle",
+    "promoUrl": "https://www.scotiabank.com/ca/en/personal/bank-accounts/chequing-accounts.html",
+    "searchHint": "Scotiabank Preferred Package chequing cash bonus bundle Canada terms direct deposit"
+  },
+  {
+    "id": "rbc-signature",
+    "slug": "rbc-signature-no-limit",
+    "institution": "RBC Royal Bank",
+    "institutionColor": "#0051a5",
+    "category": "chequing",
+    "promoUrl": "https://www.rbcroyalbank.com/dms/pba/open-an-account/offer-n-or.html",
+    "searchHint": "RBC Signature No Limit Banking chequing cash bonus offer Canada terms"
+  },
+  {
+    "id": "wealthsimple-match",
+    "slug": "wealthsimple-1-percent-match",
+    "institution": "Wealthsimple",
+    "institutionColor": "#32302f",
+    "category": "brokerage",
+    "promoUrl": "https://www.wealthsimple.com/en-ca/match-offer",
+    "searchHint": "Wealthsimple 1% match transfer promotion Canada minimum 25000 holding period terms"
+  },
+  {
+    "id": "questrade-transfer",
+    "slug": "questrade-transfer-cashback",
+    "institution": "Questrade",
+    "institutionColor": "#1d8348",
+    "category": "brokerage",
+    "promoUrl": "https://www.questrade.com/about-us/programs-promotions",
+    "searchHint": "Questrade Canada deposit transfer cash back promotion terms fee rebate"
+  },
+  {
+    "id": "eqbank-personal",
+    "slug": "eqbank-personal-direct-deposit",
+    "institution": "EQ Bank",
+    "institutionColor": "#c99700",
+    "category": "savings",
+    "promoUrl": "https://www.eqbank.ca/personal-banking/personal-account",
+    "searchHint": "EQ Bank Personal Account direct deposit bonus interest rate promotion Canada terms"
+  }
+]
