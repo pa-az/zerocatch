@@ -3,100 +3,100 @@
     "sourceId": "cibc-smart",
     "institution": "CIBC",
     "url": "https://www.cibc.com/en/special-offers/smart-cash-offer.html",
-    "checkedAt": "2026-12-05T22:56:59.416Z",
-    "status": "updated",
+    "checkedAt": "2026-12-05T23:45:05.471Z",
+    "status": "unchanged",
     "httpStatus": 200,
     "contentHash": "7e449e20bb56f9cc",
-    "note": "Fetched live promo HTML and extracted terms."
+    "note": "Page text hash unchanged since last scan."
   },
   {
     "sourceId": "simplii-chequing",
     "institution": "Simplii Financial",
     "url": "https://www.simplii.com/en/bank-accounts/no-fee-chequing.html",
-    "checkedAt": "2026-12-05T22:56:58.027Z",
-    "status": "updated",
+    "checkedAt": "2026-12-05T23:45:05.544Z",
+    "status": "unchanged",
     "httpStatus": 200,
     "contentHash": "457280f05e7f088a",
-    "note": "Fetched live promo HTML and extracted terms."
+    "note": "Page text hash unchanged since last scan."
   },
   {
     "sourceId": "tangerine-chequing",
     "institution": "Tangerine",
     "url": "https://www.tangerine.ca/en/personal/spend/chequing-account",
-    "checkedAt": "2026-12-05T22:58:51.394Z",
-    "status": "fallback_search",
+    "checkedAt": "2026-12-05T23:45:07.521Z",
+    "status": "updated",
     "httpStatus": 200,
     "contentHash": "974a2f4d60bbf36f",
-    "note": "Direct page timed out; verified via Google Search grounding."
+    "note": "Fetched live promo HTML and extracted terms."
   },
   {
     "sourceId": "td-chequing",
     "institution": "TD Canada Trust",
     "url": "https://www.td.com/ca/en/personal-banking/products/bank-accounts/chequing-accounts/unlimited-chequing-account",
-    "checkedAt": "2026-12-05T22:56:58.269Z",
-    "status": "updated",
+    "checkedAt": "2026-12-05T23:45:05.566Z",
+    "status": "unchanged",
     "httpStatus": 200,
     "contentHash": "28a356b9d037dbe7",
-    "note": "Fetched live promo HTML and extracted terms."
+    "note": "Page text hash unchanged since last scan."
   },
   {
     "sourceId": "bmo-performance",
     "institution": "BMO",
     "url": "https://www.bmo.com/main/personal/bank-accounts/new-bank-account-offers-and-promotions/",
-    "checkedAt": "2026-12-05T22:57:45.401Z",
-    "status": "updated",
-    "httpStatus": 200,
-    "contentHash": "fb62dc355630c03e",
-    "note": "Fetched live promo HTML and extracted terms."
+    "checkedAt": "2026-12-05T23:45:19.613Z",
+    "status": "error",
+    "httpStatus": null,
+    "contentHash": null,
+    "note": "Gemini request failed (429): {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \",\n    \"status\": \"RESOURCE_EXHAUSTED\",\n    \"details\": [\n      {\n        \"@type\": \"type.googleapis.com/google.rpc.Help"
   },
   {
     "sourceId": "scotiabank-preferred",
     "institution": "Scotiabank",
     "url": "https://www.scotiabank.com/ca/en/personal/bank-accounts/chequing-accounts.html",
-    "checkedAt": "2026-12-05T22:57:40.836Z",
-    "status": "updated",
+    "checkedAt": "2026-12-05T23:45:07.819Z",
+    "status": "unchanged",
     "httpStatus": 200,
     "contentHash": "8e29ef02310824a8",
-    "note": "Fetched live promo HTML and extracted terms."
+    "note": "Page text hash unchanged since last scan."
   },
   {
     "sourceId": "rbc-signature",
     "institution": "RBC Royal Bank",
     "url": "https://www.rbcroyalbank.com/dms/pba/open-an-account/offer-n-or.html",
-    "checkedAt": "2026-12-05T22:57:42.729Z",
-    "status": "fallback_search",
+    "checkedAt": "2026-12-05T23:45:07.824Z",
+    "status": "unchanged",
     "httpStatus": 200,
     "contentHash": "e3b0c44298fc1c14",
-    "note": "Direct page was blocked or JS-only; verified via Google Search grounding."
+    "note": "Page text hash unchanged since last scan."
   },
   {
     "sourceId": "wealthsimple-match",
     "institution": "Wealthsimple",
     "url": "https://www.wealthsimple.com/en-ca/match-offer",
-    "checkedAt": "2026-12-05T22:57:59.601Z",
-    "status": "updated",
+    "checkedAt": "2026-12-05T23:45:07.800Z",
+    "status": "unchanged",
     "httpStatus": 200,
     "contentHash": "9bf8d3941fc4ffbd",
-    "note": "Fetched live promo HTML and extracted terms."
+    "note": "Page text hash unchanged since last scan."
   },
   {
     "sourceId": "questrade-transfer",
     "institution": "Questrade",
     "url": "https://www.questrade.com/about-us/programs-promotions",
-    "checkedAt": "2026-12-05T22:58:09.405Z",
-    "status": "fallback_search",
+    "checkedAt": "2026-12-05T23:45:19.768Z",
+    "status": "error",
     "httpStatus": 403,
-    "contentHash": "a615a5027c17a418",
-    "note": "Direct page was blocked or JS-only; verified via Google Search grounding."
+    "contentHash": "7639128c4d916ce2",
+    "note": "Gemini request failed (429): {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \",\n    \"status\": \"RESOURCE_EXHAUSTED\",\n    \"details\": [\n      {\n        \"@type\": \"type.googleapis.com/google.rpc.Help"
   },
   {
     "sourceId": "eqbank-personal",
     "institution": "EQ Bank",
     "url": "https://www.eqbank.ca/personal-banking/personal-account",
-    "checkedAt": "2026-12-05T22:58:06.334Z",
-    "status": "updated",
+    "checkedAt": "2026-12-05T23:45:20.265Z",
+    "status": "unchanged",
     "httpStatus": 200,
     "contentHash": "2d79cf03bfe318a9",
-    "note": "Fetched live promo HTML and extracted terms."
+    "note": "Page text hash unchanged since last scan."
   }
 ]

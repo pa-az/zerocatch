@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-05T22:58:09.406Z",
+  "generatedAt": "2026-12-05T23:45:20.265Z",
   "country": "CA",
   "defaultHisaRate": 0.035,
   "offers": [
@@ -74,7 +74,7 @@
         "Account must remain open for at least 12 months or the bonus may be clawed back."
       ],
       "exitInstruction": "Maintain a $4,000 balance to avoid fees for 12 months, then you may close the account or downgrade to a lower-tier product after the one-year anniversary.",
-      "lastVerifiedAt": "2026-12-05T22:56:59.416Z",
+      "lastVerifiedAt": "2026-12-05T23:45:05.471Z",
       "verificationMethod": "live_html_ai",
       "sourceHash": "7e449e20bb56f9cc"
     },
@@ -141,7 +141,7 @@
         "Overdraft protection carries a $4.97 monthly fee if used, plus 19% interest."
       ],
       "exitInstruction": "Since there is no monthly fee and no explicit clawback period beyond the 4-month qualification, you can keep the account open at $0 cost or close it after the $350 bonus is paid.",
-      "lastVerifiedAt": "2026-12-05T22:56:58.005Z",
+      "lastVerifiedAt": "2026-12-05T23:45:05.544Z",
       "verificationMethod": "live_html_ai",
       "sourceHash": "457280f05e7f088a"
     },
@@ -154,70 +154,55 @@
       "category": "chequing",
       "title": "Tangerine No-Fee Daily Chequing Account $250 Cash Offer",
       "accountName": "No-Fee Daily Chequing Account",
-      "summary": "Earn $250 by opening a new Tangerine chequing account and switching your full payroll direct deposit for at least two consecutive months.",
+      "summary": "Get a $250 cash bonus when you switch your payroll direct deposits to a new Tangerine No-Fee Daily Chequing Account.",
       "promoUrl": "https://www.tangerine.ca/en/personal/spend/chequing-account",
-      "termsUrl": "https://www.tangerine.ca/en/legal/terms-conditions",
+      "termsUrl": "https://www.tangerine.ca/en/offers/chequing-account-promo.html",
       "headlineBonus": 250,
       "bonusType": "cash",
-      "bonusNote": "Bonus is paid as a one-time cash deposit into the chequing account after meeting payroll requirements for two consecutive months.",
+      "bonusNote": "Earn $250 cash by setting up and maintaining qualifying payroll direct deposits.",
       "monthlyFee": 0,
       "feeWaiverMinBalance": null,
       "introFeeFreeMonths": 0,
-      "minHoldMonths": 3,
+      "minHoldMonths": 0,
       "clawbackWindowMonths": 0,
       "requiresDirectDeposit": true,
-      "directDepositMinAmount": 200,
-      "directDepositMonths": 2,
+      "directDepositMinAmount": null,
+      "directDepositMonths": null,
       "requiresBillOrPadCount": 0,
       "requiresBundleProduct": false,
       "minInvestedTransfer": null,
       "minCashDeposit": null,
-      "creditImpact": "soft",
+      "creditImpact": "none",
       "newCustomersOnly": true,
       "priorCustomerLookbackYears": null,
       "eligibleProvinces": "All of Canada",
-      "offerExpiresAt": "2027-04-30",
-      "payoutTimelineDays": 90,
+      "offerExpiresAt": null,
+      "payoutTimelineDays": null,
       "requirements": [
         {
-          "id": "create-client-number",
-          "label": "Create Client Number",
-          "detail": "Become a new Tangerine client by creating a Client Number by April 30, 2027.",
-          "deadlineDays": 0,
+          "id": "open-account",
+          "label": "Open a No-Fee Daily Chequing Account",
+          "detail": "Open a new Tangerine No-Fee Daily Chequing Account as a new client.",
+          "deadlineDays": null,
           "type": "open_account"
         },
         {
-          "id": "open-chequing",
-          "label": "Open Chequing Account",
-          "detail": "Open a No-Fee Daily Chequing Account as the primary holder within 60 days of creating your Client Number.",
-          "deadlineDays": 60,
-          "type": "open_account"
-        },
-        {
-          "id": "setup-payroll",
-          "label": "Switch Payroll",
-          "detail": "Set up eligible recurring payroll direct deposits of at least $200/month. The first deposit must land within 60 days of account opening.",
-          "deadlineDays": 60,
+          "id": "switch-payroll",
+          "label": "Switch payroll direct deposits",
+          "detail": "Switch your payroll direct deposits to your new Tangerine No-Fee Daily Chequing Account.",
+          "deadlineDays": null,
           "type": "direct_deposit"
-        },
-        {
-          "id": "maintain-payroll",
-          "label": "Maintain Payroll",
-          "detail": "Continue receiving the full amount of your payroll direct deposits for at least 2 consecutive months.",
-          "deadlineDays": 120,
-          "type": "hold_account"
         }
       ],
       "finePrintGotchas": [
-        "Must deposit the 'full amount' of your payroll; partial or split deposits to other banks may disqualify you.",
-        "Only specific CPA codes qualify (Payroll, Pension, EI, OAS, CPP, WCB); standard bank transfers or 'Work' memos usually fail.",
-        "Cannot be combined with other chequing cash offers (e.g., referral Orange Key bonuses for the same account).",
-        "If you were an ING Direct client in the past, you are not considered a 'New Client' for this offer."
+        "Offer is strictly for new clients only.",
+        "Must successfully switch and maintain payroll direct deposits to qualify for the $250 bonus.",
+        "Subject to promotional terms and conditions as specified on Tangerine's official promo page."
       ],
-      "exitInstruction": "Since there is no monthly fee and no explicit clawback period mentioned in the 2026/2027 terms, you can safely move your payroll elsewhere and close the account via the online chat or phone once the $250 bonus has been deposited.",
-      "lastVerifiedAt": "2026-12-05T22:58:29.380Z",
-      "verificationMethod": "search_grounded_ai",
-      "sourceHash": null
+      "exitInstruction": "Since the account carries no monthly fees, you can keep the account open indefinitely or close it at any time through online banking once your bonus has been paid out.",
+      "lastVerifiedAt": "2026-12-05T23:45:07.519Z",
+      "verificationMethod": "live_html_ai",
+      "sourceHash": "974a2f4d60bbf36f"
     },
     {
       "id": "td-unlimited-chequing-cash",
@@ -282,7 +267,7 @@
         "Closing or downgrading the account within 6 months of opening will result in a clawback of the bonus."
       ],
       "exitInstruction": "Maintain a $4,000 daily balance for at least 6 months to avoid fees and clawbacks, then you may close the account or downgrade to a lower-tier product.",
-      "lastVerifiedAt": "2026-12-05T22:56:58.269Z",
+      "lastVerifiedAt": "2026-12-05T23:45:05.566Z",
       "verificationMethod": "live_html_ai",
       "sourceHash": "28a356b9d037dbe7"
     },
@@ -445,7 +430,7 @@
         "Payout can take up to 6 months from account opening."
       ],
       "exitInstruction": "Maintain the account for at least 6 months to ensure the bonus is not clawed back, then you may downgrade to the Basic Bank Account ($3.95/mo) or close the account.",
-      "lastVerifiedAt": "2026-12-05T22:57:40.835Z",
+      "lastVerifiedAt": "2026-12-05T23:45:07.819Z",
       "verificationMethod": "live_html_ai",
       "sourceHash": "8e29ef02310824a8"
     },
@@ -513,7 +498,7 @@
         "The $100 anniversary bonus requires a manual check; you must notify RBC by May 25, 2028, if it is not received."
       ],
       "exitInstruction": "After the 13th month payout, you may downgrade to the $4/month Day to Day Banking account or close the account entirely without penalty.",
-      "lastVerifiedAt": "2026-12-05T22:57:42.729Z",
+      "lastVerifiedAt": "2026-12-05T23:45:07.824Z",
       "verificationMethod": "search_grounded_ai",
       "sourceHash": "e3b0c44298fc1c14"
     },
@@ -580,7 +565,7 @@
         "Assets must be 'net new' to the platform to qualify for the percentage match calculation."
       ],
       "exitInstruction": "Wait until the 365-day hold period has fully concluded and all 12 monthly bonus installments have been deposited before moving assets to avoid a pro-rated clawback.",
-      "lastVerifiedAt": "2026-12-05T22:57:59.601Z",
+      "lastVerifiedAt": "2026-12-05T23:45:07.800Z",
       "verificationMethod": "live_html_ai",
       "sourceHash": "9bf8d3941fc4ffbd"
     },
@@ -715,7 +700,7 @@
         "Quebec residents are eligible but excluded from certain features like EQ-to-EQ transfers."
       ],
       "exitInstruction": "Since there are no monthly fees or minimum hold periods, you can transfer your funds out via Interac e-Transfer or EFT and close the account at any time without penalty.",
-      "lastVerifiedAt": "2026-12-05T22:58:06.333Z",
+      "lastVerifiedAt": "2026-12-05T23:45:20.265Z",
       "verificationMethod": "live_html_ai",
       "sourceHash": "2d79cf03bfe318a9"
     }
