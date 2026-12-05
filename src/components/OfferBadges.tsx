@@ -7,13 +7,13 @@ export function formatCAD(amount: number): string {
 
 export function VerdictText({ verdict }: { verdict: VerdictLabel }) {
   const config: Record<VerdictLabel, { label: string; className: string }> = {
-    "Strong Yes": { label: "Easy win", className: "text-[#157a47]" },
-    "Worth It": { label: "Worth it", className: "text-[#111113]" },
-    Situational: { label: "Conditional", className: "text-[#68686f]" },
-    Skip: { label: "Skip", className: "text-[#9a9aa2]" },
+    "Strong Yes": { label: "Easy win", className: "text-[#0d8a58]" },
+    "Worth It": { label: "Worth it", className: "text-[#0f172a]" },
+    Situational: { label: "Conditional", className: "text-[#475569]" },
+    Skip: { label: "Skip", className: "text-[#94a3b8]" },
   };
   const { label, className } = config[verdict];
-  return <span className={`text-xs font-medium ${className}`}>{label}</span>;
+  return <span className={`text-xs font-semibold ${className}`}>{label}</span>;
 }
 
 export function FrictionText({
@@ -23,10 +23,10 @@ export function FrictionText({
   label: FrictionLabel;
 }) {
   const map: Record<FrictionLabel, { text: string; tone: string }> = {
-    "Very Low": { text: "Minimal catch", tone: "text-[#157a47]" },
-    Low: { text: "Low catch", tone: "text-[#157a47]" },
-    Moderate: { text: "Moderate catch", tone: "text-[#68686f]" },
-    High: { text: "Heavy catch", tone: "text-[#9a9aa2]" },
+    "Very Low": { text: "Minimal catch", tone: "text-[#0d8a58]" },
+    Low: { text: "Low catch", tone: "text-[#0d8a58]" },
+    Moderate: { text: "Moderate catch", tone: "text-[#64748b]" },
+    High: { text: "Heavy catch", tone: "text-[#94a3b8]" },
   };
   const item = map[label];
   return <span className={`text-xs ${item.tone}`}>{item.text}</span>;

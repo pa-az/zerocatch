@@ -50,7 +50,7 @@ export function OfferDetailView({
   const { breakdown } = scored;
 
   return (
-    <article className="space-y-10">
+    <article className="space-y-8 rounded-2xl border border-[#e6eaf0] bg-white p-6 sm:p-8 shadow-[0_1px_3px_rgba(15,23,42,0.04)]">
       {/* Header */}
       <header className="space-y-4 border-b border-[#ebebee] pb-8">
         <div className="flex flex-wrap items-center gap-2 text-xs text-[#68686f]">

@@ -23,6 +23,16 @@ const HISA_RATES = [
   { label: "4.5%", value: 0.045 },
 ];
 
+function cleanAccountName(institution: string, accountName: string): string {
+  const firstWord = institution.split(" ")[0];
+  const escapedFull = institution.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  const escapedFirst = firstWord.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  return accountName
+    .replace(new RegExp(`^${escapedFull}\\s+`, "i"), "")
+    .replace(new RegExp(`^${escapedFirst}\\s+`, "i"), "")
+    .trim();
+}
+
 function summarizeCatch(item: ScoredOffer): string {
   const { raw, breakdown, recommendedExitMonths } = item;
   const parts: string[] = [];
@@ -103,18 +113,18 @@ export function OfferRadar({ offers }: { offers: RawOfferTerms[] }) {
 
   return (
     <section id="radar" className="space-y-4">
-      {/* Minimal Toolbar */}
-      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#ebebee] pb-3">
-        <div className="flex items-center gap-5 overflow-x-auto">
+      {/* Sleek Toolbar */}
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <div className="inline-flex items-center gap-1 rounded-xl bg-[#eef1f6] p-1 overflow-x-auto">
           {CATEGORIES.map((c) => (
             <button
               key={c.key}
               type="button"
               onClick={() => setCategory(c.key)}
-              className={`relative pb-3 -mb-3.25 text-[13px] transition-colors cursor-pointer whitespace-nowrap ${
+              className={`rounded-lg px-3 py-1.5 text-xs transition-all cursor-pointer whitespace-nowrap ${
                 category === c.key
-                  ? "font-semibold text-[#111113] border-b-[1.5px] border-[#111113]"
-                  : "text-[#68686f] hover:text-[#111113]"
+                  ? "bg-white font-semibold text-[#0f172a] shadow-[0_1px_2px_rgba(15,23,42,0.08)]"
+                  : "text-[#475569] hover:text-[#0f172a]"
               }`}
             >
               {c.label}
@@ -122,35 +132,31 @@ export function OfferRadar({ offers }: { offers: RawOfferTerms[] }) {
           ))}
         </div>
 
-        <div className="flex items-center gap-3 text-[13px]">
+        <div className="flex items-center gap-3 text-xs">
           <select
             aria-label="Sort offers"
             value={sortBy}
             onChange={(e) => setSortBy(e.target.value as SortKey)}
-            className="bg-transparent text-[13px] text-[#68686f] hover:text-[#111113] focus:outline-none cursor-pointer"
+            className="rounded-lg border border-[#e2e7ef] bg-white px-2.5 py-1.5 text-xs font-medium text-[#334155] hover:border-[#cbd5e1] focus:outline-none cursor-pointer"
           >
             <option value="net_desc">Highest net</option>
             <option value="friction_asc">Lowest catch</option>
             <option value="hourly_desc">Best $/hour</option>
           </select>
 
-          <span className="text-[#ebebee]">|</span>
-
           <button
             type="button"
             onClick={() => setShowFilters((v) => !v)}
-            className={`inline-flex items-center gap-1.5 text-[13px] transition-colors cursor-pointer ${
+            className={`inline-flex items-center gap-1.5 rounded-lg border px-2.5 py-1.5 text-xs font-medium transition-colors cursor-pointer ${
               showFilters || activeFilterCount > 0
-                ? "font-medium text-[#111113]"
-                : "text-[#68686f] hover:text-[#111113]"
+                ? "border-[#0f172a] bg-[#0f172a] text-white"
+                : "border-[#e2e7ef] bg-white text-[#334155] hover:border-[#cbd5e1]"
             }`}
           >
             <SlidersHorizontal className="h-3.5 w-3.5" />
             <span>Filter</span>
             {activeFilterCount > 0 && (
-              <span className="text-[11px] text-[#157a47] tabular-nums">
-                ({activeFilterCount})
-              </span>
+              <span className="tabular-nums opacity-85">({activeFilterCount})</span>
             )}
           </button>
         </div>
@@ -158,8 +164,8 @@ export function OfferRadar({ offers }: { offers: RawOfferTerms[] }) {
 
       {/* Collapsible Filter & Math Drawer */}
       {showFilters && (
-        <div className="flex flex-col gap-3 rounded-xl bg-[#f7f7f8] p-4 text-xs sm:flex-row sm:items-center sm:justify-between">
-          <div className="flex flex-wrap items-center gap-2">
+        <div className="flex flex-col gap-3 rounded-2xl border border-[#e6eaf0] bg-white p-4 text-xs shadow-[0_1px_2px_rgba(15,23,42,0.03)] sm:flex-row sm:items-center sm:justify-between">
+          <div className="flex flex-wrap items-center gap-1.5">
             <ToggleButton
               active={lowFrictionOnly}
               onClick={() => setLowFrictionOnly((v) => !v)}
@@ -182,10 +188,10 @@ export function OfferRadar({ offers }: { offers: RawOfferTerms[] }) {
             />
           </div>
 
-          <div className="flex flex-wrap items-center gap-3 text-[#68686f]">
+          <div className="flex flex-wrap items-center gap-3 text-[#475569]">
             <div className="flex items-center gap-1.5">
               <span>HISA rate</span>
-              <div className="inline-flex rounded-lg bg-white p-0.5 border border-[#ebebee]">
+              <div className="inline-flex rounded-lg bg-[#f1f5f9] p-0.5">
                 {HISA_RATES.map((rate) => (
                   <button
                     key={rate.value}
@@ -193,8 +199,8 @@ export function OfferRadar({ offers }: { offers: RawOfferTerms[] }) {
                     onClick={() => setPrefs((p) => ({ ...p, hisaRate: rate.value }))}
                     className={`rounded-md px-2 py-0.5 text-[11px] cursor-pointer transition-colors ${
                       prefs.hisaRate === rate.value
-                        ? "bg-[#111113] text-white font-medium"
-                        : "text-[#68686f] hover:text-[#111113]"
+                        ? "bg-white text-[#0f172a] font-semibold shadow-2xs"
+                        : "text-[#64748b] hover:text-[#0f172a]"
                     }`}
                   >
                     {rate.label}
@@ -203,14 +209,14 @@ export function OfferRadar({ offers }: { offers: RawOfferTerms[] }) {
               </div>
             </div>
 
-            <label className="inline-flex items-center gap-1.5 text-[#111113] cursor-pointer">
+            <label className="inline-flex items-center gap-1.5 text-[#0f172a] font-medium cursor-pointer">
               <input
                 type="checkbox"
                 checked={prefs.avoidCashLockup}
                 onChange={(e) =>
                   setPrefs((p) => ({ ...p, avoidCashLockup: e.target.checked }))
                 }
-                className="rounded accent-[#111113]"
+                className="rounded accent-[#0f172a]"
               />
               <span>No cash lockup</span>
             </label>
@@ -218,10 +224,10 @@ export function OfferRadar({ offers }: { offers: RawOfferTerms[] }) {
         </div>
       )}
 
-      {/* Clean Ledger */}
+      {/* Elevated Crisp Ledger with Subtle Alternating Row Tints */}
       {filtered.length === 0 ? (
-        <div className="py-16 text-center">
-          <p className="text-sm text-[#68686f]">No offers match those filters.</p>
+        <div className="rounded-2xl border border-[#e6eaf0] bg-white py-16 text-center">
+          <p className="text-sm text-[#475569]">No offers match those filters.</p>
           <button
             type="button"
             onClick={() => {
@@ -231,50 +237,64 @@ export function OfferRadar({ offers }: { offers: RawOfferTerms[] }) {
               setZeroMonthlyFee(false);
               setNoDirectDeposit(false);
             }}
-            className="mt-3 text-xs font-medium text-[#111113] underline underline-offset-4 cursor-pointer"
+            className="mt-3 text-xs font-medium text-[#0f172a] underline underline-offset-4 cursor-pointer"
           >
             Clear filters
           </button>
         </div>
       ) : (
-        <div>
-          {/* Subtle Header Row (desktop) */}
-          <div className="hidden sm:grid sm:grid-cols-[1fr_130px_120px_20px] items-center gap-4 px-3 pb-2 text-[11px] font-medium text-[#9a9aa2]">
+        <div className="overflow-hidden rounded-2xl border border-[#e6eaf0] bg-white shadow-[0_1px_3px_rgba(15,23,42,0.04)]">
+          {/* Column Header */}
+          <div className="hidden md:grid md:grid-cols-[1fr_132px_124px_20px] items-center gap-4 border-b border-[#e6eaf0] bg-[#f8fafc] px-5 py-2.5 text-[11px] font-medium uppercase tracking-wider text-[#94a3b8]">
             <span>Offer</span>
             <span>Strings</span>
             <span className="text-right">True net</span>
             <span />
           </div>
 
-          <div className="divide-y divide-[#ebebee] border-t border-b border-[#ebebee]">
-            {filtered.map((item) => {
+          <div className="divide-y divide-[#edf0f5]">
+            {filtered.map((item, idx) => {
               const { raw, breakdown } = item;
               const isStrong = item.verdict === "Strong Yes" || item.verdict === "Worth It";
               const isSkip = item.verdict === "Skip";
+              const shortAccount = cleanAccountName(raw.institution, raw.accountName);
 
               return (
                 <Link
                   key={raw.id}
                   href={`/offers/${raw.slug}`}
-                  className="group grid grid-cols-[1fr_auto] sm:grid-cols-[1fr_130px_120px_20px] items-center gap-x-4 gap-y-1 px-3 py-4 -mx-3 rounded-xl hover:bg-[#f7f7f8] transition-colors"
+                  className={`group grid grid-cols-[1fr_auto] md:grid-cols-[1fr_132px_124px_20px] items-center gap-x-4 gap-y-1 px-5 py-4 transition-colors hover:bg-[#eef4f2]/70 ${
+                    idx % 2 === 1 ? "bg-[#f8fafc]/85" : "bg-white"
+                  }`}
                 >
                   {/* Institution & concise terms */}
-                  <div className="min-w-0">
-                    <div className="flex items-baseline gap-2 flex-wrap">
-                      <span className="text-[15px] font-semibold tracking-tight text-[#111113]">
-                        {raw.institution}
-                      </span>
-                      <span className="text-[13px] text-[#68686f] truncate">
-                        {raw.accountName}
-                      </span>
+                  <div className="flex items-start gap-3 min-w-0">
+                    <span
+                      className="mt-[7px] h-2 w-2 shrink-0 rounded-full opacity-80"
+                      style={{ backgroundColor: raw.institutionColor }}
+                    />
+                    <div className="min-w-0">
+                      <div className="flex items-baseline gap-2 flex-wrap">
+                        <span className="text-[15px] font-semibold tracking-tight text-[#0f172a] group-hover:text-[#0d8a58] transition-colors">
+                          {raw.institution}
+                        </span>
+                        <span className="text-[13px] text-[#64748b] truncate">
+                          {shortAccount}
+                        </span>
+                      </div>
+                      <p className="mt-0.5 text-xs text-[#64748b] truncate">
+                        {summarizeCatch(item)}
+                      </p>
+                      <div className="mt-1 flex items-center gap-2 md:hidden">
+                        <VerdictText verdict={item.verdict} />
+                        <span className="text-[#cbd5e1]">·</span>
+                        <FrictionText label={item.frictionLabel} />
+                      </div>
                     </div>
-                    <p className="mt-0.5 text-xs text-[#9a9aa2] truncate">
-                      {summarizeCatch(item)}
-                    </p>
                   </div>
 
-                  {/* Strings / Verdict (desktop column) */}
-                  <div className="hidden sm:flex flex-col items-start">
+                  {/* Strings / Verdict (md+ column) */}
+                  <div className="hidden md:flex flex-col items-start">
                     <VerdictText verdict={item.verdict} />
                     <FrictionText label={item.frictionLabel} />
                   </div>
@@ -282,17 +302,17 @@ export function OfferRadar({ offers }: { offers: RawOfferTerms[] }) {
                   {/* Net Value */}
                   <div className="text-right tabular-nums">
                     <div
-                      className={`text-[17px] font-semibold tracking-tight ${
+                      className={`text-[18px] font-semibold tracking-tight ${
                         isStrong
-                          ? "text-[#157a47]"
+                          ? "text-[#0d8a58]"
                           : isSkip
-                            ? "text-[#9a9aa2]"
-                            : "text-[#111113]"
+                            ? "text-[#94a3b8]"
+                            : "text-[#0f172a]"
                       }`}
                     >
                       {formatCAD(breakdown.trueNetValue)}
                     </div>
-                    <div className="text-[11px] text-[#9a9aa2]">
+                    <div className="text-[11px] text-[#94a3b8]">
                       {breakdown.totalCost > 0
                         ? `${formatCAD(raw.headlineBonus)} − ${formatCAD(breakdown.totalCost)}`
                         : `${formatCAD(raw.headlineBonus)} · no cost`}
@@ -300,7 +320,7 @@ export function OfferRadar({ offers }: { offers: RawOfferTerms[] }) {
                   </div>
 
                   {/* Chevron */}
-                  <ChevronRight className="hidden sm:block h-4 w-4 text-[#c4c4cc] group-hover:text-[#111113] group-hover:translate-x-0.5 transition-all" />
+                  <ChevronRight className="hidden md:block h-4 w-4 text-[#cbd5e1] group-hover:text-[#0f172a] group-hover:translate-x-0.5 transition-all" />
                 </Link>
               );
             })}
@@ -326,8 +346,8 @@ function ToggleButton({
       onClick={onClick}
       className={`rounded-lg px-2.5 py-1 text-xs transition-colors cursor-pointer ${
         active
-          ? "bg-[#111113] text-white font-medium"
-          : "bg-white text-[#68686f] border border-[#ebebee] hover:text-[#111113]"
+          ? "bg-[#0f172a] text-white font-medium"
+          : "bg-[#f8fafc] text-[#475569] border border-[#e6eaf0] hover:text-[#0f172a]"
       }`}
     >
       {label}

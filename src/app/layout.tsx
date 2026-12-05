@@ -15,25 +15,26 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-      <body className="min-h-screen flex flex-col bg-white text-[#111113]">
-        <header className="sticky top-0 z-30 border-b border-[#ebebee] bg-white/85 backdrop-blur-md">
+      <body className="min-h-screen flex flex-col text-[#0f172a]">
+        <header className="sticky top-0 z-30 border-b border-[#e6eaf0]/80 bg-[#f8f9fb]/85 backdrop-blur-md">
           <div className="mx-auto flex max-w-4xl items-center justify-between px-5 py-4 sm:px-6">
             <Link
               href="/"
-              className="flex items-baseline gap-2.5 text-[15px] font-semibold tracking-tight text-[#111113] hover:opacity-75 transition-opacity"
+              className="flex items-center gap-2.5 text-[15px] font-semibold tracking-tight text-[#0f172a] hover:opacity-75 transition-opacity"
             >
+              <span className="h-2 w-2 rounded-full bg-[#0d8a58] shadow-[0_0_0_3px_rgba(13,138,88,0.14)]" />
               <span>ZeroCatch</span>
-              <span className="text-xs font-normal text-[#9a9aa2]">Canada</span>
+              <span className="text-xs font-normal text-[#94a3b8]">Canada</span>
             </Link>
 
-            <nav className="flex items-center gap-6 text-[13px] text-[#68686f]">
-              <Link href="/" className="hover:text-[#111113] transition-colors">
+            <nav className="flex items-center gap-6 text-[13px] text-[#475569]">
+              <Link href="/" className="hover:text-[#0f172a] transition-colors">
                 Offers
               </Link>
-              <Link href="/check" className="hover:text-[#111113] transition-colors">
+              <Link href="/check" className="hover:text-[#0f172a] transition-colors">
                 Check a promo
               </Link>
-              <Link href="/#alerts" className="hover:text-[#111113] transition-colors">
+              <Link href="/#alerts" className="hover:text-[#0f172a] transition-colors">
                 Alerts
               </Link>
             </nav>
@@ -42,8 +43,8 @@ export default function RootLayout({
 
         <main className="flex-1">{children}</main>
 
-        <footer className="mt-24 border-t border-[#ebebee]">
-          <div className="mx-auto flex max-w-4xl flex-col gap-2 px-5 py-8 text-xs text-[#9a9aa2] sm:flex-row sm:items-center sm:justify-between sm:px-6">
+        <footer className="mt-20 border-t border-[#e6eaf0]">
+          <div className="mx-auto flex max-w-4xl flex-col gap-2 px-5 py-8 text-xs text-[#94a3b8] sm:flex-row sm:items-center sm:justify-between sm:px-6">
             <span>ZeroCatch · Independent math, no sponsored rankings.</span>
             <span>Verify final terms directly with the bank before opening.</span>
           </div>

@@ -30,7 +30,7 @@ export function AlertSignup() {
   }
 
   return (
-    <section id="alerts" className="scroll-mt-24 rounded-2xl bg-[#f7f7f8] p-5 sm:p-6">
+    <section id="alerts" className="scroll-mt-24 rounded-2xl border border-[#e6eaf0] bg-white p-5 sm:p-6 shadow-[0_1px_2px_rgba(15,23,42,0.03)]">
       <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <div>
           <h2 className="text-[15px] font-semibold text-[#111113]">

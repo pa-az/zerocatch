@@ -1,15 +1,16 @@
 @import "tailwindcss";
 
 :root {
-  --bg: #ffffff;
+  --bg: #f8f9fb;
   --surface: #ffffff;
-  --surface-muted: #f7f7f8;
-  --ink: #111113;
-  --ink-secondary: #68686f;
-  --ink-tertiary: #9a9aa2;
-  --accent: #157a47;
-  --border: #ebebee;
-  --border-strong: #d8d8de;
+  --surface-alt: #f4f6f9;
+  --surface-hover: #eef2f6;
+  --ink: #0f172a;
+  --ink-secondary: #475569;
+  --ink-tertiary: #94a3b8;
+  --accent: #0d8a58;
+  --border: #e6eaf0;
+  --border-strong: #cbd5e1;
 }
 
 @layer base {
@@ -20,7 +21,9 @@
   }
 
   body {
-    background: var(--bg);
+    background:
+      radial-gradient(ellipse 80% 420px at 50% -120px, rgba(13, 138, 88, 0.065), transparent 70%),
+      var(--bg);
     color: var(--ink);
     font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
     -webkit-font-smoothing: antialiased;
