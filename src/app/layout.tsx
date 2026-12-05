@@ -3,9 +3,9 @@ import Link from "next/link";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "ZeroCatch — High-Value Canadian Bank & Brokerage Bonuses Without the Hidden Catch",
+  title: "ZeroCatch — Canadian Bank & Brokerage Offers After the Fine Print",
   description:
-    "We read the fine print on Canadian bank and brokerage sign-up offers, calculate true net profit after fees and cash lockup, and give you a clean exit playbook.",
+    "Net cash value on Canadian bank and brokerage sign-up bonuses after monthly fees, cash lockup, and clawback terms.",
 };
 
 export default function RootLayout({
@@ -15,33 +15,26 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-      <body className="min-h-screen flex flex-col antialiased">
-        <header className="sticky top-0 z-30 border-b border-zinc-200/80 bg-white/90 backdrop-blur-md">
-          <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-3.5 sm:px-6">
-            <Link href="/" className="flex items-center gap-2.5 group">
-              <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-emerald-700 text-white font-bold text-sm shadow-xs group-hover:bg-emerald-800 transition-colors">
-                ZC
-              </span>
-              <span className="text-lg font-bold tracking-tight text-zinc-900">
-                ZeroCatch
-              </span>
-              <span className="hidden sm:inline-flex items-center rounded-full border border-zinc-200 bg-zinc-50 px-2 py-0.5 text-[11px] font-medium text-zinc-600">
-                Canada · CAD
-              </span>
+      <body className="min-h-screen flex flex-col bg-white text-[#111113]">
+        <header className="sticky top-0 z-30 border-b border-[#ebebee] bg-white/85 backdrop-blur-md">
+          <div className="mx-auto flex max-w-4xl items-center justify-between px-5 py-4 sm:px-6">
+            <Link
+              href="/"
+              className="flex items-baseline gap-2.5 text-[15px] font-semibold tracking-tight text-[#111113] hover:opacity-75 transition-opacity"
+            >
+              <span>ZeroCatch</span>
+              <span className="text-xs font-normal text-[#9a9aa2]">Canada</span>
             </Link>
 
-            <nav className="flex items-center gap-5 text-sm font-medium text-zinc-600">
-              <Link href="/#radar" className="hover:text-zinc-950 transition-colors">
-                Offer Radar
+            <nav className="flex items-center gap-6 text-[13px] text-[#68686f]">
+              <Link href="/" className="hover:text-[#111113] transition-colors">
+                Offers
               </Link>
-              <Link href="/#analyzer" className="hover:text-zinc-950 transition-colors">
-                Check Any Promo
+              <Link href="/check" className="hover:text-[#111113] transition-colors">
+                Check a promo
               </Link>
-              <Link
-                href="/#alerts"
-                className="rounded-lg bg-zinc-900 px-3.5 py-1.5 text-xs font-semibold text-white hover:bg-zinc-800 transition-colors"
-              >
-                Get Alerts
+              <Link href="/#alerts" className="hover:text-[#111113] transition-colors">
+                Alerts
               </Link>
             </nav>
           </div>
@@ -49,17 +42,10 @@ export default function RootLayout({
 
         <main className="flex-1">{children}</main>
 
-        <footer className="mt-16 border-t border-zinc-200 bg-white">
-          <div className="mx-auto max-w-6xl px-4 py-10 sm:px-6 text-sm text-zinc-500 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-            <div>
-              <p className="font-semibold text-zinc-800">ZeroCatch</p>
-              <p className="mt-0.5 text-xs text-zinc-500">
-                Independent fine-print math for Canadian banking &amp; brokerage promos. No sponsored rankings.
-              </p>
-            </div>
-            <p className="text-xs text-zinc-400 max-w-md sm:text-right">
-              Not financial advice. Always verify live terms and expiry dates directly on the institution&apos;s official page before opening an account.
-            </p>
+        <footer className="mt-24 border-t border-[#ebebee]">
+          <div className="mx-auto flex max-w-4xl flex-col gap-2 px-5 py-8 text-xs text-[#9a9aa2] sm:flex-row sm:items-center sm:justify-between sm:px-6">
+            <span>ZeroCatch · Independent math, no sponsored rankings.</span>
+            <span>Verify final terms directly with the bank before opening.</span>
           </div>
         </footer>
       </body>

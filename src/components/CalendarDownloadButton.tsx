@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { CalendarPlus, Check } from "lucide-react";
+import { Calendar, Check } from "lucide-react";
 import { generateOfferReminderIcs } from "@/lib/ics";
 import type { ScoredOffer } from "@/lib/types";
 
@@ -29,44 +29,40 @@ export function CalendarDownloadButton({ scored }: { scored: ScoredOffer }) {
   }
 
   return (
-    <div className="rounded-xl border border-zinc-200 bg-zinc-50 p-4">
-      <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
-        <div>
-          <p className="text-sm font-semibold text-zinc-900">
-            Never get hit by a clawback or sneaky fee
-          </p>
-          <p className="text-xs text-zinc-500 mt-0.5">
-            Downloads two calendar events: bonus payout check + safe exit date (with a 10-day buffer).
-          </p>
-          <label className="mt-3 flex items-center gap-2 text-xs font-medium text-zinc-700">
-            <span>Account opened on:</span>
-            <input
-              type="date"
-              value={openDate}
-              onChange={(e) => setOpenDate(e.target.value)}
-              className="rounded-lg border border-zinc-300 bg-white px-2.5 py-1 text-xs text-zinc-900"
-            />
-          </label>
+    <div className="flex flex-col gap-3 rounded-xl bg-[#f7f7f8] p-4 sm:flex-row sm:items-center sm:justify-between">
+      <div className="space-y-1">
+        <p className="text-[13px] font-medium text-[#111113]">
+          Calendar reminders for payout &amp; safe exit
+        </p>
+        <div className="flex items-center gap-2 text-xs text-[#68686f]">
+          <label htmlFor="open-date-input">Opened on</label>
+          <input
+            id="open-date-input"
+            type="date"
+            value={openDate}
+            onChange={(e) => setOpenDate(e.target.value)}
+            className="rounded-md border border-[#d8d8de] bg-white px-2 py-0.5 text-xs text-[#111113]"
+          />
         </div>
-
-        <button
-          type="button"
-          onClick={handleDownload}
-          className="inline-flex items-center justify-center gap-2 rounded-xl bg-emerald-700 px-4 py-2.5 text-sm font-semibold text-white shadow-xs hover:bg-emerald-800 transition-colors cursor-pointer shrink-0"
-        >
-          {downloaded ? (
-            <>
-              <Check className="h-4 w-4" />
-              Downloaded .ics
-            </>
-          ) : (
-            <>
-              <CalendarPlus className="h-4 w-4" />
-              Add Exit Reminders (.ics)
-            </>
-          )}
-        </button>
       </div>
+
+      <button
+        type="button"
+        onClick={handleDownload}
+        className="inline-flex items-center justify-center gap-1.5 rounded-lg bg-[#111113] px-3.5 py-2 text-xs font-medium text-white hover:bg-[#2a2a2e] transition-colors cursor-pointer shrink-0"
+      >
+        {downloaded ? (
+          <>
+            <Check className="h-3.5 w-3.5" />
+            Downloaded .ics
+          </>
+        ) : (
+          <>
+            <Calendar className="h-3.5 w-3.5" />
+            Download .ics
+          </>
+        )}
+      </button>
     </div>
   );
 }

@@ -1,27 +1,31 @@
 @import "tailwindcss";
 
 :root {
-  --bg: #fafafa;
+  --bg: #ffffff;
   --surface: #ffffff;
-  --surface-subtle: #f4f4f5;
-  --text: #111827;
-  --text-muted: #52525b;
-  --accent: #16794c;
-  --accent-bright: #16a34a;
-  --accent-soft: #ecfdf3;
-  --border: #e4e4e7;
+  --surface-muted: #f7f7f8;
+  --ink: #111113;
+  --ink-secondary: #68686f;
+  --ink-tertiary: #9a9aa2;
+  --accent: #157a47;
+  --border: #ebebee;
+  --border-strong: #d8d8de;
 }
 
 @layer base {
   html {
     scroll-behavior: smooth;
+    background: var(--bg);
+    color: var(--ink);
   }
 
   body {
     background: var(--bg);
-    color: var(--text);
-    font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
     -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
   }
 }
 

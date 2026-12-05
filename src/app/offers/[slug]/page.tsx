@@ -19,13 +19,13 @@ export default async function OfferDetailPage({
   }
 
   return (
-    <div className="mx-auto max-w-5xl px-4 py-8 sm:px-6 space-y-6">
+    <div className="mx-auto max-w-3xl px-5 pt-10 pb-6 sm:px-6 sm:pt-14 space-y-8">
       <Link
         href="/"
-        className="inline-flex items-center gap-1.5 text-xs font-semibold text-zinc-500 hover:text-zinc-900 transition-colors"
+        className="inline-flex items-center gap-1.5 text-xs text-[#68686f] hover:text-[#111113] transition-colors"
       >
         <ArrowLeft className="h-3.5 w-3.5" />
-        Back to Canadian Offer Radar
+        All offers
       </Link>
 
       <OfferDetailView offer={offer} />

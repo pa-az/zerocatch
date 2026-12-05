@@ -1,6 +1,7 @@
+import Link from "next/link";
+import { ArrowRight } from "lucide-react";
 import { loadOffersCatalog, loadScanLog } from "@/lib/catalog";
 import { OfferRadar } from "@/components/OfferRadar";
-import { PromoAnalyzer } from "@/components/PromoAnalyzer";
 import { AlertSignup } from "@/components/AlertSignup";
 import { ScanTransparency } from "@/components/ScanTransparency";
 
@@ -11,58 +12,38 @@ export default function HomePage() {
   const scanLog = loadScanLog();
 
   return (
-    <div className="mx-auto max-w-6xl px-4 py-10 sm:px-6 space-y-12">
-      {/* Hero */}
-      <section className="max-w-3xl space-y-4">
-        <div className="inline-flex items-center gap-2 rounded-full border border-emerald-200 bg-emerald-50 px-3 py-1 text-xs font-semibold text-emerald-800">
-          Canadian Bank &amp; Brokerage Offer Radar
-        </div>
-        <h1 className="text-3xl sm:text-5xl font-extrabold tracking-tight text-zinc-950 leading-[1.1]">
-          Free-money promos, stripped of the fine-print traps.
+    <div className="mx-auto max-w-4xl px-5 pt-12 pb-6 sm:px-6 sm:pt-16 space-y-12">
+      {/* Calm, understated Hero */}
+      <header className="max-w-xl space-y-2.5">
+        <h1 className="text-2xl sm:text-3xl font-semibold tracking-tight text-[#111113]">
+          Bank offers, after the fine print.
         </h1>
-        <p className="text-base sm:text-lg text-zinc-600 leading-relaxed">
-          Banks advertise <span className="font-semibold text-zinc-900">&ldquo;Get $600 cash&rdquo;</span> and hide the monthly fees, cash lockups, and 12-month clawbacks in a PDF. ZeroCatch tracks official Canadian promo pages, calculates your{" "}
-          <span className="font-semibold text-emerald-800">true net profit</span>, and gives you a step-by-step exit playbook.
+        <p className="text-[15px] leading-relaxed text-[#68686f]">
+          Real net profit on Canadian sign-up bonuses once monthly fees, cash lockup, and clawback windows are deducted.
         </p>
-      </section>
+      </header>
 
-      {/* Main Interactive Radar */}
-      <OfferRadar offers={catalog.offers} generatedAt={catalog.generatedAt} />
+      {/* Single-column sleek offer ledger */}
+      <OfferRadar offers={catalog.offers} />
 
-      {/* Live Custom Promo Analyzer */}
-      <PromoAnalyzer />
+      {/* Subtle link to dedicated fine-print checker */}
+      <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between border-t border-[#ebebee] pt-6 text-[13px]">
+        <p className="text-[#68686f]">
+          Spotted an ad or email offer not listed above?
+        </p>
+        <Link
+          href="/check"
+          className="inline-flex items-center gap-1 font-medium text-[#111113] hover:text-[#157a47] transition-colors"
+        >
+          <span>Check any promo&apos;s fine print</span>
+          <ArrowRight className="h-3.5 w-3.5" />
+        </Link>
+      </div>
 
-      {/* How ZeroCatch Scores */}
-      <section className="grid gap-4 sm:grid-cols-3">
-        <div className="rounded-2xl border border-zinc-200 bg-white p-5">
-          <p className="text-xs font-bold uppercase tracking-wide text-emerald-700">01 · Real Math</p>
-          <h3 className="mt-1.5 text-base font-bold text-zinc-900">Fees &amp; HISA drag deducted</h3>
-          <p className="mt-1 text-xs text-zinc-600 leading-relaxed">
-            Locking $4,000 in a 0% chequing account for a year isn&apos;t free—it costs ~$140 in lost savings interest. We compare fee-waiver vs. paying the monthly fee automatically.
-          </p>
-        </div>
-
-        <div className="rounded-2xl border border-zinc-200 bg-white p-5">
-          <p className="text-xs font-bold uppercase tracking-wide text-emerald-700">02 · Friction Score</p>
-          <h3 className="mt-1.5 text-base font-bold text-zinc-900">Strings ranked 0–100</h3>
-          <p className="mt-1 text-xs text-zinc-600 leading-relaxed">
-            Direct deposits, bill payments, clawback periods, bundled credit cards, and hard credit pulls are weighted transparently so you can filter for effortless wins.
-          </p>
-        </div>
-
-        <div className="rounded-2xl border border-zinc-200 bg-white p-5">
-          <p className="text-xs font-bold uppercase tracking-wide text-emerald-700">03 · Clean Exit</p>
-          <h3 className="mt-1.5 text-base font-bold text-zinc-900">Calendar reminders built in</h3>
-          <p className="mt-1 text-xs text-zinc-600 leading-relaxed">
-            Every offer includes a checklist and a one-click <code className="rounded bg-zinc-100 px-1 py-0.5">.ics</code> calendar file so you remember to verify payout and close/downgrade safely.
-          </p>
-        </div>
-      </section>
-
-      {/* Alert Signup */}
+      {/* Inline subtle alert bar */}
       <AlertSignup />
 
-      {/* Watcher Transparency Log */}
+      {/* Quiet collapsible sources log */}
       <ScanTransparency entries={scanLog} />
     </div>
   );
