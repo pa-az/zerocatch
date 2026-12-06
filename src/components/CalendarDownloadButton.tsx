@@ -29,19 +29,19 @@ export function CalendarDownloadButton({ scored }: { scored: ScoredOffer }) {
   }
 
   return (
-    <div className="flex flex-col gap-3 rounded-xl bg-[#f7f7f8] p-4 sm:flex-row sm:items-center sm:justify-between">
+    <div className="flex flex-col gap-3 rounded-xl border border-[#e3dfd6] bg-[#f6f4ef] p-4 sm:flex-row sm:items-center sm:justify-between">
       <div className="space-y-1">
-        <p className="text-[13px] font-medium text-[#111113]">
+        <p className="text-[13px] font-medium text-[#141413]">
           Calendar reminders for payout &amp; safe exit
         </p>
-        <div className="flex items-center gap-2 text-xs text-[#68686f]">
+        <div className="flex items-center gap-2 text-xs text-[#57534e]">
           <label htmlFor="open-date-input">Opened on</label>
           <input
             id="open-date-input"
             type="date"
             value={openDate}
             onChange={(e) => setOpenDate(e.target.value)}
-            className="rounded-md border border-[#d8d8de] bg-white px-2 py-0.5 text-xs text-[#111113]"
+            className="rounded-lg border border-[#d6d1c6] bg-[#fdfcf9] px-2 py-0.5 font-mono-num text-xs text-[#141413]"
           />
         </div>
       </div>
@@ -49,7 +49,7 @@ export function CalendarDownloadButton({ scored }: { scored: ScoredOffer }) {
       <button
         type="button"
         onClick={handleDownload}
-        className="inline-flex items-center justify-center gap-1.5 rounded-lg bg-[#111113] px-3.5 py-2 text-xs font-medium text-white hover:bg-[#2a2a2e] transition-colors cursor-pointer shrink-0"
+        className="inline-flex items-center justify-center gap-1.5 rounded-full bg-[#141413] px-4 py-2 text-xs font-medium text-[#fdfcf9] hover:bg-[#2a2926] transition-colors cursor-pointer shrink-0"
       >
         {downloaded ? (
           <>

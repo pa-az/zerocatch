@@ -4,7 +4,13 @@ import { useEffect, useMemo, useState } from "react";
 import { ArrowUpRight, Check } from "lucide-react";
 import { DEFAULT_PREFERENCES, scoreOffer } from "@/lib/scoring";
 import type { RawOfferTerms, ScoringPreferences } from "@/lib/types";
-import { EaseRing, VerdictText, categoryLabel, formatCAD } from "./OfferBadges";
+import {
+  EaseRing,
+  InstitutionMonogram,
+  VerdictText,
+  categoryLabel,
+  formatCAD,
+} from "./OfferBadges";
 import { CalendarDownloadButton } from "./CalendarDownloadButton";
 
 const HISA_OPTIONS = [
@@ -50,42 +56,50 @@ export function OfferDetailView({
   const { breakdown } = scored;
 
   return (
-    <article className="space-y-8 rounded-2xl border border-[#e6eaf0] bg-white p-6 sm:p-8 shadow-[0_1px_3px_rgba(15,23,42,0.04)]">
+    <article className="space-y-9 rounded-2xl border border-[#e3dfd6] bg-[#fdfcf9] p-6 sm:p-8">
       {/* Header */}
-      <header className="space-y-4 border-b border-[#e6eaf0] pb-7">
+      <header className="space-y-5 border-b border-[#e3dfd6] pb-7">
         <div className="flex flex-wrap items-center justify-between gap-3">
-          <div className="flex flex-wrap items-center gap-2 text-xs text-[#64748b]">
-            <span className="font-semibold text-[#0f172a]">{offer.institution}</span>
-            <span>·</span>
-            <span>{categoryLabel(offer.category)}</span>
-            <span>·</span>
-            <VerdictText verdict={scored.verdict} />
+          <div className="flex items-center gap-3">
+            <InstitutionMonogram
+              institution={offer.institution}
+              color={offer.institutionColor}
+            />
+            <div className="flex flex-wrap items-center gap-2 text-xs text-[#57534e]">
+              <span className="font-semibold text-[#141413]">{offer.institution}</span>
+              <span>·</span>
+              <span>{categoryLabel(offer.category)}</span>
+              <span>·</span>
+              <VerdictText verdict={scored.verdict} />
+            </div>
           </div>
           <EaseRing frictionScore={scored.frictionScore} showLabel />
         </div>
 
-        <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+        <div className="flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
           <div className="space-y-2 max-w-xl">
-            <h1 className="text-2xl sm:text-3xl font-semibold tracking-tight text-[#0f172a]">
+            <h1 className="font-serif-display text-3xl sm:text-4xl leading-[1.08] tracking-tight text-[#141413]">
               {offer.accountName}
             </h1>
-            <p className="text-[15px] leading-relaxed text-[#475569]">
+            <p className="text-[15px] leading-relaxed text-[#57534e]">
               {offer.summary}
             </p>
           </div>
 
-          <div className="sm:text-right shrink-0 tabular-nums">
-            <p className="text-xs text-[#94a3b8]">True net</p>
+          <div className="sm:text-right shrink-0">
+            <p className="font-mono-num text-[10px] uppercase tracking-[0.14em] text-[#8c867c]">
+              True net
+            </p>
             <p
-              className={`text-3xl font-semibold tracking-tight ${
+              className={`font-serif-display text-5xl leading-none tracking-tight mt-1 ${
                 scored.verdict === "Strong Yes" || scored.verdict === "Worth It"
-                  ? "text-[#0d8a58]"
-                  : "text-[#0f172a]"
+                  ? "text-[#0d6e46]"
+                  : "text-[#141413]"
               }`}
             >
               {formatCAD(breakdown.trueNetValue)}
             </p>
-            <p className="text-xs text-[#94a3b8]">
+            <p className="mt-1 font-mono-num text-[11px] text-[#8c867c]">
               ~{formatCAD(scored.effectiveHourlyRate)}/hr · {scored.estimatedMinutes} min
             </p>
           </div>
@@ -96,7 +110,7 @@ export function OfferDetailView({
             href={offer.promoUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-1 rounded-lg bg-[#0f172a] px-3.5 py-2 font-medium text-white hover:bg-[#1e293b] transition-colors"
+            className="inline-flex items-center gap-1 rounded-full bg-[#141413] px-4 py-2 font-medium text-[#fdfcf9] hover:bg-[#2a2926] transition-colors"
           >
             Official offer page
             <ArrowUpRight className="h-3.5 w-3.5" />
@@ -106,16 +120,18 @@ export function OfferDetailView({
               href={offer.termsUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1 text-[#475569] hover:text-[#0f172a] transition-colors"
+              className="inline-flex items-center gap-1 text-[#57534e] hover:text-[#141413] transition-colors"
             >
               Full terms
               <ArrowUpRight className="h-3.5 w-3.5" />
             </a>
           )}
           {offer.offerExpiresAt && (
-            <span className="text-[#94a3b8]">Expires {offer.offerExpiresAt}</span>
+            <span className="font-mono-num text-[11px] text-[#8c867c]">
+              Expires {offer.offerExpiresAt}
+            </span>
           )}
-          <span className="text-[#94a3b8] sm:ml-auto">
+          <span className="font-mono-num text-[11px] text-[#8c867c] sm:ml-auto">
             Verified {offer.lastVerifiedAt.slice(0, 10)}
           </span>
         </div>
@@ -124,22 +140,24 @@ export function OfferDetailView({
       {/* The Math */}
       <section className="space-y-4">
         <div className="flex flex-wrap items-center justify-between gap-3">
-          <h2 className="text-sm font-semibold text-[#0f172a]">The math</h2>
+          <h2 className="font-mono-num text-[11px] uppercase tracking-[0.14em] text-[#8c867c]">
+            The math
+          </h2>
 
           {(offer.feeWaiverMinBalance !== null || breakdown.idleCashLocked > 0) && (
-            <div className="flex flex-wrap items-center gap-3 text-xs text-[#475569]">
+            <div className="flex flex-wrap items-center gap-3 text-xs text-[#57534e]">
               <div className="flex items-center gap-1.5">
                 <span>HISA rate</span>
-                <div className="inline-flex rounded-lg bg-[#f1f5f9] p-0.5">
+                <div className="inline-flex rounded-full bg-[#f0ece3] p-0.5">
                   {HISA_OPTIONS.map((opt) => (
                     <button
                       key={opt.value}
                       type="button"
                       onClick={() => setPrefs((p) => ({ ...p, hisaRate: opt.value }))}
-                      className={`rounded-md px-2 py-0.5 text-[11px] cursor-pointer transition-colors ${
+                      className={`rounded-full px-2.5 py-0.5 font-mono-num text-[11px] cursor-pointer transition-colors ${
                         prefs.hisaRate === opt.value
-                          ? "bg-white text-[#0f172a] font-medium shadow-2xs"
-                          : "text-[#64748b] hover:text-[#0f172a]"
+                          ? "bg-[#141413] text-[#fdfcf9] font-medium"
+                          : "text-[#57534e] hover:text-[#141413]"
                       }`}
                     >
                       {opt.label}
@@ -149,14 +167,14 @@ export function OfferDetailView({
               </div>
 
               {offer.feeWaiverMinBalance !== null && offer.monthlyFee > 0 && (
-                <label className="inline-flex items-center gap-1.5 text-[#0f172a] cursor-pointer">
+                <label className="inline-flex items-center gap-1.5 text-[#141413] cursor-pointer">
                   <input
                     type="checkbox"
                     checked={prefs.avoidCashLockup}
                     onChange={(e) =>
                       setPrefs((p) => ({ ...p, avoidCashLockup: e.target.checked }))
                     }
-                    className="rounded accent-[#0f172a]"
+                    className="rounded accent-[#141413]"
                   />
                   <span>No cash lockup</span>
                 </label>
@@ -165,35 +183,35 @@ export function OfferDetailView({
           )}
         </div>
 
-        <div className="divide-y divide-[#eef1f6] border-t border-b border-[#e6eaf0] text-sm">
+        <div className="divide-y divide-[#ece8de] border-t border-b border-[#e3dfd6] text-sm">
           <div className="flex items-baseline justify-between py-3">
-            <span className="text-[#475569]">Headline bonus</span>
-            <span className="font-medium text-[#0f172a] tabular-nums">
+            <span className="text-[#57534e]">Headline bonus</span>
+            <span className="font-mono-num font-medium text-[#141413]">
               {formatCAD(offer.headlineBonus)}
             </span>
           </div>
 
           <div className="flex items-baseline justify-between py-3">
-            <span className="text-[#475569]">
+            <span className="text-[#57534e]">
               Monthly fees{" "}
-              <span className="text-xs text-[#94a3b8]">
+              <span className="font-mono-num text-xs text-[#8c867c]">
                 (${offer.monthlyFee.toFixed(2)}/mo)
               </span>
             </span>
-            <span className="text-[#475569] tabular-nums">
+            <span className="font-mono-num text-[#57534e]">
               {breakdown.totalFees > 0 ? `−${formatCAD(breakdown.totalFees)}` : "$0"}
             </span>
           </div>
 
           <div className="flex items-baseline justify-between py-3">
-            <span className="text-[#475569]">
+            <span className="text-[#57534e]">
               Lost savings interest{" "}
-              <span className="text-xs text-[#94a3b8]">
+              <span className="font-mono-num text-xs text-[#8c867c]">
                 ({formatCAD(breakdown.idleCashLocked)} idle at{" "}
                 {(prefs.hisaRate * 100).toFixed(1)}%)
               </span>
             </span>
-            <span className="text-[#475569] tabular-nums">
+            <span className="font-mono-num text-[#57534e]">
               {breakdown.opportunityCost > 0
                 ? `−${formatCAD(breakdown.opportunityCost)}`
                 : "$0"}
@@ -201,14 +219,14 @@ export function OfferDetailView({
           </div>
 
           <div className="flex items-baseline justify-between py-3.5 font-semibold">
-            <span className="text-[#0f172a]">Net profit</span>
-            <span className="text-[#0d8a58] tabular-nums">
+            <span className="text-[#141413]">Net profit</span>
+            <span className="font-mono-num text-[#0d6e46]">
               {formatCAD(breakdown.trueNetValue)}
             </span>
           </div>
         </div>
 
-        <p className="text-xs leading-relaxed text-[#475569]">
+        <p className="text-xs leading-relaxed text-[#57534e]">
           {breakdown.strategyExplanation}
           {breakdown.alternativeDescription ? ` ${breakdown.alternativeDescription}` : ""}
           {offer.bonusNote ? ` ${offer.bonusNote}` : ""}
@@ -217,27 +235,29 @@ export function OfferDetailView({
 
       {/* The Catch */}
       <section className="space-y-4">
-        <h2 className="text-sm font-semibold text-[#0f172a]">The catch</h2>
+        <h2 className="font-mono-num text-[11px] uppercase tracking-[0.14em] text-[#8c867c]">
+          The catch
+        </h2>
 
-        <ul className="space-y-3 border-t border-[#e6eaf0] pt-4">
+        <ul className="space-y-3 border-t border-[#e3dfd6] pt-4">
           {scored.redFlags.map((flag, i) => (
             <li key={i} className="flex items-baseline gap-3 text-sm">
               <span
                 className={`mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full ${
-                  flag.severity === "warning" ? "bg-[#0f172a]" : "bg-[#94a3b8]"
+                  flag.severity === "warning" ? "bg-[#141413]" : "bg-[#8c867c]"
                 }`}
               />
               <div>
-                <span className="font-medium text-[#0f172a]">{flag.title}. </span>
-                <span className="text-[#475569]">{flag.detail}</span>
+                <span className="font-medium text-[#141413]">{flag.title}. </span>
+                <span className="text-[#57534e]">{flag.detail}</span>
               </div>
             </li>
           ))}
 
           {offer.finePrintGotchas.map((g, i) => (
             <li key={`fp-${i}`} className="flex items-baseline gap-3 text-sm">
-              <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[#cbd5e1]" />
-              <span className="text-[#475569]">{g}</span>
+              <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[#cfc9bc]" />
+              <span className="text-[#57534e]">{g}</span>
             </li>
           ))}
         </ul>
@@ -246,13 +266,13 @@ export function OfferDetailView({
       {/* Playbook */}
       <section className="space-y-4">
         <div className="flex items-baseline justify-between">
-          <h2 className="text-sm font-semibold text-[#0f172a]">
+          <h2 className="font-mono-num text-[11px] uppercase tracking-[0.14em] text-[#8c867c]">
             Steps to claim &amp; exit cleanly
           </h2>
-          <span className="text-xs text-[#94a3b8]">Saved locally in your browser</span>
+          <span className="text-xs text-[#8c867c]">Saved locally</span>
         </div>
 
-        <ol className="divide-y divide-[#eef1f6] border-t border-b border-[#e6eaf0]">
+        <ol className="divide-y divide-[#ece8de] border-t border-b border-[#e3dfd6]">
           {scored.playbook.map((step) => {
             const done = Boolean(checkedSteps[step.stepNumber]);
             return (
@@ -260,13 +280,13 @@ export function OfferDetailView({
                 <button
                   type="button"
                   onClick={() => toggleStep(step.stepNumber)}
-                  className="w-full py-4 text-left flex items-start gap-3.5 hover:bg-[#f8fafc] -mx-2 px-2 rounded-lg transition-colors cursor-pointer"
+                  className="w-full py-4 text-left flex items-start gap-3.5 hover:bg-[#f6f4ef]/70 -mx-2 px-2 rounded-lg transition-colors cursor-pointer"
                 >
                   <span
                     className={`mt-0.5 flex h-4.5 w-4.5 shrink-0 items-center justify-center rounded-full border transition-colors ${
                       done
-                        ? "border-[#0d8a58] bg-[#0d8a58] text-white"
-                        : "border-[#cbd5e1] bg-white"
+                        ? "border-[#0d6e46] bg-[#0d6e46] text-[#fdfcf9]"
+                        : "border-[#cfc9bc] bg-[#fdfcf9]"
                     }`}
                   >
                     {done && <Check className="h-3 w-3" />}
@@ -276,14 +296,16 @@ export function OfferDetailView({
                     <div className="flex flex-wrap items-baseline justify-between gap-2">
                       <span
                         className={`text-sm font-medium ${
-                          done ? "line-through text-[#94a3b8]" : "text-[#0f172a]"
+                          done ? "line-through text-[#8c867c]" : "text-[#141413]"
                         }`}
                       >
                         {step.title}
                       </span>
-                      <span className="text-xs text-[#94a3b8]">{step.timing}</span>
+                      <span className="font-mono-num text-[11px] text-[#8c867c]">
+                        {step.timing}
+                      </span>
                     </div>
-                    <p className="mt-1 text-xs leading-relaxed text-[#475569]">
+                    <p className="mt-1 text-xs leading-relaxed text-[#57534e]">
                       {step.detail}
                     </p>
                   </div>
@@ -296,9 +318,9 @@ export function OfferDetailView({
         <CalendarDownloadButton scored={scored} />
 
         {/* Bottom Official Offer CTA */}
-        <div className="flex flex-col gap-3 border-t border-[#e6eaf0] pt-6 sm:flex-row sm:items-center sm:justify-between">
-          <p className="text-xs text-[#64748b]">
-            Ready to apply? Confirm the live promo terms on {offer.institution}&apos;s site before submitting.
+        <div className="flex flex-col gap-3 border-t border-[#e3dfd6] pt-6 sm:flex-row sm:items-center sm:justify-between">
+          <p className="text-xs text-[#57534e]">
+            Ready to apply? Confirm the live promo terms on {offer.institution}&apos;s site first.
           </p>
           <div className="flex items-center gap-3 shrink-0">
             {offer.termsUrl && offer.termsUrl !== offer.promoUrl && (
@@ -306,7 +328,7 @@ export function OfferDetailView({
                 href={offer.termsUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1 text-xs font-medium text-[#475569] hover:text-[#0f172a]"
+                className="inline-flex items-center gap-1 text-xs font-medium text-[#57534e] hover:text-[#141413]"
               >
                 Terms
                 <ArrowUpRight className="h-3.5 w-3.5" />
@@ -316,7 +338,7 @@ export function OfferDetailView({
               href={offer.promoUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 rounded-lg bg-[#0d8a58] px-4 py-2.5 text-xs font-semibold text-white hover:bg-[#0a7248] transition-colors"
+              className="inline-flex items-center gap-1.5 rounded-full bg-[#0d6e46] px-4 py-2.5 text-xs font-medium text-[#fdfcf9] hover:bg-[#095737] transition-colors"
             >
               Open official {offer.institution} offer
               <ArrowUpRight className="h-3.5 w-3.5" />

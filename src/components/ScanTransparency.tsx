@@ -6,8 +6,8 @@ export function ScanTransparency({ entries }: { entries: ScanLogEntry[] }) {
   const latestDate = entries[0]?.checkedAt.slice(0, 10) ?? "";
 
   return (
-    <details className="group border-t border-[#ebebee] pt-5 text-xs text-[#68686f]">
-      <summary className="flex cursor-pointer list-none items-center justify-between text-xs text-[#9a9aa2] hover:text-[#111113] transition-colors">
+    <details className="group border-t border-[#e3dfd6] pt-5 text-xs text-[#57534e]">
+      <summary className="flex cursor-pointer list-none items-center justify-between font-mono-num text-[11px] text-[#8c867c] hover:text-[#141413] transition-colors">
         <span>
           Sources · {entries.length} Canadian institutions verified {latestDate}
         </span>

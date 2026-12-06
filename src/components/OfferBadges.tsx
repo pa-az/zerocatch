@@ -7,13 +7,64 @@ export function formatCAD(amount: number): string {
 
 export function VerdictText({ verdict }: { verdict: VerdictLabel }) {
   const config: Record<VerdictLabel, { label: string; className: string }> = {
-    "Strong Yes": { label: "Easy win", className: "text-[#0d8a58]" },
-    "Worth It": { label: "Worth it", className: "text-[#0f172a]" },
-    Situational: { label: "Conditional", className: "text-[#475569]" },
-    Skip: { label: "Skip", className: "text-[#94a3b8]" },
+    "Strong Yes": { label: "Easy win", className: "text-[#0d6e46]" },
+    "Worth It": { label: "Worth it", className: "text-[#141413]" },
+    Situational: { label: "Conditional", className: "text-[#57534e]" },
+    Skip: { label: "Skip", className: "text-[#8c867c]" },
   };
   const { label, className } = config[verdict];
-  return <span className={`text-xs font-semibold ${className}`}>{label}</span>;
+  return <span className={`text-xs font-medium ${className}`}>{label}</span>;
+}
+
+const MONOGRAMS: Record<string, string> = {
+  CIBC: "CIBC",
+  "TD Canada Trust": "TD",
+  "RBC Royal Bank": "RBC",
+  BMO: "BMO",
+  Scotiabank: "BNS",
+  "Simplii Financial": "SM",
+  Tangerine: "TN",
+  "EQ Bank": "EQ",
+  Wealthsimple: "WS",
+  Questrade: "QT",
+  "Freedom Mobile": "FM",
+  Fizz: "FZ",
+  "Public Mobile": "PM",
+  oxio: "OX",
+  KOHO: "KH",
+  "Neo Financial": "NEO",
+  "Rakuten Canada": "RK",
+};
+
+export function InstitutionMonogram({
+  institution,
+  color,
+}: {
+  institution: string;
+  color: string;
+}) {
+  const code =
+    MONOGRAMS[institution] ??
+    institution
+      .replace(/[^A-Za-z0-9 ]/g, "")
+      .split(/\s+/)
+      .map((w) => w[0])
+      .join("")
+      .slice(0, 3)
+      .toUpperCase();
+
+  return (
+    <span
+      aria-hidden="true"
+      className="relative inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-[#e3dfd6] bg-[#f6f4ef] font-mono-num text-[10px] font-semibold tracking-tight text-[#141413]"
+    >
+      <span
+        className="absolute left-0 top-2 bottom-2 w-[2.5px] rounded-r-full"
+        style={{ backgroundColor: color }}
+      />
+      {code}
+    </span>
+  );
 }
 
 /**
@@ -30,15 +81,15 @@ export function EaseRing({
   showLabel?: boolean;
 }) {
   const ease = Math.max(0, Math.min(100, Math.round(100 - frictionScore)));
-  const strokeWidth = 2.75;
+  const strokeWidth = 2.5;
   const radius = (size - strokeWidth) / 2;
   const circumference = 2 * Math.PI * radius;
   const offset = circumference - (ease / 100) * circumference;
 
   const strokeColor =
-    ease >= 55 ? "#0d8a58" : ease >= 35 ? "#475569" : "#94a3b8";
+    ease >= 55 ? "#0d6e46" : ease >= 35 ? "#57534e" : "#a8a29e";
   const textColor =
-    ease >= 55 ? "text-[#0d8a58]" : ease >= 35 ? "text-[#334155]" : "text-[#64748b]";
+    ease >= 55 ? "text-[#0d6e46]" : ease >= 35 ? "text-[#57534e]" : "text-[#8c867c]";
   const shortTag = ease >= 65 ? "Easy" : ease >= 45 ? "Moderate" : "Heavy";
 
   return (
@@ -62,7 +113,7 @@ export function EaseRing({
             cy={size / 2}
             r={radius}
             fill="none"
-            stroke="#e6eaf0"
+            stroke="#e6e2d8"
             strokeWidth={strokeWidth}
           />
           <circle
@@ -78,14 +129,14 @@ export function EaseRing({
           />
         </svg>
         <span
-          className={`absolute text-[10px] font-semibold tabular-nums ${textColor}`}
+          className={`absolute font-mono-num text-[10px] font-medium ${textColor}`}
         >
           {ease}
         </span>
       </div>
 
       {showLabel && (
-        <span className="text-xs text-[#64748b]">{shortTag}</span>
+        <span className="text-xs text-[#57534e]">{shortTag}</span>
       )}
     </div>
   );
