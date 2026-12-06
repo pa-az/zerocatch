@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-06T13:52:09.265Z",
+  "generatedAt": "2026-12-06T21:00:02.423Z",
   "country": "CA",
   "defaultHisaRate": 0.035,
   "offers": [
@@ -74,7 +74,7 @@
         "Account must remain open for at least 12 months or the bonus may be clawed back."
       ],
       "exitInstruction": "Maintain a $4,000 balance to avoid fees for 12 months, then you may close the account or downgrade to a lower-tier product after the one-year anniversary.",
-      "lastVerifiedAt": "2026-12-06T13:51:09.422Z",
+      "lastVerifiedAt": "2026-12-06T20:59:42.701Z",
       "verificationMethod": "live_html_ai",
       "sourceHash": "7e449e20bb56f9cc"
     },
@@ -141,7 +141,7 @@
         "Overdraft protection carries a $4.97 monthly fee if used, plus 19% interest."
       ],
       "exitInstruction": "Since there is no monthly fee and no explicit clawback period beyond the 4-month qualification, you can keep the account open at $0 cost or close it after the $350 bonus is paid.",
-      "lastVerifiedAt": "2026-12-06T13:51:09.093Z",
+      "lastVerifiedAt": "2026-12-06T20:59:42.488Z",
       "verificationMethod": "live_html_ai",
       "sourceHash": "457280f05e7f088a"
     },
@@ -200,7 +200,7 @@
         "Subject to promotional terms and conditions as specified on Tangerine's official promo page."
       ],
       "exitInstruction": "Since the account carries no monthly fees, you can keep the account open indefinitely or close it at any time through online banking once your bonus has been paid out.",
-      "lastVerifiedAt": "2026-12-06T13:51:09.361Z",
+      "lastVerifiedAt": "2026-12-06T20:59:42.542Z",
       "verificationMethod": "live_html_ai",
       "sourceHash": "974a2f4d60bbf36f"
     },
@@ -267,7 +267,7 @@
         "Closing or downgrading the account within 6 months of opening will result in a clawback of the bonus."
       ],
       "exitInstruction": "Maintain a $4,000 daily balance for at least 6 months to avoid fees and clawbacks, then you may close the account or downgrade to a lower-tier product.",
-      "lastVerifiedAt": "2026-12-06T13:51:09.511Z",
+      "lastVerifiedAt": "2026-12-06T20:59:42.515Z",
       "verificationMethod": "live_html_ai",
       "sourceHash": "28a356b9d037dbe7"
     },
@@ -430,7 +430,7 @@
         "Payout can take up to 6 months from account opening."
       ],
       "exitInstruction": "Maintain the account for at least 6 months to ensure the bonus is not clawed back, then you may downgrade to the Basic Bank Account ($3.95/mo) or close the account.",
-      "lastVerifiedAt": "2026-12-06T13:51:09.950Z",
+      "lastVerifiedAt": "2026-12-06T20:59:42.787Z",
       "verificationMethod": "live_html_ai",
       "sourceHash": "8e29ef02310824a8"
     },
@@ -498,7 +498,7 @@
         "The $100 anniversary bonus requires a manual check; you must notify RBC by May 25, 2028, if it is not received."
       ],
       "exitInstruction": "After the 13th month payout, you may downgrade to the $4/month Day to Day Banking account or close the account entirely without penalty.",
-      "lastVerifiedAt": "2026-12-06T13:51:10.019Z",
+      "lastVerifiedAt": "2026-12-06T20:59:42.877Z",
       "verificationMethod": "search_grounded_ai",
       "sourceHash": "e3b0c44298fc1c14"
     },
@@ -565,7 +565,7 @@
         "Assets must be 'net new' to the platform to qualify for the percentage match calculation."
       ],
       "exitInstruction": "Wait until the 365-day hold period has fully concluded and all 12 monthly bonus installments have been deposited before moving assets to avoid a pro-rated clawback.",
-      "lastVerifiedAt": "2026-12-06T13:51:10.427Z",
+      "lastVerifiedAt": "2026-12-06T20:59:43.013Z",
       "verificationMethod": "live_html_ai",
       "sourceHash": "9bf8d3941fc4ffbd"
     },
@@ -701,7 +701,7 @@
         "Quebec residents are eligible but excluded from certain features like EQ-to-EQ transfers."
       ],
       "exitInstruction": "Since there are no monthly fees or minimum hold periods, you can transfer your funds out via Interac e-Transfer or EFT and close the account at any time without penalty.",
-      "lastVerifiedAt": "2026-12-06T13:51:21.537Z",
+      "lastVerifiedAt": "2026-12-06T20:59:55.217Z",
       "verificationMethod": "live_html_ai",
       "sourceHash": "2d79cf03bfe318a9"
     },
@@ -712,19 +712,19 @@
       "institutionColor": "#f47920",
       "country": "CA",
       "category": "telecom",
-      "title": "Freedom Mobile $25 Refer a Friend Credit",
-      "accountName": "Prepaid or Postpaid Wireless Plan ($25+/mo)",
-      "summary": "New customers who sign up via a referral link receive a one-time $25 bill credit after 30 days of active service.",
+      "title": "Freedom Mobile Referral & Special Offers",
+      "accountName": "Freedom Mobile Postpaid / Home Internet Services",
+      "summary": "Freedom Mobile offers various promotional incentives including a $25 referral credit per friend (up to $250/year) and free Starter TV for a year when bundling home internet with a mobile plan.",
       "promoUrl": "https://www.freedommobile.ca/en-CA/special-offers",
-      "termsUrl": "https://refer.freedommobile.ca/common/terms",
+      "termsUrl": "https://www.freedommobile.ca/en-CA/special-offers",
       "headlineBonus": 25,
       "bonusType": "cash",
-      "bonusNote": "Applied as a one-time service credit to the mobile bill. Both the referrer and referee must be on plans costing $25/month or more after Digital Discount.",
+      "bonusNote": "Referral credit of $25 per friend, up to a maximum of $250 per year for referring 10 friends.",
       "monthlyFee": 0,
       "feeWaiverMinBalance": null,
       "introFeeFreeMonths": 0,
       "minHoldMonths": 1,
-      "clawbackWindowMonths": 1,
+      "clawbackWindowMonths": 0,
       "requiresDirectDeposit": false,
       "directDepositMinAmount": null,
       "directDepositMonths": null,
@@ -732,53 +732,31 @@
       "requiresBundleProduct": false,
       "minInvestedTransfer": null,
       "minCashDeposit": null,
-      "creditImpact": "hard",
-      "newCustomersOnly": true,
+      "creditImpact": "soft",
+      "newCustomersOnly": false,
       "priorCustomerLookbackYears": null,
-      "eligibleProvinces": "Excludes Quebec",
+      "eligibleProvinces": "AB, BC, MB, ON",
       "offerExpiresAt": null,
-      "payoutTimelineDays": 45,
+      "payoutTimelineDays": null,
       "requirements": [
         {
-          "id": "claim-offer",
-          "label": "Claim referral offer",
-          "detail": "Visit the referral link and 'Lock in' the offer with name and email before activating service.",
-          "deadlineDays": 30,
+          "id": "refer-friend",
+          "label": "Refer a friend to Freedom Mobile",
+          "detail": "Provide your referral link or details to a friend who then activates a new line with Freedom Mobile.",
+          "deadlineDays": null,
           "type": "other"
-        },
-        {
-          "id": "activate-plan",
-          "label": "Activate eligible plan",
-          "detail": "Activate a new prepaid or postpaid plan with a minimum monthly cost of $25 (after Digital Discount).",
-          "deadlineDays": 30,
-          "type": "open_account"
-        },
-        {
-          "id": "register-number",
-          "label": "Register phone number",
-          "detail": "Return to the referral website to enter the new Freedom Mobile phone number to link the account.",
-          "deadlineDays": 30,
-          "type": "other"
-        },
-        {
-          "id": "stay-active",
-          "label": "Maintain active service",
-          "detail": "Keep the account active and in good standing for at least 30 days for validation.",
-          "deadlineDays": 30,
-          "type": "hold_account"
         }
       ],
       "finePrintGotchas": [
-        "You MUST 'lock in' the referral on the referral site BEFORE activating your SIM/eSIM.",
-        "The $25/month plan minimum is calculated AFTER the $5 Digital Discount (autopay).",
-        "Credit can take up to 45 days to appear on the bill after the 30-day validation period.",
-        "Service credits are non-refundable and cannot be used to pay for hardware (MyTab) or accessories.",
-        "Referrers are limited to 10 successful referrals per calendar year ($250 total)."
+        "Referral credits are limited to a maximum of $250 per calendar year (10 friends).",
+        "Credits are applied as service credits and have no cash value.",
+        "Referred accounts must remain active and in good standing to receive credits.",
+        "Offers are subject to change or cancellation without notice."
       ],
-      "exitInstruction": "Since there is no long-term contract for BYOP, you can port out to another carrier once the $25 credit has been applied to your balance.",
-      "lastVerifiedAt": "2026-12-06T13:53:15.613Z",
-      "verificationMethod": "search_grounded_ai",
-      "sourceHash": null
+      "exitInstruction": "Maintain your active Freedom Mobile line to continue receiving service credits.",
+      "lastVerifiedAt": "2026-12-06T20:59:58.398Z",
+      "verificationMethod": "live_html_ai",
+      "sourceHash": "6fc05cbc91d68da9"
     },
     {
       "id": "fizz-mobile-switch-credit",
@@ -787,14 +765,14 @@
       "institutionColor": "#00c853",
       "country": "CA",
       "category": "telecom",
-      "title": "Fizz $25 Referral Bonus",
-      "accountName": "Fizz Mobile or Home Internet Plan",
-      "summary": "New members who sign up for a mobile or internet plan using a referral code receive a $25 credit applied to their third monthly bill.",
+      "title": "Fizz Referral Program $25 Bill Credit",
+      "accountName": "Fizz Mobile or Internet Plan",
+      "summary": "Sign up for a Fizz mobile or home internet plan using a member's referral code to receive a one-time $25 discount applied to your third monthly payment.",
       "promoUrl": "https://fizz.ca/en/offers",
-      "termsUrl": "https://fizz.ca/en/faq/how-do-i-invite-friends-to-join-fizz",
+      "termsUrl": "https://fizz.ca/en",
       "headlineBonus": 25,
       "bonusType": "cash",
-      "bonusNote": "Bonus is applied as a one-time credit on the third monthly payment. Monthly plan costs vary based on selection (e.g., Mobile from $20/mo, Internet from $45/mo).",
+      "bonusNote": "Applied as a one-time discount on your third monthly payment.",
       "monthlyFee": 0,
       "feeWaiverMinBalance": null,
       "introFeeFreeMonths": 0,
@@ -807,45 +785,38 @@
       "requiresBundleProduct": false,
       "minInvestedTransfer": null,
       "minCashDeposit": null,
-      "creditImpact": "soft",
+      "creditImpact": "none",
       "newCustomersOnly": true,
       "priorCustomerLookbackYears": null,
-      "eligibleProvinces": "BC, AB, MB, ON, QC",
+      "eligibleProvinces": "Quebec, Alberta, British Columbia, Manitoba, Ontario",
       "offerExpiresAt": null,
-      "payoutTimelineDays": 90,
+      "payoutTimelineDays": null,
       "requirements": [
         {
-          "id": "referral-code",
-          "label": "Use referral code",
-          "detail": "Enter a valid member referral code during the activation of your first Fizz plan.",
-          "deadlineDays": 0,
+          "id": "open-account",
+          "label": "Activate a Fizz plan",
+          "detail": "Activate your first Fizz mobile or home internet plan using a member's referral code.",
+          "deadlineDays": null,
           "type": "open_account"
         },
         {
-          "id": "first-payment",
-          "label": "Make first payment",
-          "detail": "Pay your first full monthly bill in full.",
-          "deadlineDays": 30,
-          "type": "other"
-        },
-        {
-          "id": "second-payment",
-          "label": "Make second payment",
-          "detail": "Pay your second full monthly bill in full to trigger the bonus for the third month.",
-          "deadlineDays": 60,
-          "type": "other"
+          "id": "maintain-service",
+          "label": "Keep service active for 3 months",
+          "detail": "Maintain your active plan through your third billing cycle so the $25 referral credit can be applied.",
+          "deadlineDays": 90,
+          "type": "hold_account"
         }
       ],
       "finePrintGotchas": [
-        "Bonus is only applied to the third monthly payment, meaning you must remain a customer for at least two full billing cycles.",
-        "The referral code must be entered at the time of activation; it cannot be added retroactively.",
-        "If the plan is cancelled or downgraded to a non-qualifying status before the third month, the bonus is forfeited.",
-        "Trial periods do not count toward the two-month payment requirement for the referral bonus."
+        "The $25 bonus is only applied as a bill credit specifically on your third monthly payment.",
+        "Valid only for new members activating their very first Fizz plan.",
+        "Must use a valid member referral code during the initial sign-up process.",
+        "Plans are month-to-month, but closing the account before the third payment forfeits the bonus."
       ],
-      "exitInstruction": "Since Fizz plans are month-to-month with no contracts, you can cancel via your online account dashboard at any time after the $25 credit has been applied to your third bill.",
-      "lastVerifiedAt": "2026-12-06T13:51:32.795Z",
+      "exitInstruction": "To safely cancel your service without penalty, ensure your third monthly payment with the $25 credit applied has cleared, then cancel your month-to-month plan directly from your Fizz online account.",
+      "lastVerifiedAt": "2026-12-06T20:59:57.058Z",
       "verificationMethod": "live_html_ai",
-      "sourceHash": "1cb4715487833dad"
+      "sourceHash": "bad9a670192a67f9"
     },
     {
       "id": "public-mobile-byop-credit",
@@ -911,7 +882,7 @@
         "SIM card kits ($10) or eSIM activation fees may apply depending on current hardware promotions."
       ],
       "exitInstruction": "Since there are no contracts, simply disable 'Subcription Auto-Renew' in the Public Mobile app to stop service at the end of your current 30-day cycle.",
-      "lastVerifiedAt": "2026-12-06T13:52:02.705Z",
+      "lastVerifiedAt": "2026-12-06T20:59:58.546Z",
       "verificationMethod": "search_grounded_ai",
       "sourceHash": "301dc171e5fa8c5f"
     },
@@ -971,7 +942,7 @@
         "Referral credits are non-refundable and have no cash value if you close the account."
       ],
       "exitInstruction": "Log into the oxio Client Portal, navigate to 'My Plan', and select 'Cancel my plan' to set a cancellation date 2-30 days in advance; ensure you return the modem/router using the prepaid label emailed to you.",
-      "lastVerifiedAt": "2026-12-06T13:51:41.025Z",
+      "lastVerifiedAt": "2026-12-06T20:59:58.584Z",
       "verificationMethod": "search_grounded_ai",
       "sourceHash": "eab3469ddd26a443"
     },
@@ -982,82 +953,14 @@
       "institutionColor": "#2563eb",
       "country": "CA",
       "category": "fintech",
-      "title": "KOHO Referral Sign-Up Bonus",
-      "accountName": "KOHO Account (Core, Essential, Extra, or Everything)",
-      "summary": "New users get a $20 to $40 cash bonus (depending on the specific referral code used) after making a first purchase of at least $20 within 30 days of account opening.",
+      "title": "KOHO Free Spending & Savings Account",
+      "accountName": "KOHO Account",
+      "summary": "KOHO is a digital spending and savings account offering high interest on balances and cash back on everyday purchases with no mandatory monthly fees or minimum balances on the core tier.",
       "promoUrl": "https://www.koho.ca/",
-      "termsUrl": "https://help.koho.ca/en/articles/1645347-how-to-claim-your-reward-as-a-koho-referee",
-      "headlineBonus": 20,
+      "termsUrl": null,
+      "headlineBonus": 0,
       "bonusType": "cash",
-      "bonusNote": "The standard referral bonus is $20. Some partner codes (e.g., KOHOBONUS40) may offer $40. Alternatively, some referrals offer 3 months of the 'Everything' plan free (valued at ~$66) instead of cash.",
-      "monthlyFee": 0,
-      "feeWaiverMinBalance": null,
-      "introFeeFreeMonths": 0,
-      "minHoldMonths": 1,
-      "clawbackWindowMonths": 0,
-      "requiresDirectDeposit": false,
-      "directDepositMinAmount": null,
-      "directDepositMonths": null,
-      "requiresBillOrPadCount": 0,
-      "requiresBundleProduct": false,
-      "minInvestedTransfer": null,
-      "minCashDeposit": 20,
-      "creditImpact": "none",
-      "newCustomersOnly": true,
-      "priorCustomerLookbackYears": null,
-      "eligibleProvinces": "All of Canada",
-      "offerExpiresAt": "2026-12-31",
-      "payoutTimelineDays": 5,
-      "requirements": [
-        {
-          "id": "open-account",
-          "label": "Open a new KOHO account",
-          "detail": "Sign up using a valid referral link or enter a referral code during the registration process.",
-          "deadlineDays": null,
-          "type": "open_account"
-        },
-        {
-          "id": "verify-id",
-          "label": "Complete identity verification",
-          "detail": "Complete the in-app ID verification process to activate the account.",
-          "deadlineDays": 30,
-          "type": "other"
-        },
-        {
-          "id": "first-purchase",
-          "label": "Make a $20+ purchase",
-          "detail": "Make a single purchase of at least $20 using your virtual or physical KOHO Mastercard.",
-          "deadlineDays": 30,
-          "type": "debit_purchases"
-        }
-      ],
-      "finePrintGotchas": [
-        "The referral code MUST be entered during sign-up; it cannot be added retroactively once the account is created.",
-        "The $20 minimum must be a single transaction; cumulative smaller purchases typically do not trigger the bonus.",
-        "Excluded transactions include ATM withdrawals, E-transfers, gift card purchases, and gambling/lottery payments.",
-        "If you choose the '3 months free Everything plan' offer, the plan will auto-renew at the full price ($19/mo or current rate) unless you downgrade before the trial ends.",
-        "Referral bonuses are capped at 50 successful referrals per account holder."
-      ],
-      "exitInstruction": "Since the Core/Essential plan has no monthly fee, you can simply stop using the card or close the account via in-app chat support once the bonus is spent.",
-      "lastVerifiedAt": "2026-12-06T13:53:15.920Z",
-      "verificationMethod": "search_grounded_ai",
-      "sourceHash": null
-    },
-    {
-      "id": "neo-everyday-welcome-bonus",
-      "slug": "neo-everyday-welcome-bonus",
-      "institution": "Neo Financial",
-      "institutionColor": "#0f172a",
-      "country": "CA",
-      "category": "fintech",
-      "title": "Neo Financial Referral Welcome Bonus",
-      "accountName": "Neo Credit Card and Neo Everyday Account",
-      "summary": "Get a $25 cash bonus upon approval for a Neo Mastercard and an additional $10 bonus when you open a Neo Everyday account and deposit at least $50.",
-      "promoUrl": "https://www.neofinancial.com/",
-      "termsUrl": "https://www.neofinancial.com/legal/rewards-policy",
-      "headlineBonus": 35,
-      "bonusType": "cash",
-      "bonusNote": "The bonus is split: $25 for credit card approval and $10 for opening a Neo Everyday (Money) account with a $50 deposit. Bonuses are paid as cashback rewards that can be cashed out to your account.",
+      "bonusNote": "No active direct sign-up cash bonus or headline cash promotion is currently featured on the main landing page, other than ongoing features like cash back and interest earning.",
       "monthlyFee": 0,
       "feeWaiverMinBalance": null,
       "introFeeFreeMonths": 0,
@@ -1069,47 +972,83 @@
       "requiresBillOrPadCount": 0,
       "requiresBundleProduct": false,
       "minInvestedTransfer": null,
-      "minCashDeposit": 50,
-      "creditImpact": "hard",
-      "newCustomersOnly": true,
+      "minCashDeposit": null,
+      "creditImpact": "none",
+      "newCustomersOnly": false,
       "priorCustomerLookbackYears": null,
       "eligibleProvinces": "All of Canada",
-      "offerExpiresAt": "2027-03-31",
-      "payoutTimelineDays": 3,
+      "offerExpiresAt": null,
+      "payoutTimelineDays": null,
       "requirements": [
         {
-          "id": "referral-signup",
-          "label": "Sign up with referral code",
-          "detail": "Must use a valid referral link or enter a referral code during the initial sign-up process.",
-          "deadlineDays": 90,
+          "id": "open-account",
+          "label": "Open a KOHO account",
+          "detail": "Sign up for a KOHO spending and savings account online or through the mobile app.",
+          "deadlineDays": null,
           "type": "open_account"
-        },
-        {
-          "id": "card-approval",
-          "label": "Get approved for Neo Mastercard",
-          "detail": "Complete the credit card application and receive approval to trigger the $25 bonus.",
-          "deadlineDays": 90,
-          "type": "other"
-        },
-        {
-          "id": "deposit-funds",
-          "label": "Deposit $50 into Everyday account",
-          "detail": "Open a Neo Everyday (Money) account and deposit a minimum of $50 to trigger the $10 bonus.",
-          "deadlineDays": 90,
-          "type": "deposit_cash"
         }
       ],
       "finePrintGotchas": [
-        "Referral code must be entered during sign-up; it cannot be added retroactively to an existing account.",
-        "Credit card bonus is subject to credit approval; secured card options may qualify but still require the application process.",
-        "The $10 Everyday account bonus requires the deposit to settle before the credit is issued.",
-        "Offer is strictly for new customers who have never held a Neo Financial account previously.",
-        "Bonuses are issued to the Neo Rewards balance and must be manually cashed out to a Neo account."
+        "Optional paid plans or add-ons like Cover Bundle and Credit Building involve separate subscription fees.",
+        "Cash back rates and interest rates are subject to change without prior notice.",
+        "Accounts not earning interest are not eligible for CDIC deposit protection."
       ],
-      "exitInstruction": "Since there are no monthly fees or minimum hold periods, you can close the account at any time by contacting Neo support, but ensure you have cashed out your rewards balance first.",
-      "lastVerifiedAt": "2026-12-06T13:53:14.522Z",
-      "verificationMethod": "search_grounded_ai",
-      "sourceHash": null
+      "exitInstruction": "You can close your KOHO account at any time directly through the app or by contacting customer support with zero penalty since there are no mandatory lock-in periods or monthly maintenance fees.",
+      "lastVerifiedAt": "2026-12-06T21:00:00.421Z",
+      "verificationMethod": "live_html_ai",
+      "sourceHash": "cbb14da9ee0dd293"
+    },
+    {
+      "id": "neo-everyday-welcome-bonus",
+      "slug": "neo-everyday-welcome-bonus",
+      "institution": "Neo Financial",
+      "institutionColor": "#0f172a",
+      "country": "CA",
+      "category": "fintech",
+      "title": "Neo Financial General Sign-Up Offer",
+      "accountName": "Neo Money & Credit Products",
+      "summary": "Neo Financial offers flexible spending and credit-building accounts with high-yield interest and cashback rewards, though no specific headline cash sign-up bonus is currently advertised on their main landing page.",
+      "promoUrl": "https://www.neofinancial.com/",
+      "termsUrl": "https://www.neofinancial.com/legal/terms-conditions",
+      "headlineBonus": 0,
+      "bonusType": "cash",
+      "bonusNote": "No explicit one-time sign-up cash bonus or promotion is currently listed on the standard public homepage.",
+      "monthlyFee": 0,
+      "feeWaiverMinBalance": null,
+      "introFeeFreeMonths": 0,
+      "minHoldMonths": 0,
+      "clawbackWindowMonths": 0,
+      "requiresDirectDeposit": false,
+      "directDepositMinAmount": null,
+      "directDepositMonths": null,
+      "requiresBillOrPadCount": 0,
+      "requiresBundleProduct": false,
+      "minInvestedTransfer": null,
+      "minCashDeposit": null,
+      "creditImpact": "soft",
+      "newCustomersOnly": true,
+      "priorCustomerLookbackYears": null,
+      "eligibleProvinces": "All of Canada",
+      "offerExpiresAt": null,
+      "payoutTimelineDays": null,
+      "requirements": [
+        {
+          "id": "open-account",
+          "label": "Open a Neo account",
+          "detail": "Sign up for a Neo Money account or credit card online.",
+          "deadlineDays": null,
+          "type": "open_account"
+        }
+      ],
+      "finePrintGotchas": [
+        "No guaranteed headline cash bonus is active on the standard public page.",
+        "Credit products may involve credit checks and terms depending on the selected card type (secured vs unsecured).",
+        "Certain rewards or interest rates require specific paid membership tiers."
+      ],
+      "exitInstruction": "Contact Neo Financial customer support through the mobile app or help center to close your account safely with no remaining balance.",
+      "lastVerifiedAt": "2026-12-06T21:00:00.336Z",
+      "verificationMethod": "live_html_ai",
+      "sourceHash": "25b00d219199ef39"
     },
     {
       "id": "rakuten-canada-welcome-bonus",
@@ -1118,66 +1057,50 @@
       "institutionColor": "#bf0000",
       "country": "CA",
       "category": "fintech",
-      "title": "Rakuten Canada $30 Referral Sign-Up Bonus",
-      "accountName": "Rakuten Canada Member Account",
-      "summary": "Join Rakuten Canada via a referral link and spend at least $30 on eligible cashback purchases within 90 days to receive a $30 cash bonus.",
+      "title": "Rakuten Canada Sign-Up $5 Bonus",
+      "accountName": "Rakuten Member Account",
+      "summary": "Join Rakuten Canada for free and earn a concrete sign-up bonus by making qualifying cash back purchases through their shopping portal.",
       "promoUrl": "https://www.rakuten.ca/",
-      "termsUrl": "https://www.rakuten.ca/help/article/referral-program-terms-360002101348",
-      "headlineBonus": 30,
+      "termsUrl": "https://www.rakuten.ca/help/terms-conditions",
+      "headlineBonus": 5,
       "bonusType": "cash",
-      "bonusNote": "The standard bonus is $30 for a $30 spend. Limited-time promotions frequently increase this to $40 or $50 (e.g., a $40 offer ran Nov 11-26, 2026). The bonus amount is typically a 1:1 match of the minimum spend requirement.",
+      "bonusNote": "Standard welcome bonus typically requires making a qualifying purchase within a specified period after joining.",
       "monthlyFee": 0,
       "feeWaiverMinBalance": null,
       "introFeeFreeMonths": 0,
-      "minHoldMonths": 3,
-      "clawbackWindowMonths": 3,
+      "minHoldMonths": 0,
+      "clawbackWindowMonths": 0,
       "requiresDirectDeposit": false,
       "directDepositMinAmount": null,
       "directDepositMonths": null,
       "requiresBillOrPadCount": 0,
       "requiresBundleProduct": false,
       "minInvestedTransfer": null,
-      "minCashDeposit": 30,
+      "minCashDeposit": null,
       "creditImpact": "none",
       "newCustomersOnly": true,
       "priorCustomerLookbackYears": null,
       "eligibleProvinces": "All of Canada",
       "offerExpiresAt": null,
-      "payoutTimelineDays": 90,
+      "payoutTimelineDays": null,
       "requirements": [
         {
           "id": "open-account",
-          "label": "Sign up via referral link",
-          "detail": "Must create a new Rakuten Canada account specifically through a valid referral link to track the bonus.",
+          "label": "Sign up for a free account",
+          "detail": "Create a new Rakuten Canada membership account.",
           "deadlineDays": null,
           "type": "open_account"
-        },
-        {
-          "id": "qualifying-purchase",
-          "label": "Spend $30+ on eligible items",
-          "detail": "Place qualifying orders totaling $30 or more (pre-tax/shipping) at partner stores via Rakuten within 90 days.",
-          "deadlineDays": 90,
-          "type": "debit_purchases"
-        },
-        {
-          "id": "hold-purchases",
-          "label": "Avoid returns or cancellations",
-          "detail": "Purchases must be confirmed by the retailer; returns or cancellations that drop the total below $30 will forfeit the bonus.",
-          "deadlineDays": 90,
-          "type": "hold_account"
         }
       ],
       "finePrintGotchas": [
-        "Bonus is only paid out during Rakuten's quarterly schedule (Feb 15, May 15, Aug 15, Nov 15).",
-        "Minimum spend requirement is calculated on the net price (excluding taxes, shipping, and gift cards).",
-        "Account must have at least $5.01 in 'earned' cashback (excluding bonuses) to trigger a payout.",
-        "Self-referrals or duplicate accounts will result in immediate disqualification and potential account closure.",
-        "Purchases must be initiated through the Rakuten portal, app, or extension to be tracked."
+        "Bonus eligibility requires completing a qualifying purchase within the designated window after sign-up.",
+        "Accounts are limited to one sign-up bonus per individual or household.",
+        "Cash back is paid out on a quarterly schedule via Interac, PayPal, or cheque once minimum thresholds are met."
       ],
-      "exitInstruction": "There is no fee to keep the account; if desired, you can request account closure via Member Services after your 'Big Fat Check' or PayPal payment clears.",
-      "lastVerifiedAt": "2026-12-06T13:53:14.875Z",
-      "verificationMethod": "search_grounded_ai",
-      "sourceHash": null
+      "exitInstruction": "You can stop using the account at any time with no penalty, or contact customer support to close your membership.",
+      "lastVerifiedAt": "2026-12-06T21:00:02.422Z",
+      "verificationMethod": "live_html_ai",
+      "sourceHash": "2c5fb7d816d42d03"
     }
   ]
 }
