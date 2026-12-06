@@ -42,15 +42,15 @@ export function PromoAnalyzer() {
 
   return (
     <div className="space-y-8">
-      <div className="space-y-5 rounded-2xl border border-[#e3dfd6] bg-[#fdfcf9] p-6">
-        <div className="flex items-center gap-5 border-b border-[#ece8de] pb-2.5 text-[13px]">
+      <div className="space-y-5 rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-6">
+        <div className="flex items-center gap-5 border-b border-[var(--border)] pb-2.5 text-[13px]">
           <button
             type="button"
             onClick={() => setMode("url")}
             className={`pb-2.5 -mb-2.75 transition-colors cursor-pointer ${
               mode === "url"
-                ? "font-semibold text-[#141413] border-b-[1.5px] border-[#141413]"
-                : "text-[#57534e] hover:text-[#141413]"
+                ? "font-semibold text-[var(--ink)] border-b-2 border-[var(--accent)]"
+                : "text-[var(--ink-secondary)] hover:text-[var(--ink)]"
             }`}
           >
             Promo URL
@@ -60,8 +60,8 @@ export function PromoAnalyzer() {
             onClick={() => setMode("text")}
             className={`pb-2.5 -mb-2.75 transition-colors cursor-pointer ${
               mode === "text"
-                ? "font-semibold text-[#141413] border-b-[1.5px] border-[#141413]"
-                : "text-[#57534e] hover:text-[#141413]"
+                ? "font-semibold text-[var(--ink)] border-b-2 border-[var(--accent)]"
+                : "text-[var(--ink-secondary)] hover:text-[var(--ink)]"
             }`}
           >
             Paste fine print
@@ -70,7 +70,7 @@ export function PromoAnalyzer() {
             <button
               type="button"
               onClick={() => setText(SAMPLE_PROMO_TEXT)}
-              className="ml-auto text-xs text-[#57534e] hover:text-[#141413] cursor-pointer"
+              className="ml-auto text-xs font-medium text-[var(--ink-secondary)] hover:text-[var(--ink)] cursor-pointer"
             >
               Try example
             </button>
@@ -85,7 +85,7 @@ export function PromoAnalyzer() {
               placeholder="https://www.cibc.com/en/special-offers/smart-cash-offer.html"
               value={url}
               onChange={(e) => setUrl(e.target.value)}
-              className="w-full rounded-xl border border-[#d6d1c6] bg-[#f6f4ef]/60 px-4 py-3 text-sm text-[#141413] placeholder:text-[#a8a29e] focus:border-[#141413] focus:bg-[#fdfcf9] focus:outline-none"
+              className="w-full rounded-xl border border-[var(--border-strong)] bg-[var(--surface-alt)] px-4 py-3 text-sm text-[var(--ink)] placeholder:text-[var(--ink-muted)] focus:border-[var(--accent)] focus:outline-none"
             />
           ) : (
             <textarea
@@ -94,18 +94,18 @@ export function PromoAnalyzer() {
               placeholder="Paste the ad copy, targeted email, or terms and conditions..."
               value={text}
               onChange={(e) => setText(e.target.value)}
-              className="w-full rounded-xl border border-[#d6d1c6] bg-[#f6f4ef]/60 px-4 py-3 text-sm text-[#141413] placeholder:text-[#a8a29e] focus:border-[#141413] focus:bg-[#fdfcf9] focus:outline-none"
+              className="w-full rounded-xl border border-[var(--border-strong)] bg-[var(--surface-alt)] px-4 py-3 text-sm text-[var(--ink)] placeholder:text-[var(--ink-muted)] focus:border-[var(--accent)] focus:outline-none"
             />
           )}
 
           <div className="flex items-center justify-between gap-3">
-            <span className="text-xs text-[#8c867c]">
+            <span className="text-xs text-[var(--ink-muted)]">
               Deducts fees, cash lockup drag, and clawback risk automatically.
             </span>
             <button
               type="submit"
               disabled={loading}
-              className="inline-flex items-center gap-2 rounded-full bg-[#141413] px-5 py-2.5 text-xs font-medium text-[#fdfcf9] hover:bg-[#2a2926] disabled:opacity-50 transition-colors cursor-pointer shrink-0"
+              className="inline-flex items-center gap-2 rounded-lg bg-[var(--accent)] px-5 py-2.5 text-xs font-semibold text-[var(--accent-ink)] hover:bg-[var(--accent-hover)] disabled:opacity-50 transition-colors cursor-pointer shrink-0"
             >
               {loading ? (
                 <>
@@ -119,7 +119,7 @@ export function PromoAnalyzer() {
           </div>
         </form>
 
-        {error && <p className="text-xs text-rose-700">{error}</p>}
+        {error && <p className="text-xs font-medium text-rose-500">{error}</p>}
       </div>
 
       {result && <OfferDetailView offer={result.raw} />}

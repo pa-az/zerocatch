@@ -32,14 +32,14 @@ export function AlertSignup() {
   return (
     <section
       id="alerts"
-      className="scroll-mt-24 rounded-2xl border border-[#e3dfd6] bg-[#fdfcf9] p-5 sm:p-6"
+      className="scroll-mt-24 rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-5 sm:p-6"
     >
       <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <h2 className="font-serif-display text-2xl leading-tight text-[#141413]">
-            Get notified when a real deal drops.
+          <h2 className="text-base font-semibold tracking-tight text-[var(--ink)]">
+            Get notified when a real deal drops
           </h2>
-          <p className="mt-0.5 text-xs text-[#57534e]">
+          <p className="mt-0.5 text-xs text-[var(--ink-secondary)]">
             Only sent for low-catch Canadian offers above your threshold.
           </p>
         </div>
@@ -49,7 +49,7 @@ export function AlertSignup() {
             aria-label="Minimum net gain"
             value={minNetBonus}
             onChange={(e) => setMinNetBonus(Number(e.target.value))}
-            className="rounded-full border border-[#d6d1c6] bg-[#f6f4ef] px-3 py-2 font-mono-num text-xs text-[#141413] focus:border-[#141413] focus:outline-none"
+            className="rounded-lg border border-[var(--border-strong)] bg-[var(--surface-alt)] px-3 py-2 font-mono-num text-xs font-medium text-[var(--ink)] focus:border-[var(--accent)] focus:outline-none"
           >
             <option value={150}>$150+ net</option>
             <option value={200}>$200+ net</option>
@@ -63,13 +63,13 @@ export function AlertSignup() {
             placeholder="you@example.com"
             value={email}
             onChange={(e) => setEmail(e.target.value)}
-            className="rounded-full border border-[#d6d1c6] bg-[#fdfcf9] px-3.5 py-2 text-xs text-[#141413] placeholder:text-[#a8a29e] focus:border-[#141413] focus:outline-none sm:w-52"
+            className="rounded-lg border border-[var(--border-strong)] bg-[var(--surface-alt)] px-3 py-2 text-xs text-[var(--ink)] placeholder:text-[var(--ink-muted)] focus:border-[var(--accent)] focus:outline-none sm:w-52"
           />
 
           <button
             type="submit"
             disabled={status === "submitting"}
-            className="rounded-full bg-[#141413] px-4 py-2 text-xs font-medium text-[#fdfcf9] hover:bg-[#2a2926] disabled:opacity-50 transition-colors cursor-pointer whitespace-nowrap"
+            className="rounded-lg bg-[var(--btn-bg)] px-4 py-2 text-xs font-semibold text-[var(--btn-ink)] hover:bg-[var(--btn-hover)] disabled:opacity-50 transition-colors cursor-pointer whitespace-nowrap"
           >
             {status === "submitting" ? "Saving..." : "Notify me"}
           </button>
@@ -77,10 +77,10 @@ export function AlertSignup() {
       </div>
 
       {status === "success" && (
-        <p className="mt-2.5 text-xs text-[#0d6e46]">{message}</p>
+        <p className="mt-2.5 text-xs font-medium text-[var(--accent)]">{message}</p>
       )}
       {status === "error" && (
-        <p className="mt-2.5 text-xs text-rose-700">{message}</p>
+        <p className="mt-2.5 text-xs font-medium text-rose-500">{message}</p>
       )}
     </section>
   );

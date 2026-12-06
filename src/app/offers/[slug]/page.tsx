@@ -22,7 +22,7 @@ export default async function OfferDetailPage({
     <div className="mx-auto max-w-3xl px-5 pt-10 pb-6 sm:px-6 sm:pt-14 space-y-8">
       <Link
         href="/"
-        className="inline-flex items-center gap-1.5 text-xs text-[#68686f] hover:text-[#111113] transition-colors"
+        className="inline-flex items-center gap-1.5 text-xs font-medium text-[var(--ink-secondary)] hover:text-[var(--ink)] transition-colors"
       >
         <ArrowLeft className="h-3.5 w-3.5" />
         All offers

@@ -13,17 +13,17 @@ export default function HomePage() {
   const scanLog = loadScanLog();
 
   return (
-    <div className="mx-auto max-w-4xl px-5 pt-10 pb-6 sm:px-6 sm:pt-14 space-y-14">
-      {/* Editorial Hero + Interactive "The Ad vs. After Fine Print" Visual */}
-      <header className="grid gap-8 md:grid-cols-[1.15fr_0.85fr] md:items-center">
-        <div className="space-y-4">
-          <h1 className="font-serif-display text-4xl sm:text-[54px] leading-[1.03] tracking-tight text-[#141413]">
+    <div className="mx-auto max-w-4xl px-5 pt-10 pb-6 sm:px-6 sm:pt-14 space-y-12">
+      {/* Option A Hero: Bold Geometric Sans + Interactive Ad vs. Fine Print Card */}
+      <header className="grid gap-8 md:grid-cols-[1.05fr_0.95fr] md:items-center">
+        <div className="space-y-3.5">
+          <h1 className="text-4xl sm:text-[46px] font-bold leading-[1.08] tracking-[-0.03em] text-[var(--ink)]">
             Real cash,
             <br />
-            <span className="italic text-[#0d6e46]">minus the catch.</span>
+            minus the catch.
           </h1>
-          <p className="max-w-md text-[15px] leading-relaxed text-[#57534e]">
-            Canadian sign-up offers ranked by what you actually keep after monthly fees, cash lockups, and clawbacks.
+          <p className="max-w-md text-[15px] leading-relaxed text-[var(--ink-secondary)]">
+            Canadian bank, brokerage, telecom, and fintech promos ranked by true net payout.
           </p>
         </div>
 
@@ -34,13 +34,13 @@ export default function HomePage() {
       <OfferRadar offers={catalog.offers} />
 
       {/* Quiet link to dedicated fine-print checker */}
-      <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between border-t border-[#e3dfd6] pt-6 text-[13px]">
-        <p className="text-[#57534e]">
+      <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between border-t border-[var(--border)] pt-6 text-[13px]">
+        <p className="text-[var(--ink-secondary)]">
           Spotted an ad or email offer not listed above?
         </p>
         <Link
           href="/check"
-          className="inline-flex items-center gap-1 font-medium text-[#141413] hover:text-[#0d6e46] transition-colors"
+          className="inline-flex items-center gap-1 font-semibold text-[var(--ink)] hover:text-[var(--accent)] transition-colors"
         >
           <span>Check any promo&apos;s fine print</span>
           <ArrowRight className="h-3.5 w-3.5" />

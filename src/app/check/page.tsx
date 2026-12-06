@@ -8,17 +8,17 @@ export default function CheckPromoPage() {
       <div className="space-y-4">
         <Link
           href="/"
-          className="inline-flex items-center gap-1.5 text-xs text-[#57534e] hover:text-[#141413] transition-colors"
+          className="inline-flex items-center gap-1.5 text-xs font-medium text-[var(--ink-secondary)] hover:text-[var(--ink)] transition-colors"
         >
           <ArrowLeft className="h-3.5 w-3.5" />
           All offers
         </Link>
 
         <div className="space-y-2">
-          <h1 className="font-serif-display text-3xl sm:text-4xl leading-tight tracking-tight text-[#141413]">
+          <h1 className="text-3xl font-bold tracking-tight text-[var(--ink)]">
             Check a promo
           </h1>
-          <p className="text-[15px] text-[#57534e]">
+          <p className="text-[15px] text-[var(--ink-secondary)]">
             Paste an official offer link or copy from an ad or email to see the real net value and strings attached.
           </p>
         </div>

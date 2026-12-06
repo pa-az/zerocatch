@@ -3,28 +3,26 @@
 import { useState } from "react";
 
 /**
- * Interactive hero slip that visually demonstrates ZeroCatch in 2 seconds:
- * flip between what a bank advertises ("The ad") and what you actually keep ("The catch").
+ * Option A signature hero card: high-contrast toggle between "The ad" and "After fine print".
  */
 export function HeroRealityCard() {
   const [view, setView] = useState<"reality" | "ad">("reality");
 
   return (
-    <div className="rounded-2xl border border-[#dcd7cc] bg-[#fdfcf9] p-5 shadow-[0_8px_30px_rgba(20,20,19,0.05)]">
-      {/* Top toggle */}
-      <div className="flex items-center justify-between gap-2 border-b border-[#ece8de] pb-3">
-        <span className="font-mono-num text-[10px] uppercase tracking-[0.14em] text-[#8c867c]">
-          Example · Chequing Promo
-        </span>
-
-        <div className="inline-flex rounded-full bg-[#f0ece3] p-0.5 text-[11px]">
+    <div
+      className="rounded-2xl border border-[var(--accent-border)] bg-[var(--surface)] p-5 sm:p-6 transition-shadow"
+      style={{ boxShadow: "var(--hero-glow)" }}
+    >
+      {/* Centered segmented toggle like Option A */}
+      <div className="flex justify-center">
+        <div className="inline-flex rounded-full border border-[var(--border)] bg-[var(--pill-bg)] p-0.5 text-xs">
           <button
             type="button"
             onClick={() => setView("ad")}
-            className={`rounded-full px-2.5 py-0.5 transition-colors cursor-pointer ${
+            className={`rounded-full px-3.5 py-1 font-medium transition-colors cursor-pointer ${
               view === "ad"
-                ? "bg-[#141413] text-[#fdfcf9] font-medium"
-                : "text-[#57534e] hover:text-[#141413]"
+                ? "bg-[var(--btn-bg)] text-[var(--btn-ink)]"
+                : "text-[var(--ink-secondary)] hover:text-[var(--ink)]"
             }`}
           >
             The ad
@@ -32,10 +30,10 @@ export function HeroRealityCard() {
           <button
             type="button"
             onClick={() => setView("reality")}
-            className={`rounded-full px-2.5 py-0.5 transition-colors cursor-pointer ${
+            className={`rounded-full px-3.5 py-1 font-medium transition-colors cursor-pointer ${
               view === "reality"
-                ? "bg-[#0d6e46] text-[#fdfcf9] font-medium"
-                : "text-[#57534e] hover:text-[#141413]"
+                ? "bg-[var(--surface-hover)] text-[var(--ink)] border border-[var(--border-strong)]"
+                : "text-[var(--ink-secondary)] hover:text-[var(--ink)]"
             }`}
           >
             After fine print
@@ -44,46 +42,31 @@ export function HeroRealityCard() {
       </div>
 
       {view === "ad" ? (
-        <div className="pt-5 pb-2 space-y-3">
-          <p className="text-xs text-[#8c867c]">What the banner says</p>
-          <div className="font-serif-display text-5xl leading-none tracking-tight text-[#141413]">
-            $600 <span className="italic text-[#57534e] text-3xl">cash</span>
-          </div>
-          <p className="text-xs leading-relaxed text-[#57534e] pt-1">
-            &ldquo;Open a new chequing account today and get $600 free.&rdquo;
+        <div className="mt-6 text-center space-y-2">
+          <p className="font-mono-num text-4xl sm:text-[42px] font-bold tracking-tight text-[var(--ink)]">
+            $600 <span className="text-2xl font-medium text-[var(--ink-secondary)]">cash</span>
           </p>
-          <p className="font-mono-num text-[10px] text-[#a8a29e] pt-2">
-            *Terms, fees, minimum balance &amp; 12-month clawback apply.
+          <p className="text-xs text-[var(--ink-secondary)]">
+            &ldquo;Open a new chequing account and get $600 free.&rdquo;
+          </p>
+          <p className="pt-1 text-[11px] text-[var(--ink-muted)]">
+            *Minimum balance, monthly fees &amp; 12-month clawback apply.
           </p>
         </div>
       ) : (
-        <div className="pt-4 space-y-3">
-          <div className="flex items-baseline justify-between">
-            <span className="text-xs text-[#8c867c]">True net profit</span>
-            <span className="font-mono-num text-xs text-[#a8a29e] line-through">
+        <div className="mt-6 text-center space-y-2.5">
+          <div className="flex items-baseline justify-center gap-3 font-mono-num">
+            <span className="text-2xl sm:text-3xl font-medium text-[var(--ink-muted)] line-through">
               $600
             </span>
-          </div>
-
-          <div className="flex items-baseline justify-between">
-            <span className="font-serif-display text-5xl leading-none tracking-tight text-[#0d6e46]">
-              $460
-            </span>
-            <span className="font-mono-num text-[11px] text-[#0d6e46] bg-[#e6f2ec] px-2 py-0.5 rounded-full">
-              −$140 hidden cost
+            <span className="text-xl text-[var(--ink-muted)]">&rarr;</span>
+            <span className="text-3xl sm:text-[40px] font-bold tracking-tight text-[var(--accent)]">
+              $460 <span className="text-xl sm:text-2xl font-semibold">net</span>
             </span>
           </div>
-
-          <div className="border-t border-dashed border-[#e3dfd6] pt-3 space-y-1.5 font-mono-num text-[11px] text-[#57534e]">
-            <div className="flex justify-between">
-              <span>$4,000 idle cash (3.5% HISA)</span>
-              <span>−$140</span>
-            </div>
-            <div className="flex justify-between">
-              <span>Clawback hold window</span>
-              <span>12 mo</span>
-            </div>
-          </div>
+          <p className="text-xs text-[var(--ink-secondary)]">
+            CIBC Smart Account · Minus $140 idle cash lockup &amp; 12 mo hold.
+          </p>
         </div>
       )}
     </div>

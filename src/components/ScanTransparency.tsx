@@ -6,8 +6,8 @@ export function ScanTransparency({ entries }: { entries: ScanLogEntry[] }) {
   const latestDate = entries[0]?.checkedAt.slice(0, 10) ?? "";
 
   return (
-    <details className="group border-t border-[#e3dfd6] pt-5 text-xs text-[#57534e]">
-      <summary className="flex cursor-pointer list-none items-center justify-between font-mono-num text-[11px] text-[#8c867c] hover:text-[#141413] transition-colors">
+    <details className="group border-t border-[var(--border)] pt-5 text-xs text-[var(--ink-secondary)]">
+      <summary className="flex cursor-pointer list-none items-center justify-between font-mono-num text-[11px] text-[var(--ink-muted)] hover:text-[var(--ink)] transition-colors">
         <span>
           Sources · {entries.length} Canadian institutions verified {latestDate}
         </span>
@@ -17,10 +17,10 @@ export function ScanTransparency({ entries }: { entries: ScanLogEntry[] }) {
 
       <div className="mt-4 overflow-x-auto">
         <table className="w-full text-left text-xs">
-          <tbody className="divide-y divide-[#ebebee]">
+          <tbody className="divide-y divide-[var(--border)]">
             {entries.map((entry) => (
               <tr key={entry.sourceId}>
-                <td className="py-2 pr-4 font-medium text-[#111113] whitespace-nowrap">
+                <td className="py-2 pr-4 font-semibold text-[var(--ink)] whitespace-nowrap">
                   <a
                     href={entry.url}
                     target="_blank"
@@ -30,7 +30,7 @@ export function ScanTransparency({ entries }: { entries: ScanLogEntry[] }) {
                     {entry.institution}
                   </a>
                 </td>
-                <td className="py-2 pr-4 text-[#68686f] whitespace-nowrap">
+                <td className="py-2 pr-4 text-[var(--ink-secondary)] whitespace-nowrap">
                   {entry.status === "updated"
                     ? "Live page"
                     : entry.status === "unchanged"
@@ -39,10 +39,10 @@ export function ScanTransparency({ entries }: { entries: ScanLogEntry[] }) {
                         ? "Search verified"
                         : "Retry pending"}
                 </td>
-                <td className="py-2 pr-4 text-[#9a9aa2] whitespace-nowrap tabular-nums">
+                <td className="py-2 pr-4 font-mono-num text-[var(--ink-muted)] whitespace-nowrap">
                   {entry.checkedAt.slice(0, 10)}
                 </td>
-                <td className="py-2 text-[#9a9aa2]">{entry.note}</td>
+                <td className="py-2 text-[var(--ink-muted)]">{entry.note}</td>
               </tr>
             ))}
           </tbody>
