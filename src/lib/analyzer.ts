@@ -3,6 +3,7 @@ import { execFile } from "node:child_process";
 import { promisify } from "node:util";
 import { homedir } from "node:os";
 import path from "node:path";
+import { assertSafePublicUrl } from "./security";
 import { RawOfferTermsSchema, type OfferCategory, type RawOfferTerms } from "./types";
 
 const execFileAsync = promisify(execFile);
@@ -45,10 +46,11 @@ export function htmlToReadableText(html: string): string {
 }
 
 export async function fetchReadablePage(url: string): Promise<FetchedPage> {
+  const safeUrl = assertSafePublicUrl(url);
   const controller = new AbortController();
   const timeout = setTimeout(() => controller.abort(), 12_000);
   try {
-    const res = await fetch(url, {
+    const res = await fetch(safeUrl.toString(), {
       redirect: "follow",
       signal: controller.signal,
       headers: {
@@ -58,7 +60,14 @@ export async function fetchReadablePage(url: string): Promise<FetchedPage> {
         "Accept-Language": "en-CA,en;q=0.9",
       },
     });
-    const html = await res.text();
+    if (res.url) {
+      assertSafePublicUrl(res.url);
+    }
+    const contentLength = Number(res.headers.get("content-length") ?? "0");
+    if (contentLength > 2_500_000) {
+      throw new Error("Target page is too large to analyze.");
+    }
+    const html = (await res.text()).slice(0, 2_500_000);
     const text = htmlToReadableText(html);
     const contentHash = createHash("sha256").update(text).digest("hex").slice(0, 16);
     return {

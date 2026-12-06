@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { z } from "zod";
 import { saveSubscriber } from "@/lib/catalog";
+import { checkRateLimit, getClientIp } from "@/lib/security";
 
 const AlertSchema = z.object({
   email: z.string().trim().email("Please enter a valid email address."),
@@ -9,6 +10,15 @@ const AlertSchema = z.object({
 });
 
 export async function POST(req: Request) {
+  const ip = getClientIp(req);
+  const rate = checkRateLimit(`alerts:${ip}`, 10, 60 * 60 * 1000);
+  if (!rate.allowed) {
+    return NextResponse.json(
+      { error: "Too many requests. Please try again later." },
+      { status: 429, headers: { "Retry-After": String(rate.retryAfterSeconds) } }
+    );
+  }
+
   try {
     const json = await req.json();
     const parsed = AlertSchema.safeParse(json);
