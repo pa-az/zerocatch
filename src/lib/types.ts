@@ -1,6 +1,13 @@
 import { z } from "zod";
 
-export const OfferCategorySchema = z.enum(["chequing", "savings", "brokerage", "bundle"]);
+export const OfferCategorySchema = z.enum([
+  "chequing",
+  "savings",
+  "brokerage",
+  "bundle",
+  "telecom",
+  "fintech",
+]);
 export type OfferCategory = z.infer<typeof OfferCategorySchema>;
 
 export const CreditImpactSchema = z.enum(["none", "soft", "hard", "unknown"]);

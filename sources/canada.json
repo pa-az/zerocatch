@@ -88,5 +88,68 @@
     "category": "savings",
     "promoUrl": "https://www.eqbank.ca/personal-banking/personal-account",
     "searchHint": "EQ Bank Personal Account direct deposit bonus interest rate promotion Canada terms"
+  },
+  {
+    "id": "freedom-mobile-byop",
+    "slug": "freedom-mobile-byop-switch",
+    "institution": "Freedom Mobile",
+    "institutionColor": "#f47920",
+    "category": "telecom",
+    "promoUrl": "https://www.freedommobile.ca/en-CA/special-offers",
+    "searchHint": "Freedom Mobile Canada BYOP bring your own phone bill credit switch promotion terms 2026 2027"
+  },
+  {
+    "id": "fizz-mobile-referral",
+    "slug": "fizz-mobile-switch-credit",
+    "institution": "Fizz",
+    "institutionColor": "#00c853",
+    "category": "telecom",
+    "promoUrl": "https://fizz.ca/en/offers",
+    "searchHint": "Fizz Canada mobile internet referral bonus switch credit offer terms no contract 2026 2027"
+  },
+  {
+    "id": "public-mobile-switch",
+    "slug": "public-mobile-byop-credit",
+    "institution": "Public Mobile",
+    "institutionColor": "#ff5722",
+    "category": "telecom",
+    "promoUrl": "https://www.publicmobile.ca/en/offers",
+    "searchHint": "Public Mobile Canada new activation BYOP bonus credit promotion terms 2026 2027"
+  },
+  {
+    "id": "oxio-internet-free-month",
+    "slug": "oxio-internet-free-month",
+    "institution": "oxio",
+    "institutionColor": "#111827",
+    "category": "telecom",
+    "promoUrl": "https://oxio.ca/en",
+    "searchHint": "oxio Canada internet free first month referral code promo terms no contract 2026 2027"
+  },
+  {
+    "id": "koho-welcome-bonus",
+    "slug": "koho-welcome-bonus",
+    "institution": "KOHO",
+    "institutionColor": "#2563eb",
+    "category": "fintech",
+    "promoUrl": "https://www.koho.ca/",
+    "searchHint": "KOHO Canada sign up welcome bonus referral offer terms direct deposit 2026 2027"
+  },
+  {
+    "id": "neo-financial-bonus",
+    "slug": "neo-everyday-welcome-bonus",
+    "institution": "Neo Financial",
+    "institutionColor": "#0f172a",
+    "category": "fintech",
+    "promoUrl": "https://www.neofinancial.com/",
+    "searchHint": "Neo Financial Canada Everyday Account welcome cash bonus referral offer terms 2026 2027"
+  },
+  {
+    "id": "rakuten-canada-bonus",
+    "slug": "rakuten-canada-welcome-bonus",
+    "institution": "Rakuten Canada",
+    "institutionColor": "#bf0000",
+    "category": "fintech",
+    "promoUrl": "https://www.rakuten.ca/",
+    "searchHint": "Rakuten Canada new member sign up welcome cash bonus $30 $40 qualifying purchase terms 2026 2027"
   }
 ]

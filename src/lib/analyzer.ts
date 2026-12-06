@@ -225,16 +225,16 @@ export interface AnalyzeInput {
 }
 
 const EXTRACTION_INSTRUCTIONS = `You are ZeroCatch, an impartial Canadian consumer finance analyst.
-Extract the EXACT promotional terms of a bank, savings, or brokerage sign-up/transfer offer into a single strict JSON object.
-Be conservative and honest: never inflate bonuses, always identify recurring monthly fees, minimum balance waivers, clawback windows, direct-deposit rules, and new-client lookbacks.
+Extract the EXACT promotional terms of a bank, savings, brokerage, telecom/internet, or fintech/cashback sign-up or switch offer into a single strict JSON object.
+Be conservative and honest: never inflate bonuses, and NEVER count credit limits, cash advances, loans, overdrafts, or generic "earn up to $X/year in cashback or interest" marketing estimates as headlineBonus. Only count concrete one-time sign-up bonuses, referral credits, bill credits, transfer matches, or free-month credits. Always identify recurring monthly fees (for telecom/internet, set monthlyFee to 0 if the user is just switching an existing phone/internet bill rather than paying an extra fee, and note the monthly plan cost in bonusNote), minimum balance waivers, clawback windows, direct-deposit rules, and new-client lookbacks.
 
 If an offer is a percentage match (e.g., 1% match on $25,000+), compute headlineBonus for the minimum qualifying tier (e.g., $250 on $25,000) and explain the scaling in bonusNote.
 If an offer is an interest rate boost (e.g., 5.0% for 5 months vs ~2.5% base), estimate headlineBonus conservatively for a $10,000 deposit and explain the assumption in bonusNote.
 
 Return ONLY valid JSON matching this exact shape (no markdown fences, no commentary):
 {
-  "institution": "string (e.g. CIBC)",
-  "category": "chequing" | "savings" | "brokerage" | "bundle",
+  "institution": "string (e.g. CIBC, Freedom Mobile, KOHO)",
+  "category": "chequing" | "savings" | "brokerage" | "bundle" | "telecom" | "fintech",
   "title": "string (concise offer headline, e.g. CIBC Smart Account $600 Cash Offer)",
   "accountName": "string (official account product name)",
   "summary": "string (1-2 crisp, plain-English sentences summarizing the real deal)",

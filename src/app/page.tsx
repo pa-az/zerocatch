@@ -15,25 +15,25 @@ export default function HomePage() {
     <div className="mx-auto max-w-4xl px-5 pt-12 pb-6 sm:px-6 sm:pt-16 space-y-12">
       {/* Calm, understated Hero */}
       <header className="max-w-xl space-y-2.5">
-        <h1 className="text-2xl sm:text-3xl font-semibold tracking-tight text-[#111113]">
-          Bank offers, after the fine print.
+        <h1 className="text-2xl sm:text-3xl font-semibold tracking-tight text-[#0f172a]">
+          Offers, after the fine print.
         </h1>
-        <p className="text-[15px] leading-relaxed text-[#68686f]">
-          Real net profit on Canadian sign-up bonuses once monthly fees, cash lockup, and clawback windows are deducted.
+        <p className="text-[15px] leading-relaxed text-[#475569]">
+          Pick a category to see real net value on Canadian sign-up bonuses once fees and lockups are deducted.
         </p>
       </header>
 
-      {/* Single-column sleek offer ledger */}
+      {/* Category Picker -> Clean Offer Ledger */}
       <OfferRadar offers={catalog.offers} />
 
       {/* Subtle link to dedicated fine-print checker */}
-      <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between border-t border-[#ebebee] pt-6 text-[13px]">
-        <p className="text-[#68686f]">
+      <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between border-t border-[#e6eaf0] pt-6 text-[13px]">
+        <p className="text-[#475569]">
           Spotted an ad or email offer not listed above?
         </p>
         <Link
           href="/check"
-          className="inline-flex items-center gap-1 font-medium text-[#111113] hover:text-[#157a47] transition-colors"
+          className="inline-flex items-center gap-1 font-medium text-[#0f172a] hover:text-[#0d8a58] transition-colors"
         >
           <span>Check any promo&apos;s fine print</span>
           <ArrowRight className="h-3.5 w-3.5" />

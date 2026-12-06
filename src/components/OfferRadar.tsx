@@ -2,27 +2,61 @@
 
 import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
-import { ChevronRight, Landmark, SlidersHorizontal } from "lucide-react";
+import {
+  ArrowLeft,
+  ArrowRight,
+  ChevronRight,
+  Landmark,
+  Smartphone,
+  TrendingUp,
+  Wallet,
+} from "lucide-react";
 import { DEFAULT_PREFERENCES, scoreOffer } from "@/lib/scoring";
-import type { OfferCategory, RawOfferTerms, ScoredOffer, ScoringPreferences } from "@/lib/types";
-import { FrictionText, VerdictText, formatCAD } from "./OfferBadges";
+import type { OfferCategory, RawOfferTerms, ScoredOffer } from "@/lib/types";
+import { EaseRing, formatCAD } from "./OfferBadges";
 
-type SortKey = "net_desc" | "friction_asc" | "hourly_desc";
+type GroupKey = "banking" | "brokerage" | "telecom" | "fintech" | "all";
+type SortKey = "net_desc" | "ease_desc";
 
-const MY_BANKS_STORAGE_KEY = "zerocatch-my-banks:v1";
+const MY_PROVIDERS_STORAGE_KEY = "zerocatch-my-banks:v1";
 
-const CATEGORIES: Array<{ key: "all" | OfferCategory; label: string }> = [
-  { key: "all", label: "All" },
-  { key: "chequing", label: "Chequing" },
-  { key: "brokerage", label: "Brokerage" },
-  { key: "savings", label: "Savings" },
-  { key: "bundle", label: "Bundles" },
-];
+interface CategoryGroup {
+  key: Exclude<GroupKey, "all">;
+  title: string;
+  description: string;
+  categories: OfferCategory[];
+  icon: "bank" | "brokerage" | "telecom" | "fintech";
+}
 
-const HISA_RATES = [
-  { label: "2.5%", value: 0.025 },
-  { label: "3.5%", value: 0.035 },
-  { label: "4.5%", value: 0.045 },
+const GROUPS: CategoryGroup[] = [
+  {
+    key: "banking",
+    title: "Banking",
+    description: "Chequing, savings & account bundles from Canadian banks.",
+    categories: ["chequing", "savings", "bundle"],
+    icon: "bank",
+  },
+  {
+    key: "brokerage",
+    title: "Brokerages",
+    description: "Investment account transfer matches & fee rebates.",
+    categories: ["brokerage"],
+    icon: "brokerage",
+  },
+  {
+    key: "telecom",
+    title: "Telecom & Internet",
+    description: "No-contract phone & home internet switch credits.",
+    categories: ["telecom"],
+    icon: "telecom",
+  },
+  {
+    key: "fintech",
+    title: "Fintech & Cashback",
+    description: "Everyday spending apps & cashback sign-up bonuses.",
+    categories: ["fintech"],
+    icon: "fintech",
+  },
 ];
 
 function cleanAccountName(institution: string, accountName: string): string {
@@ -68,27 +102,33 @@ function summarizeCatch(item: ScoredOffer): string {
   return parts.join(" · ");
 }
 
+function GroupIcon({ kind }: { kind: CategoryGroup["icon"] }) {
+  const cls = "h-4.5 w-4.5 text-[#0d8a58]";
+  switch (kind) {
+    case "bank":
+      return <Landmark className={cls} />;
+    case "brokerage":
+      return <TrendingUp className={cls} />;
+    case "telecom":
+      return <Smartphone className={cls} />;
+    case "fintech":
+      return <Wallet className={cls} />;
+  }
+}
+
 export function OfferRadar({ offers }: { offers: RawOfferTerms[] }) {
-  const [prefs, setPrefs] = useState<ScoringPreferences>(DEFAULT_PREFERENCES);
-  const [category, setCategory] = useState<"all" | OfferCategory>("all");
+  const [selectedGroup, setSelectedGroup] = useState<GroupKey | null>(null);
   const [sortBy, setSortBy] = useState<SortKey>("net_desc");
-  const [openDrawer, setOpenDrawer] = useState<"none" | "filters" | "banks">("none");
-
-  const [lowFrictionOnly, setLowFrictionOnly] = useState(false);
-  const [noHardCredit, setNoHardCredit] = useState(false);
-  const [zeroMonthlyFee, setZeroMonthlyFee] = useState(false);
-  const [noDirectDeposit, setNoDirectDeposit] = useState(false);
-
-  const [myBanks, setMyBanks] = useState<string[]>([]);
-  const [showIneligible, setShowIneligible] = useState(false);
+  const [showMyProviders, setShowMyProviders] = useState(false);
+  const [myProviders, setMyProviders] = useState<string[]>([]);
 
   useEffect(() => {
     try {
-      const saved = localStorage.getItem(MY_BANKS_STORAGE_KEY);
+      const saved = localStorage.getItem(MY_PROVIDERS_STORAGE_KEY);
       if (saved) {
         const parsed = JSON.parse(saved);
         if (Array.isArray(parsed)) {
-          setMyBanks(parsed.filter((v): v is string => typeof v === "string"));
+          setMyProviders(parsed.filter((v): v is string => typeof v === "string"));
         }
       }
     } catch {
@@ -96,113 +136,171 @@ export function OfferRadar({ offers }: { offers: RawOfferTerms[] }) {
     }
   }, []);
 
-  function updateMyBanks(next: string[]) {
-    setMyBanks(next);
+  function updateMyProviders(next: string[]) {
+    setMyProviders(next);
     try {
-      localStorage.setItem(MY_BANKS_STORAGE_KEY, JSON.stringify(next));
+      localStorage.setItem(MY_PROVIDERS_STORAGE_KEY, JSON.stringify(next));
     } catch {
-      // ignore storage errors
+      // ignore
     }
   }
 
-  function toggleBank(institution: string) {
-    if (myBanks.includes(institution)) {
-      updateMyBanks(myBanks.filter((b) => b !== institution));
+  function toggleProvider(institution: string) {
+    if (myProviders.includes(institution)) {
+      updateMyProviders(myProviders.filter((b) => b !== institution));
     } else {
-      updateMyBanks([...myBanks, institution]);
+      updateMyProviders([...myProviders, institution]);
     }
   }
 
-  const allInstitutions = useMemo(() => {
+  const allScored = useMemo(
+    () => offers.map((o) => scoreOffer(o, DEFAULT_PREFERENCES)),
+    [offers]
+  );
+
+  const groupSummaries = useMemo(() => {
+    return GROUPS.map((g) => {
+      const items = allScored.filter((s) => g.categories.includes(s.raw.category));
+      const maxNet = items.reduce(
+        (max, s) => Math.max(max, Math.round(s.breakdown.trueNetValue)),
+        0
+      );
+      return { ...g, count: items.length, maxNet };
+    });
+  }, [allScored]);
+
+  const activeGroupMeta = GROUPS.find((g) => g.key === selectedGroup);
+
+  const groupOffers = useMemo(() => {
+    if (!selectedGroup) return [];
+    if (selectedGroup === "all") return allScored;
+    const cats = GROUPS.find((g) => g.key === selectedGroup)?.categories ?? [];
+    return allScored.filter((s) => cats.includes(s.raw.category));
+  }, [allScored, selectedGroup]);
+
+  const groupInstitutions = useMemo(() => {
     const map = new Map<string, string>();
-    for (const o of offers) {
-      if (!map.has(o.institution)) map.set(o.institution, o.institutionColor);
+    for (const s of groupOffers) {
+      if (!map.has(s.raw.institution)) map.set(s.raw.institution, s.raw.institutionColor);
     }
     return [...map.entries()]
       .sort((a, b) => a[0].localeCompare(b[0]))
       .map(([name, color]) => ({ name, color }));
-  }, [offers]);
+  }, [groupOffers]);
 
-  const activeFilterCount =
-    Number(lowFrictionOnly) +
-    Number(noHardCredit) +
-    Number(zeroMonthlyFee) +
-    Number(noDirectDeposit) +
-    Number(prefs.avoidCashLockup) +
-    Number(prefs.hisaRate !== DEFAULT_PREFERENCES.hisaRate);
-
-  const allScored = useMemo(
-    () => offers.map((o) => scoreOffer(o, prefs)),
-    [offers, prefs]
+  const activeSelectedInGroup = useMemo(
+    () => groupInstitutions.filter((i) => myProviders.includes(i.name)).length,
+    [groupInstitutions, myProviders]
   );
 
-  const { visible, hiddenByBanksCount } = useMemo(() => {
-    let hiddenCount = 0;
-
-    const matching = allScored.filter(({ raw, frictionScore }) => {
-      if (category !== "all" && raw.category !== category) return false;
-      if (lowFrictionOnly && frictionScore > 48) return false;
-      if (noHardCredit && raw.creditImpact === "hard") return false;
-      if (zeroMonthlyFee && raw.monthlyFee > 0) return false;
-      if (noDirectDeposit && raw.requiresDirectDeposit) return false;
-
-      const isIneligible = raw.newCustomersOnly && myBanks.includes(raw.institution);
-      if (isIneligible && !showIneligible) {
-        hiddenCount += 1;
+  const { visible, hiddenCount } = useMemo(() => {
+    let hidden = 0;
+    const eligible = groupOffers.filter(({ raw }) => {
+      const isIneligible = raw.newCustomersOnly && myProviders.includes(raw.institution);
+      if (isIneligible) {
+        hidden += 1;
         return false;
       }
       return true;
     });
 
-    const sorted = [...matching].sort((a, b) => {
-      const aIneligible = a.raw.newCustomersOnly && myBanks.includes(a.raw.institution);
-      const bIneligible = b.raw.newCustomersOnly && myBanks.includes(b.raw.institution);
-      if (aIneligible !== bIneligible) return aIneligible ? 1 : -1;
-
-      if (sortBy === "friction_asc") {
+    const sorted = [...eligible].sort((a, b) => {
+      if (sortBy === "ease_desc") {
         return a.frictionScore - b.frictionScore || b.breakdown.trueNetValue - a.breakdown.trueNetValue;
-      }
-      if (sortBy === "hourly_desc") {
-        return b.effectiveHourlyRate - a.effectiveHourlyRate;
       }
       return b.breakdown.trueNetValue - a.breakdown.trueNetValue;
     });
 
-    return { visible: sorted, hiddenByBanksCount: hiddenCount };
-  }, [
-    allScored,
-    category,
-    lowFrictionOnly,
-    noHardCredit,
-    zeroMonthlyFee,
-    noDirectDeposit,
-    myBanks,
-    showIneligible,
-    sortBy,
-  ]);
+    return { visible: sorted, hiddenCount: hidden };
+  }, [groupOffers, myProviders, sortBy]);
 
-  return (
-    <section id="radar" className="space-y-4">
-      {/* Sleek Toolbar */}
-      <div className="flex flex-wrap items-center justify-between gap-3">
-        <div className="inline-flex items-center gap-1 rounded-xl bg-[#eef1f6] p-1 overflow-x-auto">
-          {CATEGORIES.map((c) => (
+  // Step 1: Clean Category Picker on start
+  if (!selectedGroup) {
+    return (
+      <section id="radar" className="space-y-6">
+        <div className="grid gap-3.5 sm:grid-cols-2">
+          {groupSummaries.map((g) => (
             <button
-              key={c.key}
+              key={g.key}
               type="button"
-              onClick={() => setCategory(c.key)}
-              className={`rounded-lg px-3 py-1.5 text-xs transition-all cursor-pointer whitespace-nowrap ${
-                category === c.key
-                  ? "bg-white font-semibold text-[#0f172a] shadow-[0_1px_2px_rgba(15,23,42,0.08)]"
-                  : "text-[#475569] hover:text-[#0f172a]"
-              }`}
+              onClick={() => {
+                setSelectedGroup(g.key);
+                setShowMyProviders(false);
+              }}
+              className="group text-left rounded-2xl border border-[#e6eaf0] bg-white p-5 shadow-[0_1px_3px_rgba(15,23,42,0.04)] transition-all hover:border-[#0d8a58]/50 hover:shadow-[0_4px_12px_rgba(15,23,42,0.06)] cursor-pointer flex flex-col justify-between gap-5"
             >
-              {c.label}
+              <div className="space-y-2.5">
+                <div className="flex items-center justify-between">
+                  <span className="inline-flex h-9 w-9 items-center justify-center rounded-xl bg-[#eef6f2]">
+                    <GroupIcon kind={g.icon} />
+                  </span>
+                  <ArrowRight className="h-4 w-4 text-[#cbd5e1] group-hover:text-[#0d8a58] group-hover:translate-x-0.5 transition-all" />
+                </div>
+
+                <div>
+                  <h2 className="text-base font-semibold tracking-tight text-[#0f172a]">
+                    {g.title}
+                  </h2>
+                  <p className="mt-1 text-xs leading-relaxed text-[#64748b]">
+                    {g.description}
+                  </p>
+                </div>
+              </div>
+
+              <div className="flex items-center justify-between border-t border-[#f1f5f9] pt-3 text-xs tabular-nums">
+                <span className="text-[#64748b]">
+                  {g.count} {g.count === 1 ? "offer" : "offers"}
+                </span>
+                {g.maxNet > 0 && (
+                  <span className="font-semibold text-[#0d8a58]">
+                    Up to {formatCAD(g.maxNet)} net
+                  </span>
+                )}
+              </div>
             </button>
           ))}
         </div>
 
-        <div className="flex flex-wrap items-center gap-2 text-xs">
+        <div className="flex justify-center">
+          <button
+            type="button"
+            onClick={() => {
+              setSelectedGroup("all");
+              setShowMyProviders(false);
+            }}
+            className="inline-flex items-center gap-1.5 text-xs font-medium text-[#64748b] hover:text-[#0f172a] transition-colors cursor-pointer"
+          >
+            <span>Or browse all {allScored.length} Canadian offers</span>
+            <ArrowRight className="h-3.5 w-3.5" />
+          </button>
+        </div>
+      </section>
+    );
+  }
+
+  // Step 2: Focused Ledger for Selected Category
+  return (
+    <section id="radar" className="space-y-4">
+      {/* Compact Header & Controls */}
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <div className="flex items-center gap-3">
+          <button
+            type="button"
+            onClick={() => {
+              setSelectedGroup(null);
+              setShowMyProviders(false);
+            }}
+            className="inline-flex items-center gap-1 rounded-lg border border-[#e2e7ef] bg-white px-2.5 py-1.5 text-xs font-medium text-[#475569] hover:text-[#0f172a] hover:border-[#cbd5e1] transition-colors cursor-pointer"
+          >
+            <ArrowLeft className="h-3.5 w-3.5" />
+            <span>Categories</span>
+          </button>
+          <h2 className="text-base font-semibold tracking-tight text-[#0f172a]">
+            {activeGroupMeta ? activeGroupMeta.title : "All offers"}
+          </h2>
+        </div>
+
+        <div className="flex items-center gap-2 text-xs">
           <select
             aria-label="Sort offers"
             value={sortBy}
@@ -210,67 +308,44 @@ export function OfferRadar({ offers }: { offers: RawOfferTerms[] }) {
             className="rounded-lg border border-[#e2e7ef] bg-white px-2.5 py-1.5 text-xs font-medium text-[#334155] hover:border-[#cbd5e1] focus:outline-none cursor-pointer"
           >
             <option value="net_desc">Highest net</option>
-            <option value="friction_asc">Lowest catch</option>
-            <option value="hourly_desc">Best $/hour</option>
+            <option value="ease_desc">Easiest first</option>
           </select>
 
           <button
             type="button"
-            onClick={() => setOpenDrawer((d) => (d === "banks" ? "none" : "banks"))}
+            onClick={() => setShowMyProviders((v) => !v)}
             className={`inline-flex items-center gap-1.5 rounded-lg border px-2.5 py-1.5 text-xs font-medium transition-colors cursor-pointer ${
-              openDrawer === "banks" || myBanks.length > 0
+              showMyProviders || activeSelectedInGroup > 0
                 ? "border-[#0f172a] bg-[#0f172a] text-white"
                 : "border-[#e2e7ef] bg-white text-[#334155] hover:border-[#cbd5e1]"
             }`}
           >
-            <Landmark className="h-3.5 w-3.5" />
-            <span>My banks</span>
-            {myBanks.length > 0 && (
-              <span className="tabular-nums opacity-85">({myBanks.length})</span>
-            )}
-          </button>
-
-          <button
-            type="button"
-            onClick={() => setOpenDrawer((d) => (d === "filters" ? "none" : "filters"))}
-            className={`inline-flex items-center gap-1.5 rounded-lg border px-2.5 py-1.5 text-xs font-medium transition-colors cursor-pointer ${
-              openDrawer === "filters" || activeFilterCount > 0
-                ? "border-[#0f172a] bg-[#0f172a] text-white"
-                : "border-[#e2e7ef] bg-white text-[#334155] hover:border-[#cbd5e1]"
-            }`}
-          >
-            <SlidersHorizontal className="h-3.5 w-3.5" />
-            <span>Filter</span>
-            {activeFilterCount > 0 && (
-              <span className="tabular-nums opacity-85">({activeFilterCount})</span>
+            <span>Already have</span>
+            {activeSelectedInGroup > 0 && (
+              <span className="tabular-nums opacity-85">({activeSelectedInGroup})</span>
             )}
           </button>
         </div>
       </div>
 
-      {/* Collapsible "My Banks" Eligibility Drawer (saved in browser localStorage) */}
-      {openDrawer === "banks" && (
+      {/* Minimal "Already have" Drawer — no extra toggles */}
+      {showMyProviders && (
         <div className="space-y-3 rounded-2xl border border-[#e6eaf0] bg-white p-4 text-xs shadow-[0_1px_2px_rgba(15,23,42,0.03)]">
           <div className="flex flex-wrap items-baseline justify-between gap-2">
-            <div>
-              <p className="font-semibold text-[#0f172a]">
-                Banks you already use (or closed recently)
-              </p>
-              <p className="mt-0.5 text-[#64748b]">
-                New-customer-only bonuses from checked institutions are hidden. Offers open to existing clients stay visible.
-              </p>
-            </div>
-            <span className="text-[11px] text-[#94a3b8]">Saved locally in your browser</span>
+            <p className="font-medium text-[#0f172a]">
+              Tap any provider you already use to hide its new-customer offers.
+            </p>
+            <span className="text-[11px] text-[#94a3b8]">Saved in this browser</span>
           </div>
 
           <div className="flex flex-wrap items-center gap-1.5">
-            {allInstitutions.map((inst) => {
-              const selected = myBanks.includes(inst.name);
+            {groupInstitutions.map((inst) => {
+              const selected = myProviders.includes(inst.name);
               return (
                 <button
                   key={inst.name}
                   type="button"
-                  onClick={() => toggleBank(inst.name)}
+                  onClick={() => toggleProvider(inst.name)}
                   className={`inline-flex items-center gap-1.5 rounded-lg px-2.5 py-1.5 text-xs transition-colors cursor-pointer ${
                     selected
                       ? "bg-[#0f172a] text-white font-medium"
@@ -286,118 +361,29 @@ export function OfferRadar({ offers }: { offers: RawOfferTerms[] }) {
               );
             })}
           </div>
-
-          {myBanks.length > 0 && (
-            <div className="flex flex-wrap items-center justify-between gap-2 border-t border-[#eef1f6] pt-2.5">
-              <label className="inline-flex items-center gap-1.5 text-[#475569] cursor-pointer">
-                <input
-                  type="checkbox"
-                  checked={showIneligible}
-                  onChange={(e) => setShowIneligible(e.target.checked)}
-                  className="rounded accent-[#0f172a]"
-                />
-                <span>Show ineligible offers dimmed instead of hiding</span>
-              </label>
-
-              <button
-                type="button"
-                onClick={() => updateMyBanks([])}
-                className="text-xs text-[#64748b] hover:text-[#0f172a] underline underline-offset-4 cursor-pointer"
-              >
-                Clear banks
-              </button>
-            </div>
-          )}
         </div>
       )}
 
-      {/* Collapsible Filter & Math Drawer */}
-      {openDrawer === "filters" && (
-        <div className="flex flex-col gap-3 rounded-2xl border border-[#e6eaf0] bg-white p-4 text-xs shadow-[0_1px_2px_rgba(15,23,42,0.03)] sm:flex-row sm:items-center sm:justify-between">
-          <div className="flex flex-wrap items-center gap-1.5">
-            <ToggleButton
-              active={lowFrictionOnly}
-              onClick={() => setLowFrictionOnly((v) => !v)}
-              label="Low catch only"
-            />
-            <ToggleButton
-              active={noHardCredit}
-              onClick={() => setNoHardCredit((v) => !v)}
-              label="No credit check"
-            />
-            <ToggleButton
-              active={zeroMonthlyFee}
-              onClick={() => setZeroMonthlyFee((v) => !v)}
-              label="$0 fee"
-            />
-            <ToggleButton
-              active={noDirectDeposit}
-              onClick={() => setNoDirectDeposit((v) => !v)}
-              label="No direct deposit"
-            />
-          </div>
-
-          <div className="flex flex-wrap items-center gap-3 text-[#475569]">
-            <div className="flex items-center gap-1.5">
-              <span>HISA rate</span>
-              <div className="inline-flex rounded-lg bg-[#f1f5f9] p-0.5">
-                {HISA_RATES.map((rate) => (
-                  <button
-                    key={rate.value}
-                    type="button"
-                    onClick={() => setPrefs((p) => ({ ...p, hisaRate: rate.value }))}
-                    className={`rounded-md px-2 py-0.5 text-[11px] cursor-pointer transition-colors ${
-                      prefs.hisaRate === rate.value
-                        ? "bg-white text-[#0f172a] font-semibold shadow-2xs"
-                        : "text-[#64748b] hover:text-[#0f172a]"
-                    }`}
-                  >
-                    {rate.label}
-                  </button>
-                ))}
-              </div>
-            </div>
-
-            <label className="inline-flex items-center gap-1.5 text-[#0f172a] font-medium cursor-pointer">
-              <input
-                type="checkbox"
-                checked={prefs.avoidCashLockup}
-                onChange={(e) =>
-                  setPrefs((p) => ({ ...p, avoidCashLockup: e.target.checked }))
-                }
-                className="rounded accent-[#0f172a]"
-              />
-              <span>No cash lockup</span>
-            </label>
-          </div>
-        </div>
-      )}
-
-      {/* Elevated Crisp Ledger with Subtle Alternating Row Tints */}
+      {/* Clean Alternating Ledger with Circular Ease Ring */}
       {visible.length === 0 ? (
-        <div className="rounded-2xl border border-[#e6eaf0] bg-white py-16 text-center">
-          <p className="text-sm text-[#475569]">No eligible offers match those filters.</p>
+        <div className="rounded-2xl border border-[#e6eaf0] bg-white py-14 text-center">
+          <p className="text-sm text-[#475569]">
+            All offers in this category are hidden by your &ldquo;Already have&rdquo; list.
+          </p>
           <button
             type="button"
-            onClick={() => {
-              setCategory("all");
-              setLowFrictionOnly(false);
-              setNoHardCredit(false);
-              setZeroMonthlyFee(false);
-              setNoDirectDeposit(false);
-              setShowIneligible(true);
-            }}
+            onClick={() => updateMyProviders([])}
             className="mt-3 text-xs font-medium text-[#0f172a] underline underline-offset-4 cursor-pointer"
           >
-            Show all offers
+            Reset selection
           </button>
         </div>
       ) : (
         <div className="overflow-hidden rounded-2xl border border-[#e6eaf0] bg-white shadow-[0_1px_3px_rgba(15,23,42,0.04)]">
           {/* Column Header */}
-          <div className="hidden md:grid md:grid-cols-[1fr_132px_124px_20px] items-center gap-4 border-b border-[#e6eaf0] bg-[#f8fafc] px-5 py-2.5 text-[11px] font-medium uppercase tracking-wider text-[#94a3b8]">
+          <div className="hidden sm:grid sm:grid-cols-[1fr_76px_118px_18px] items-center gap-4 border-b border-[#e6eaf0] bg-[#f8fafc] px-5 py-2.5 text-[11px] font-medium uppercase tracking-wider text-[#94a3b8]">
             <span>Offer</span>
-            <span>Strings</span>
+            <span className="text-center">Ease</span>
             <span className="text-right">True net</span>
             <span />
           </div>
@@ -405,18 +391,17 @@ export function OfferRadar({ offers }: { offers: RawOfferTerms[] }) {
           <div className="divide-y divide-[#edf0f5]">
             {visible.map((item, idx) => {
               const { raw, breakdown } = item;
-              const isIneligible = raw.newCustomersOnly && myBanks.includes(raw.institution);
-              const isStrong = !isIneligible && (item.verdict === "Strong Yes" || item.verdict === "Worth It");
-              const isSkip = item.verdict === "Skip" || isIneligible;
+              const isStrong = item.verdict === "Strong Yes" || item.verdict === "Worth It";
+              const isSkip = item.verdict === "Skip";
               const shortAccount = cleanAccountName(raw.institution, raw.accountName);
 
               return (
                 <Link
                   key={raw.id}
                   href={`/offers/${raw.slug}`}
-                  className={`group grid grid-cols-[1fr_auto] md:grid-cols-[1fr_132px_124px_20px] items-center gap-x-4 gap-y-1 px-5 py-4 transition-colors hover:bg-[#eef4f2]/70 ${
+                  className={`group grid grid-cols-[1fr_auto_auto] sm:grid-cols-[1fr_76px_118px_18px] items-center gap-x-4 gap-y-1 px-5 py-4 transition-colors hover:bg-[#eef4f2]/70 ${
                     idx % 2 === 1 ? "bg-[#f8fafc]/85" : "bg-white"
-                  } ${isIneligible ? "opacity-55" : ""}`}
+                  }`}
                 >
                   {/* Institution & concise terms */}
                   <div className="flex items-start gap-3 min-w-0">
@@ -432,27 +417,16 @@ export function OfferRadar({ offers }: { offers: RawOfferTerms[] }) {
                         <span className="text-[13px] text-[#64748b] truncate">
                           {shortAccount}
                         </span>
-                        {isIneligible && (
-                          <span className="text-[11px] font-medium text-[#94a3b8]">
-                            · Existing client
-                          </span>
-                        )}
                       </div>
                       <p className="mt-0.5 text-xs text-[#64748b] truncate">
                         {summarizeCatch(item)}
                       </p>
-                      <div className="mt-1 flex items-center gap-2 md:hidden">
-                        <VerdictText verdict={item.verdict} />
-                        <span className="text-[#cbd5e1]">·</span>
-                        <FrictionText label={item.frictionLabel} />
-                      </div>
                     </div>
                   </div>
 
-                  {/* Strings / Verdict (md+ column) */}
-                  <div className="hidden md:flex flex-col items-start">
-                    <VerdictText verdict={item.verdict} />
-                    <FrictionText label={item.frictionLabel} />
+                  {/* Circular Ease Rating */}
+                  <div className="flex justify-center">
+                    <EaseRing frictionScore={item.frictionScore} size={34} />
                   </div>
 
                   {/* Net Value */}
@@ -476,7 +450,7 @@ export function OfferRadar({ offers }: { offers: RawOfferTerms[] }) {
                   </div>
 
                   {/* Chevron */}
-                  <ChevronRight className="hidden md:block h-4 w-4 text-[#cbd5e1] group-hover:text-[#0f172a] group-hover:translate-x-0.5 transition-all" />
+                  <ChevronRight className="hidden sm:block h-4 w-4 text-[#cbd5e1] group-hover:text-[#0f172a] group-hover:translate-x-0.5 transition-all" />
                 </Link>
               );
             })}
@@ -484,55 +458,20 @@ export function OfferRadar({ offers }: { offers: RawOfferTerms[] }) {
         </div>
       )}
 
-      {/* Quiet notice when offers are hidden by My Banks */}
-      {hiddenByBanksCount > 0 && (
-        <div className="flex flex-wrap items-center justify-between gap-2 px-1 text-xs text-[#64748b]">
+      {hiddenCount > 0 && (
+        <div className="flex items-center justify-between px-1 text-xs text-[#64748b]">
           <span>
-            {hiddenByBanksCount} new-customer{" "}
-            {hiddenByBanksCount === 1 ? "offer" : "offers"} hidden based on your banks.
+            {hiddenCount} hidden from providers you already have.
           </span>
-          <div className="flex items-center gap-3">
-            <button
-              type="button"
-              onClick={() => setShowIneligible(true)}
-              className="font-medium text-[#0f172a] hover:underline underline-offset-4 cursor-pointer"
-            >
-              Show dimmed
-            </button>
-            <button
-              type="button"
-              onClick={() => setOpenDrawer("banks")}
-              className="text-[#64748b] hover:text-[#0f172a] cursor-pointer"
-            >
-              Edit banks
-            </button>
-          </div>
+          <button
+            type="button"
+            onClick={() => setShowMyProviders(true)}
+            className="font-medium text-[#0f172a] hover:underline underline-offset-4 cursor-pointer"
+          >
+            Edit
+          </button>
         </div>
       )}
     </section>
-  );
-}
-
-function ToggleButton({
-  active,
-  onClick,
-  label,
-}: {
-  active: boolean;
-  onClick: () => void;
-  label: string;
-}) {
-  return (
-    <button
-      type="button"
-      onClick={onClick}
-      className={`rounded-lg px-2.5 py-1 text-xs transition-colors cursor-pointer ${
-        active
-          ? "bg-[#0f172a] text-white font-medium"
-          : "bg-[#f8fafc] text-[#475569] border border-[#e6eaf0] hover:text-[#0f172a]"
-      }`}
-    >
-      {label}
-    </button>
   );
 }
