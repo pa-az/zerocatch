@@ -5,7 +5,7 @@ import Link from "next/link";
 import { ArrowLeft, ArrowRight, ChevronRight } from "lucide-react";
 import { DEFAULT_PREFERENCES, scoreOffer } from "@/lib/scoring";
 import type { OfferCategory, RawOfferTerms, ScoredOffer } from "@/lib/types";
-import { EaseRing, InstitutionMonogram, formatCAD } from "./OfferBadges";
+import { CreditImpactBadge, EaseRing, InstitutionMonogram, formatCAD } from "./OfferBadges";
 
 type GroupKey = "banking" | "brokerage" | "telecom" | "fintech" | "all";
 type SortKey = "net_desc" | "ease_desc";
@@ -334,8 +334,9 @@ export function OfferRadar({ offers }: { offers: RawOfferTerms[] }) {
         </div>
       ) : (
         <div className="overflow-hidden rounded-2xl border border-[var(--border)] bg-[var(--surface)]">
-          <div className="hidden sm:grid sm:grid-cols-[1fr_80px_124px_18px] items-center gap-4 border-b border-[var(--border)] bg-[var(--surface-alt)] px-5 py-2.5 text-[11px] font-semibold uppercase tracking-[0.1em] text-[var(--ink-muted)]">
+          <div className="hidden sm:grid sm:grid-cols-[1fr_92px_72px_118px_18px] items-center gap-4 border-b border-[var(--border)] bg-[var(--surface-alt)] px-5 py-2.5 text-[11px] font-semibold uppercase tracking-[0.1em] text-[var(--ink-muted)]">
             <span>Offer</span>
+            <span className="text-center">Credit</span>
             <span className="text-center">Ease</span>
             <span className="text-right">True net</span>
             <span />
@@ -352,7 +353,7 @@ export function OfferRadar({ offers }: { offers: RawOfferTerms[] }) {
                 <Link
                   key={raw.id}
                   href={`/offers/${raw.slug}`}
-                  className={`group grid grid-cols-[1fr_auto_auto] sm:grid-cols-[1fr_80px_124px_18px] items-center gap-x-4 gap-y-1 px-5 py-4 transition-colors hover:bg-[var(--surface-hover)] ${
+                  className={`group grid grid-cols-[1fr_auto_auto] sm:grid-cols-[1fr_92px_72px_118px_18px] items-center gap-x-4 gap-y-1 px-5 py-4 transition-colors hover:bg-[var(--surface-hover)] ${
                     idx % 2 === 1 ? "bg-[var(--surface-alt)]" : "bg-[var(--surface)]"
                   }`}
                 >
@@ -371,7 +372,15 @@ export function OfferRadar({ offers }: { offers: RawOfferTerms[] }) {
                       <p className="mt-0.5 text-xs text-[var(--ink-muted)] truncate">
                         {summarizeCatch(item)}
                       </p>
+                      <div className="mt-1 sm:hidden">
+                        <CreditImpactBadge impact={raw.creditImpact} />
+                      </div>
                     </div>
+                  </div>
+
+                  {/* Credit Impact (sm+ column) */}
+                  <div className="hidden sm:flex justify-center">
+                    <CreditImpactBadge impact={raw.creditImpact} />
                   </div>
 
                   {/* Circular Ease Ring */}

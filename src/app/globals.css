@@ -1,10 +1,11 @@
 @import "tailwindcss";
 
 :root,
-[data-theme="light"] {
-  --bg: #f7f9fb;
+html[data-theme="light"] {
+  color-scheme: light;
+  --bg: #ffffff;
   --surface: #ffffff;
-  --surface-alt: #f1f5f9;
+  --surface-alt: #f4f6f9;
   --surface-hover: #ecfdf5;
   --ink: #0b1221;
   --ink-secondary: #334155;
@@ -13,18 +14,21 @@
   --accent-hover: #047857;
   --accent-ink: #ffffff;
   --accent-soft: #ecfdf5;
-  --accent-border: rgba(5, 150, 105, 0.35);
+  --accent-border: rgba(5, 150, 105, 0.38);
+  --warn: #b45309;
+  --warn-soft: #fef3c7;
   --border: #e2e8f0;
   --border-strong: #cbd5e1;
   --ring-track: #e2e8f0;
-  --pill-bg: #eef2f6;
+  --pill-bg: #f1f5f9;
   --btn-bg: #0b1221;
   --btn-ink: #ffffff;
   --btn-hover: #1e293b;
   --hero-glow: 0 8px 30px rgba(5, 150, 105, 0.08);
 }
 
-[data-theme="dark"] {
+html[data-theme="dark"] {
+  color-scheme: dark;
   --bg: #0a0b0e;
   --surface: #12151b;
   --surface-alt: #171b23;
@@ -37,6 +41,8 @@
   --accent-ink: #052e1f;
   --accent-soft: rgba(52, 211, 153, 0.12);
   --accent-border: rgba(52, 211, 153, 0.42);
+  --warn: #fbbf24;
+  --warn-soft: rgba(251, 191, 36, 0.14);
   --border: #222733;
   --border-strong: #32394a;
   --ring-track: #262c3a;
@@ -47,22 +53,19 @@
   --hero-glow: 0 0 42px rgba(52, 211, 153, 0.14);
 }
 
-@layer base {
-  html {
-    scroll-behavior: smooth;
-    background: var(--bg);
-    color: var(--ink);
-  }
+html,
+body {
+  scroll-behavior: smooth;
+  background-color: var(--bg);
+  color: var(--ink);
+}
 
-  body {
-    background: var(--bg);
-    color: var(--ink);
-    font-family: var(--font-sans), -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-    -webkit-font-smoothing: antialiased;
-    -moz-osx-font-smoothing: grayscale;
-    text-rendering: optimizeLegibility;
-    transition: background-color 180ms ease, color 180ms ease;
-  }
+body {
+  font-family: var(--font-sans), -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  transition: background-color 180ms ease, color 180ms ease;
 }
 
 .font-mono-num {

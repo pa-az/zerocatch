@@ -5,6 +5,7 @@ import { ArrowUpRight, Check } from "lucide-react";
 import { DEFAULT_PREFERENCES, scoreOffer } from "@/lib/scoring";
 import type { RawOfferTerms, ScoringPreferences } from "@/lib/types";
 import {
+  CreditImpactBadge,
   EaseRing,
   InstitutionMonogram,
   VerdictText,
@@ -70,7 +71,10 @@ export function OfferDetailView({
               <VerdictText verdict={scored.verdict} />
             </div>
           </div>
-          <EaseRing frictionScore={scored.frictionScore} showLabel />
+          <div className="flex items-center gap-3">
+            <CreditImpactBadge impact={offer.creditImpact} />
+            <EaseRing frictionScore={scored.frictionScore} showLabel />
+          </div>
         </div>
 
         <div className="flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">

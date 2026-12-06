@@ -1,4 +1,4 @@
-import type { FrictionLabel, OfferCategory, VerdictLabel } from "@/lib/types";
+import type { CreditImpact, FrictionLabel, OfferCategory, VerdictLabel } from "@/lib/types";
 
 export function formatCAD(amount: number): string {
   const sign = amount < 0 ? "-" : "";
@@ -137,6 +137,53 @@ export function EaseRing({
         </span>
       )}
     </div>
+  );
+}
+
+export function CreditImpactBadge({ impact }: { impact: CreditImpact }) {
+  if (impact === "hard") {
+    return (
+      <span
+        title="Hard credit inquiry (bundles a credit card or postpaid credit check) — may cause a small, temporary dip in your credit score."
+        className="inline-flex items-center gap-1.5 rounded-full px-2.5 py-0.5 text-[11px] font-semibold"
+        style={{
+          backgroundColor: "var(--warn-soft)",
+          color: "var(--warn)",
+        }}
+      >
+        <span
+          className="h-1.5 w-1.5 rounded-full"
+          style={{ backgroundColor: "var(--warn)" }}
+        />
+        Hard pull
+      </span>
+    );
+  }
+
+  if (impact === "unknown") {
+    return (
+      <span
+        title="Credit check policy not explicitly listed in promo summary — verify on official page."
+        className="inline-flex items-center gap-1.5 text-[11px] font-medium text-[var(--ink-muted)]"
+      >
+        <span className="h-1.5 w-1.5 rounded-full bg-[var(--ink-muted)]" />
+        Check terms
+      </span>
+    );
+  }
+
+  return (
+    <span
+      title={
+        impact === "soft"
+          ? "Soft credit check only (identity verification) — does not affect your credit score."
+          : "No credit check — does not affect your credit score."
+      }
+      className="inline-flex items-center gap-1.5 text-[11px] font-medium text-[var(--ink-secondary)]"
+    >
+      <span className="h-1.5 w-1.5 rounded-full bg-[var(--accent)]" />
+      No hit
+    </span>
   );
 }
 

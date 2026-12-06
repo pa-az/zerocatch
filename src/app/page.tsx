@@ -50,6 +50,16 @@ export default function HomePage() {
       {/* Inline subtle alert bar */}
       <AlertSignup />
 
+      {/* Honest Credit Score Note */}
+      <p className="text-xs leading-relaxed text-[var(--ink-muted)]">
+        <span className="font-semibold text-[var(--ink-secondary)]">
+          Does this affect your credit score?
+        </span>{" "}
+        Usually no. Opening a standalone chequing, savings, brokerage, or prepaid account in Canada only uses a soft check (or none at all), which does not impact your credit score. Offers marked{" "}
+        <span className="font-semibold text-[var(--ink-secondary)]">Hard pull</span>{" "}
+        bundle a credit card or postpaid check that can cause a small, temporary dip.
+      </p>
+
       {/* Quiet collapsible sources log */}
       <ScanTransparency entries={scanLog} />
     </div>
