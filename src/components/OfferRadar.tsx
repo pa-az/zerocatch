@@ -127,7 +127,10 @@ export function OfferRadar({ offers }: { offers: RawOfferTerms[] }) {
   }
 
   const allScored = useMemo(
-    () => offers.map((o) => scoreOffer(o, DEFAULT_PREFERENCES)),
+    () =>
+      offers
+        .filter((o) => o.headlineBonus > 0)
+        .map((o) => scoreOffer(o, DEFAULT_PREFERENCES)),
     [offers]
   );
 

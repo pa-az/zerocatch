@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-06T21:00:02.423Z",
+  "generatedAt": "2026-12-07T04:57:12.371Z",
   "country": "CA",
   "defaultHisaRate": 0.035,
   "offers": [
@@ -953,14 +953,14 @@
       "institutionColor": "#2563eb",
       "country": "CA",
       "category": "fintech",
-      "title": "KOHO Free Spending & Savings Account",
-      "accountName": "KOHO Account",
-      "summary": "KOHO is a digital spending and savings account offering high interest on balances and cash back on everyday purchases with no mandatory monthly fees or minimum balances on the core tier.",
+      "title": "KOHO $40 Cash Sign-Up Offer",
+      "accountName": "KOHO Core Plan",
+      "summary": "New users get a $40 cash bonus after signing up with a valid referral code and making a single purchase of $20 or more within 30 days.",
       "promoUrl": "https://www.koho.ca/",
-      "termsUrl": null,
-      "headlineBonus": 0,
+      "termsUrl": "https://www.koho.ca/referral-program-terms/",
+      "headlineBonus": 40,
       "bonusType": "cash",
-      "bonusNote": "No active direct sign-up cash bonus or headline cash promotion is currently featured on the main landing page, other than ongoing features like cash back and interest earning.",
+      "bonusNote": "While standard in-app referrals often offer 3 months of the 'Everything' plan (valued at $66), specific promotional codes like FINDER4026 or KOHOBONUS40 provide a direct $40 cash credit. The bonus is triggered by a single $20+ purchase.",
       "monthlyFee": 0,
       "feeWaiverMinBalance": null,
       "introFeeFreeMonths": 0,
@@ -972,30 +972,45 @@
       "requiresBillOrPadCount": 0,
       "requiresBundleProduct": false,
       "minInvestedTransfer": null,
-      "minCashDeposit": null,
+      "minCashDeposit": 20,
       "creditImpact": "none",
-      "newCustomersOnly": false,
+      "newCustomersOnly": true,
       "priorCustomerLookbackYears": null,
       "eligibleProvinces": "All of Canada",
-      "offerExpiresAt": null,
-      "payoutTimelineDays": null,
+      "offerExpiresAt": "2026-12-31",
+      "payoutTimelineDays": 5,
       "requirements": [
         {
           "id": "open-account",
-          "label": "Open a KOHO account",
-          "detail": "Sign up for a KOHO spending and savings account online or through the mobile app.",
+          "label": "Open account with code",
+          "detail": "Sign up for a new KOHO account and enter a valid $40 referral code (e.g., FINDER4026) during the phone verification step.",
           "deadlineDays": null,
           "type": "open_account"
+        },
+        {
+          "id": "verify-id",
+          "label": "Complete verification",
+          "detail": "Complete the identity verification process in the KOHO app.",
+          "deadlineDays": 30,
+          "type": "other"
+        },
+        {
+          "id": "qualifying-purchase",
+          "label": "Make $20 purchase",
+          "detail": "Make a single purchase of at least $20 using your virtual or physical KOHO card.",
+          "deadlineDays": 30,
+          "type": "debit_purchases"
         }
       ],
       "finePrintGotchas": [
-        "Optional paid plans or add-ons like Cover Bundle and Credit Building involve separate subscription fees.",
-        "Cash back rates and interest rates are subject to change without prior notice.",
-        "Accounts not earning interest are not eligible for CDIC deposit protection."
+        "The $20 qualifying spend must be a single transaction; multiple smaller purchases totaling $20 do not count.",
+        "Excluded transactions: e-Transfers, KOHO-to-KOHO transfers, ATM withdrawals, gift cards, and gambling.",
+        "The referral code MUST be entered during the sign-up flow; it cannot be added retroactively once the account is created.",
+        "If using the '3 months free' referral instead of the cash code, the plan will auto-renew at $22/month unless downgraded manually."
       ],
-      "exitInstruction": "You can close your KOHO account at any time directly through the app or by contacting customer support with zero penalty since there are no mandatory lock-in periods or monthly maintenance fees.",
-      "lastVerifiedAt": "2026-12-06T21:00:00.421Z",
-      "verificationMethod": "live_html_ai",
+      "exitInstruction": "Since the Core plan has no monthly fee and no minimum hold period for the bonus, you can simply stop using the card or close the account via in-app support once the $40 is spent.",
+      "lastVerifiedAt": "2026-12-07T04:57:03.629Z",
+      "verificationMethod": "search_grounded_ai",
       "sourceHash": "cbb14da9ee0dd293"
     },
     {
@@ -1005,14 +1020,14 @@
       "institutionColor": "#0f172a",
       "country": "CA",
       "category": "fintech",
-      "title": "Neo Financial General Sign-Up Offer",
-      "accountName": "Neo Money & Credit Products",
-      "summary": "Neo Financial offers flexible spending and credit-building accounts with high-yield interest and cashback rewards, though no specific headline cash sign-up bonus is currently advertised on their main landing page.",
+      "title": "Neo Financial $35 Referral Welcome Bonus",
+      "accountName": "Neo Money (Everyday) & Neo Mastercard",
+      "summary": "Earn a $25 cash bonus for being approved for a Neo Mastercard and an additional $10 for opening a Neo Money account with a $50 deposit.",
       "promoUrl": "https://www.neofinancial.com/",
-      "termsUrl": "https://www.neofinancial.com/legal/terms-conditions",
-      "headlineBonus": 0,
+      "termsUrl": "https://support.neofinancial.com/hc/en-us/articles/360043000000-Referral-Program",
+      "headlineBonus": 35,
       "bonusType": "cash",
-      "bonusNote": "No explicit one-time sign-up cash bonus or promotion is currently listed on the standard public homepage.",
+      "bonusNote": "The bonus is split: $25 for credit card approval and $10 for funding the Neo Money account with at least $50. Some third-party sites mention a $100 spend-based offer for the Chequing account, but the referral cash bonus is the standard concrete one-time offer.",
       "monthlyFee": 0,
       "feeWaiverMinBalance": null,
       "introFeeFreeMonths": 0,
@@ -1022,32 +1037,48 @@
       "directDepositMinAmount": null,
       "directDepositMonths": null,
       "requiresBillOrPadCount": 0,
-      "requiresBundleProduct": false,
+      "requiresBundleProduct": true,
       "minInvestedTransfer": null,
-      "minCashDeposit": null,
-      "creditImpact": "soft",
+      "minCashDeposit": 50,
+      "creditImpact": "hard",
       "newCustomersOnly": true,
       "priorCustomerLookbackYears": null,
       "eligibleProvinces": "All of Canada",
       "offerExpiresAt": null,
-      "payoutTimelineDays": null,
+      "payoutTimelineDays": 1,
       "requirements": [
         {
-          "id": "open-account",
-          "label": "Open a Neo account",
-          "detail": "Sign up for a Neo Money account or credit card online.",
+          "id": "referral-signup",
+          "label": "Sign up via referral",
+          "detail": "Use a valid referral link or code during the application process.",
           "deadlineDays": null,
           "type": "open_account"
+        },
+        {
+          "id": "card-approval",
+          "label": "Get approved for Neo Mastercard",
+          "detail": "Apply and receive approval for a Neo Mastercard (Credit or Secured).",
+          "deadlineDays": 90,
+          "type": "bundle_product"
+        },
+        {
+          "id": "fund-money-account",
+          "label": "Deposit $50 into Neo Money",
+          "detail": "Open a Neo Money (Everyday/Chequing) account and deposit a minimum of $50.",
+          "deadlineDays": 90,
+          "type": "deposit_cash"
         }
       ],
       "finePrintGotchas": [
-        "No guaranteed headline cash bonus is active on the standard public page.",
-        "Credit products may involve credit checks and terms depending on the selected card type (secured vs unsecured).",
-        "Certain rewards or interest rates require specific paid membership tiers."
+        "The $25 portion requires a hard credit check for the Mastercard approval (unless choosing the Secured option).",
+        "Referral bonuses are typically paid into the 'Rewards Wallet' and must be manually cashed out to the account balance.",
+        "Effective Jan 1, 2027, Neo Chequing accounts without a paid membership or payroll deposit will incur $1 e-Transfer fees.",
+        "The $100 spend-based welcome offer found on some sites usually cannot be combined with referral codes.",
+        "Cashback on gas and groceries for the Neo Mastercard ended Oct 2026; it is now only available via the Neo Money card."
       ],
-      "exitInstruction": "Contact Neo Financial customer support through the mobile app or help center to close your account safely with no remaining balance.",
-      "lastVerifiedAt": "2026-12-06T21:00:00.336Z",
-      "verificationMethod": "live_html_ai",
+      "exitInstruction": "Since there are no monthly fees or minimum hold periods for the bonus, you can move your funds and close the account via the app settings or chat support at any time after the bonus is credited.",
+      "lastVerifiedAt": "2026-12-07T04:57:12.356Z",
+      "verificationMethod": "search_grounded_ai",
       "sourceHash": "25b00d219199ef39"
     },
     {

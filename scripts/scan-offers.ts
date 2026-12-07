@@ -11,6 +11,7 @@ interface WatchSource {
   institutionColor: string;
   category: OfferCategory;
   promoUrl: string;
+  preferSearch?: boolean;
   searchHint: string;
 }
 
@@ -58,9 +59,11 @@ async function scanSingleSource(
   }
 
   try {
-    // Use Google Search grounding when the live HTML is blocked, JS-only, or lacks promo details
+    // Use Google Search grounding when preferSearch is set, or when live HTML is blocked/JS-only/lacks promo details
     const hasPromoSignal =
-      pageText.length > 500 && /\$\d{2,4}|\bbonus\b|\bcash\b|\bmatch\b|\boffer\b/i.test(pageText);
+      !src.preferSearch &&
+      pageText.length > 500 &&
+      /\$\d{2,4}|\bbonus\b|\bcash\b|\bmatch\b|\boffer\b/i.test(pageText);
     const useGoogleSearch = !hasPromoSignal;
 
     const { offer, verificationMethod } = await analyzeOffer({
@@ -74,6 +77,24 @@ async function scanSingleSource(
       searchQuery: src.searchHint,
       verificationMethodHint: useGoogleSearch ? "search_grounded_ai" : "live_html_ai",
     });
+
+    // Guard against overwriting a valid active bonus with a $0 homepage extraction
+    if (offer.headlineBonus <= 0 && prev && prev.headlineBonus > 0) {
+      console.log(`[kept-prev] ${src.institution} -> new scan returned $0; keeping previous $${prev.headlineBonus} offer`);
+      return {
+        offer: { ...prev, lastVerifiedAt: new Date().toISOString() },
+        log: {
+          sourceId: src.id,
+          institution: src.institution,
+          url: src.promoUrl,
+          checkedAt: new Date().toISOString(),
+          status: "unchanged",
+          httpStatus,
+          contentHash,
+          note: "Scan found no headline bonus on landing page; retained previous verified offer.",
+        },
+      };
+    }
 
     const scored = scoreOffer(offer);
     console.log(

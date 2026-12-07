@@ -96,7 +96,8 @@
     "institutionColor": "#f47920",
     "category": "telecom",
     "promoUrl": "https://www.freedommobile.ca/en-CA/special-offers",
-    "searchHint": "Freedom Mobile Canada BYOP bring your own phone bill credit switch promotion terms 2026 2027"
+    "preferSearch": true,
+    "searchHint": "Freedom Mobile Canada referral credit $25 OR BYOP bill credit switch promotion terms 2026 2027"
   },
   {
     "id": "fizz-mobile-referral",
@@ -132,7 +133,8 @@
     "institutionColor": "#2563eb",
     "category": "fintech",
     "promoUrl": "https://www.koho.ca/",
-    "searchHint": "KOHO Canada sign up welcome bonus referral offer terms direct deposit 2026 2027"
+    "preferSearch": true,
+    "searchHint": "KOHO Canada referral sign up cash bonus $20 $40 terms new user 2026 2027"
   },
   {
     "id": "neo-financial-bonus",
@@ -141,7 +143,8 @@
     "institutionColor": "#0f172a",
     "category": "fintech",
     "promoUrl": "https://www.neofinancial.com/",
-    "searchHint": "Neo Financial Canada Everyday Account welcome cash bonus referral offer terms 2026 2027"
+    "preferSearch": true,
+    "searchHint": "Neo Financial Canada referral sign up welcome cash bonus $25 $35 $50 Everyday Money account terms 2026 2027"
   },
   {
     "id": "rakuten-canada-bonus",
@@ -150,6 +153,7 @@
     "institutionColor": "#bf0000",
     "category": "fintech",
     "promoUrl": "https://www.rakuten.ca/",
-    "searchHint": "Rakuten Canada new member sign up welcome cash bonus $30 $40 qualifying purchase terms 2026 2027"
+    "preferSearch": true,
+    "searchHint": "Rakuten Canada referral sign up welcome cash bonus $30 $40 qualifying purchase terms 2026 2027"
   }
 ]

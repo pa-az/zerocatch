@@ -1,8 +1,8 @@
-name: Daily Canadian Offer Scan
+name: Weekly Canadian Offer Scan
 
 on:
   schedule:
-    - cron: "0 13 * * *" # Daily at 13:00 UTC (morning in Canada)
+    - cron: "0 13 * * 1" # Weekly on Mondays at 13:00 UTC (morning in Canada)
   workflow_dispatch:
 
 permissions:
@@ -27,5 +27,5 @@ jobs:
           git config user.name "ZeroCatch Bot"
           git config user.email "bot@zerocatch.ca"
           git add data/offers.json data/scan-log.json
-          git diff --staged --quiet || git commit -m "chore(data): update Canadian offers snapshot"
+          git diff --staged --quiet || git commit -m "chore(data): weekly Canadian offers snapshot"
           git push
