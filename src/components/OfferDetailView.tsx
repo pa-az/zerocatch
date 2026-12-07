@@ -57,7 +57,7 @@ export function OfferDetailView({
   const { breakdown } = scored;
 
   return (
-    <article className="space-y-9 rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-6 sm:p-8">
+    <article className="space-y-7 sm:space-y-9 rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-4 sm:p-8">
       {/* Header */}
       <header className="space-y-5 border-b border-[var(--border)] pb-7">
         <div className="flex flex-wrap items-center justify-between gap-3">
@@ -104,12 +104,12 @@ export function OfferDetailView({
           </div>
         </div>
 
-        <div className="flex flex-wrap items-center gap-4 pt-1 text-xs">
+        <div className="flex flex-wrap items-center gap-3 sm:gap-4 pt-1 text-xs">
           <a
             href={offer.promoUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-1 rounded-lg bg-[var(--btn-bg)] px-4 py-2 font-semibold text-[var(--btn-ink)] hover:bg-[var(--btn-hover)] transition-colors"
+            className="inline-flex w-full sm:w-auto items-center justify-center gap-1 rounded-lg bg-[var(--btn-bg)] px-4 py-2.5 sm:py-2 font-semibold text-[var(--btn-ink)] hover:bg-[var(--btn-hover)] transition-colors"
           >
             Official offer page
             <ArrowUpRight className="h-3.5 w-3.5" />
@@ -321,13 +321,13 @@ export function OfferDetailView({
           <p className="text-xs text-[var(--ink-secondary)]">
             Ready to apply? Confirm the live promo terms on {offer.institution}&apos;s site first.
           </p>
-          <div className="flex items-center gap-3 shrink-0">
+          <div className="flex flex-col-reverse sm:flex-row sm:items-center gap-3 shrink-0">
             {offer.termsUrl && offer.termsUrl !== offer.promoUrl && (
               <a
                 href={offer.termsUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1 text-xs font-medium text-[var(--ink-secondary)] hover:text-[var(--ink)]"
+                className="inline-flex items-center justify-center gap-1 text-xs font-medium text-[var(--ink-secondary)] hover:text-[var(--ink)]"
               >
                 Terms
                 <ArrowUpRight className="h-3.5 w-3.5" />
@@ -337,7 +337,7 @@ export function OfferDetailView({
               href={offer.promoUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 rounded-lg bg-[var(--accent)] px-4 py-2.5 text-xs font-semibold text-[var(--accent-ink)] hover:bg-[var(--accent-hover)] transition-colors"
+              className="inline-flex w-full sm:w-auto items-center justify-center gap-1.5 rounded-lg bg-[var(--accent)] px-4 py-2.5 text-xs font-semibold text-[var(--accent-ink)] hover:bg-[var(--accent-hover)] transition-colors"
             >
               Open official {offer.institution} offer
               <ArrowUpRight className="h-3.5 w-3.5" />

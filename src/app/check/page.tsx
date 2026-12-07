@@ -4,7 +4,7 @@ import { PromoAnalyzer } from "@/components/PromoAnalyzer";
 
 export default function CheckPromoPage() {
   return (
-    <div className="mx-auto max-w-3xl px-5 pt-10 pb-6 sm:px-6 sm:pt-14 space-y-8">
+    <div className="mx-auto max-w-3xl px-4 pt-7 pb-6 sm:px-6 sm:pt-14 space-y-6 sm:space-y-8">
       <div className="space-y-4">
         <Link
           href="/"

@@ -42,7 +42,7 @@ export function PromoAnalyzer() {
 
   return (
     <div className="space-y-8">
-      <div className="space-y-5 rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-6">
+      <div className="space-y-5 rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-4 sm:p-6">
         <div className="flex items-center gap-5 border-b border-[var(--border)] pb-2.5 text-[13px]">
           <button
             type="button"
@@ -85,7 +85,7 @@ export function PromoAnalyzer() {
               placeholder="https://www.cibc.com/en/special-offers/smart-cash-offer.html"
               value={url}
               onChange={(e) => setUrl(e.target.value)}
-              className="w-full rounded-xl border border-[var(--border-strong)] bg-[var(--surface-alt)] px-4 py-3 text-sm text-[var(--ink)] placeholder:text-[var(--ink-muted)] focus:border-[var(--accent)] focus:outline-none"
+              className="w-full rounded-xl border border-[var(--border-strong)] bg-[var(--surface-alt)] px-4 py-3 text-base sm:text-sm text-[var(--ink)] placeholder:text-[var(--ink-muted)] focus:border-[var(--accent)] focus:outline-none"
             />
           ) : (
             <textarea
@@ -94,18 +94,18 @@ export function PromoAnalyzer() {
               placeholder="Paste the ad copy, targeted email, or terms and conditions..."
               value={text}
               onChange={(e) => setText(e.target.value)}
-              className="w-full rounded-xl border border-[var(--border-strong)] bg-[var(--surface-alt)] px-4 py-3 text-sm text-[var(--ink)] placeholder:text-[var(--ink-muted)] focus:border-[var(--accent)] focus:outline-none"
+              className="w-full rounded-xl border border-[var(--border-strong)] bg-[var(--surface-alt)] px-4 py-3 text-base sm:text-sm text-[var(--ink)] placeholder:text-[var(--ink-muted)] focus:border-[var(--accent)] focus:outline-none"
             />
           )}
 
-          <div className="flex items-center justify-between gap-3">
+          <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
             <span className="text-xs text-[var(--ink-muted)]">
               Deducts fees, cash lockup drag, and clawback risk automatically.
             </span>
             <button
               type="submit"
               disabled={loading}
-              className="inline-flex items-center gap-2 rounded-lg bg-[var(--accent)] px-5 py-2.5 text-xs font-semibold text-[var(--accent-ink)] hover:bg-[var(--accent-hover)] disabled:opacity-50 transition-colors cursor-pointer shrink-0"
+              className="inline-flex w-full sm:w-auto items-center justify-center gap-2 rounded-lg bg-[var(--accent)] px-5 py-2.5 text-xs font-semibold text-[var(--accent-ink)] hover:bg-[var(--accent-hover)] disabled:opacity-50 transition-colors cursor-pointer shrink-0"
             >
               {loading ? (
                 <>

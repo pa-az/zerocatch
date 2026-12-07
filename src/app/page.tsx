@@ -13,16 +13,16 @@ export default function HomePage() {
   const scanLog = loadScanLog();
 
   return (
-    <div className="mx-auto max-w-4xl px-5 pt-10 pb-6 sm:px-6 sm:pt-14 space-y-12">
+    <div className="mx-auto max-w-4xl px-4 pt-7 pb-6 sm:px-6 sm:pt-14 space-y-9 sm:space-y-12">
       {/* Option A Hero: Bold Geometric Sans + Interactive Ad vs. Fine Print Card */}
-      <header className="grid gap-8 md:grid-cols-[1.05fr_0.95fr] md:items-center">
-        <div className="space-y-3.5">
-          <h1 className="text-4xl sm:text-[46px] font-bold leading-[1.08] tracking-[-0.03em] text-[var(--ink)]">
+      <header className="grid gap-6 sm:gap-8 md:grid-cols-[1.05fr_0.95fr] md:items-center">
+        <div className="space-y-2.5 sm:space-y-3.5">
+          <h1 className="text-[32px] sm:text-[46px] font-bold leading-[1.08] tracking-[-0.03em] text-[var(--ink)]">
             Real cash,
             <br />
             minus the catch.
           </h1>
-          <p className="max-w-md text-[15px] leading-relaxed text-[var(--ink-secondary)]">
+          <p className="max-w-md text-[14px] sm:text-[15px] leading-relaxed text-[var(--ink-secondary)]">
             Canadian bank, brokerage, telecom, and fintech promos ranked by true net payout.
           </p>
         </div>

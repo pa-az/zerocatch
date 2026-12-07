@@ -207,7 +207,7 @@ export function OfferRadar({ offers }: { offers: RawOfferTerms[] }) {
           </button>
         </div>
 
-        <div className="grid gap-3.5 sm:grid-cols-2">
+        <div className="grid gap-3 sm:gap-3.5 sm:grid-cols-2">
           {groupSummaries.map((g) => (
             <button
               key={g.key}
@@ -216,10 +216,10 @@ export function OfferRadar({ offers }: { offers: RawOfferTerms[] }) {
                 setSelectedGroup(g.key);
                 setShowMyProviders(false);
               }}
-              className="group text-left rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-5 sm:p-6 transition-all hover:border-[var(--accent-border)] hover:bg-[var(--surface-hover)] cursor-pointer flex items-center justify-between gap-4"
+              className="group text-left rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-4 sm:p-6 transition-all hover:border-[var(--accent-border)] hover:bg-[var(--surface-hover)] cursor-pointer flex items-center justify-between gap-3"
             >
-              <div className="space-y-1">
-                <h2 className="text-lg font-semibold tracking-tight text-[var(--ink)]">
+              <div className="space-y-0.5 sm:space-y-1 min-w-0">
+                <h2 className="text-[16px] sm:text-lg font-semibold tracking-tight text-[var(--ink)]">
                   {g.title}
                 </h2>
                 <p className="text-xs text-[var(--ink-secondary)]">
@@ -228,8 +228,8 @@ export function OfferRadar({ offers }: { offers: RawOfferTerms[] }) {
               </div>
 
               <div className="text-right shrink-0">
-                <p className="text-[11px] font-medium text-[var(--ink-muted)]">Up to</p>
-                <p className="font-mono-num text-xl font-bold text-[var(--accent)]">
+                <p className="text-[10px] sm:text-[11px] font-medium text-[var(--ink-muted)]">Up to</p>
+                <p className="font-mono-num text-lg sm:text-xl font-bold text-[var(--accent)]">
                   {formatCAD(g.maxNet)}
                 </p>
               </div>
@@ -243,7 +243,7 @@ export function OfferRadar({ offers }: { offers: RawOfferTerms[] }) {
   // Step 2: Focused Ledger for Selected Category
   return (
     <section id="radar" className="space-y-4">
-      <div className="flex flex-wrap items-center justify-between gap-3">
+      <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <div className="flex items-center gap-3">
           <button
             type="button"
@@ -251,22 +251,22 @@ export function OfferRadar({ offers }: { offers: RawOfferTerms[] }) {
               setSelectedGroup(null);
               setShowMyProviders(false);
             }}
-            className="inline-flex items-center gap-1 rounded-lg border border-[var(--border)] bg-[var(--surface)] px-3 py-1.5 text-xs font-medium text-[var(--ink-secondary)] hover:border-[var(--border-strong)] hover:text-[var(--ink)] transition-colors cursor-pointer"
+            className="inline-flex items-center gap-1 rounded-lg border border-[var(--border)] bg-[var(--surface)] px-3 py-2 sm:py-1.5 text-xs font-medium text-[var(--ink-secondary)] hover:border-[var(--border-strong)] hover:text-[var(--ink)] transition-colors cursor-pointer"
           >
             <ArrowLeft className="h-3.5 w-3.5" />
             <span>Categories</span>
           </button>
-          <h2 className="text-lg font-semibold tracking-tight text-[var(--ink)]">
+          <h2 className="text-base sm:text-lg font-semibold tracking-tight text-[var(--ink)]">
             {activeGroupMeta ? activeGroupMeta.title : "All Canadian offers"}
           </h2>
         </div>
 
-        <div className="flex items-center gap-2 text-xs">
+        <div className="grid grid-cols-2 sm:flex sm:items-center gap-2 text-xs">
           <select
             aria-label="Sort offers"
             value={sortBy}
             onChange={(e) => setSortBy(e.target.value as SortKey)}
-            className="rounded-lg border border-[var(--border)] bg-[var(--surface)] px-3 py-1.5 text-xs font-medium text-[var(--ink)] hover:border-[var(--border-strong)] focus:outline-none cursor-pointer"
+            className="rounded-lg border border-[var(--border)] bg-[var(--surface)] px-3 py-2 sm:py-1.5 text-xs font-medium text-[var(--ink)] hover:border-[var(--border-strong)] focus:outline-none cursor-pointer"
           >
             <option value="net_desc">Highest net</option>
             <option value="ease_desc">Easiest first</option>
@@ -275,7 +275,7 @@ export function OfferRadar({ offers }: { offers: RawOfferTerms[] }) {
           <button
             type="button"
             onClick={() => setShowMyProviders((v) => !v)}
-            className={`inline-flex items-center gap-1.5 rounded-lg border px-3 py-1.5 text-xs font-medium transition-colors cursor-pointer ${
+            className={`inline-flex items-center justify-center gap-1.5 rounded-lg border px-3 py-2 sm:py-1.5 text-xs font-medium transition-colors cursor-pointer ${
               showMyProviders || activeSelectedInGroup > 0
                 ? "border-[var(--btn-bg)] bg-[var(--btn-bg)] text-[var(--btn-ink)]"
                 : "border-[var(--border)] bg-[var(--surface)] text-[var(--ink)] hover:border-[var(--border-strong)]"
@@ -351,67 +351,108 @@ export function OfferRadar({ offers }: { offers: RawOfferTerms[] }) {
               const isStrong = item.verdict === "Strong Yes" || item.verdict === "Worth It";
               const isSkip = item.verdict === "Skip";
               const shortAccount = cleanAccountName(raw.institution, raw.accountName);
+              const rowBg = idx % 2 === 1 ? "bg-[var(--surface-alt)]" : "bg-[var(--surface)]";
 
               return (
                 <Link
                   key={raw.id}
                   href={`/offers/${raw.slug}`}
-                  className={`group grid grid-cols-[1fr_auto_auto] sm:grid-cols-[1fr_92px_72px_118px_18px] items-center gap-x-4 gap-y-1 px-5 py-4 transition-colors hover:bg-[var(--surface-hover)] ${
-                    idx % 2 === 1 ? "bg-[var(--surface-alt)]" : "bg-[var(--surface)]"
-                  }`}
+                  className={`group block px-4 py-3.5 sm:px-5 sm:py-4 transition-colors hover:bg-[var(--surface-hover)] ${rowBg}`}
                 >
-                  {/* Monogram + Institution + Catch */}
-                  <div className="flex items-center gap-3.5 min-w-0">
-                    <InstitutionMonogram institution={raw.institution} />
-                    <div className="min-w-0">
-                      <div className="flex items-baseline gap-2 flex-wrap">
-                        <span className="text-[15px] font-semibold tracking-tight text-[var(--ink)] group-hover:text-[var(--accent)] transition-colors">
-                          {raw.institution}
-                        </span>
-                        <span className="text-[13px] text-[var(--ink-secondary)] truncate">
-                          {shortAccount}
-                        </span>
+                  {/* Mobile layout: spacious 2-row card */}
+                  <div className="space-y-2.5 sm:hidden">
+                    <div className="flex items-start justify-between gap-3">
+                      <div className="flex items-center gap-2.5 min-w-0">
+                        <InstitutionMonogram institution={raw.institution} />
+                        <div className="min-w-0">
+                          <p className="text-[15px] font-semibold leading-snug tracking-tight text-[var(--ink)] truncate">
+                            {raw.institution}
+                          </p>
+                          <p className="text-xs text-[var(--ink-secondary)] truncate">
+                            {shortAccount}
+                          </p>
+                        </div>
                       </div>
-                      <p className="mt-0.5 text-xs text-[var(--ink-muted)] truncate">
+
+                      <div className="text-right shrink-0">
+                        <div
+                          className={`font-mono-num text-[17px] font-bold leading-snug tracking-tight ${
+                            isStrong
+                              ? "text-[var(--accent)]"
+                              : isSkip
+                                ? "text-[var(--ink-muted)]"
+                                : "text-[var(--ink)]"
+                          }`}
+                        >
+                          {formatCAD(breakdown.trueNetValue)}
+                        </div>
+                        <div className="font-mono-num text-[10px] text-[var(--ink-muted)]">
+                          {breakdown.totalCost > 0
+                            ? `${formatCAD(raw.headlineBonus)} − ${formatCAD(breakdown.totalCost)}`
+                            : `${formatCAD(raw.headlineBonus)} · $0 cost`}
+                        </div>
+                      </div>
+                    </div>
+
+                    <div className="flex items-center justify-between gap-3 border-t border-[var(--border)]/60 pt-2">
+                      <p className="text-xs text-[var(--ink-muted)] line-clamp-1 min-w-0">
                         {summarizeCatch(item)}
                       </p>
-                      <div className="mt-1 sm:hidden">
+                      <div className="flex items-center gap-2.5 shrink-0">
                         <CreditImpactBadge impact={raw.creditImpact} />
+                        <EaseRing frictionScore={item.frictionScore} size={30} />
                       </div>
                     </div>
                   </div>
 
-                  {/* Credit Impact (sm+ column) */}
-                  <div className="hidden sm:flex justify-center">
-                    <CreditImpactBadge impact={raw.creditImpact} />
-                  </div>
-
-                  {/* Circular Ease Ring */}
-                  <div className="flex justify-center">
-                    <EaseRing frictionScore={item.frictionScore} size={38} />
-                  </div>
-
-                  {/* Net Value */}
-                  <div className="text-right">
-                    <div
-                      className={`font-mono-num text-[18px] font-bold tracking-tight ${
-                        isStrong
-                          ? "text-[var(--accent)]"
-                          : isSkip
-                            ? "text-[var(--ink-muted)]"
-                            : "text-[var(--ink)]"
-                      }`}
-                    >
-                      {formatCAD(breakdown.trueNetValue)}
+                  {/* Desktop layout: sleek 5-column horizontal ledger */}
+                  <div className="hidden sm:grid sm:grid-cols-[1fr_92px_72px_118px_18px] items-center gap-x-4">
+                    <div className="flex items-center gap-3.5 min-w-0">
+                      <InstitutionMonogram institution={raw.institution} />
+                      <div className="min-w-0">
+                        <div className="flex items-baseline gap-2 flex-wrap">
+                          <span className="text-[15px] font-semibold tracking-tight text-[var(--ink)] group-hover:text-[var(--accent)] transition-colors">
+                            {raw.institution}
+                          </span>
+                          <span className="text-[13px] text-[var(--ink-secondary)] truncate">
+                            {shortAccount}
+                          </span>
+                        </div>
+                        <p className="mt-0.5 text-xs text-[var(--ink-muted)] truncate">
+                          {summarizeCatch(item)}
+                        </p>
+                      </div>
                     </div>
-                    <div className="font-mono-num text-[11px] text-[var(--ink-muted)]">
-                      {breakdown.totalCost > 0
-                        ? `${formatCAD(raw.headlineBonus)} − ${formatCAD(breakdown.totalCost)}`
-                        : `${formatCAD(raw.headlineBonus)} · $0 cost`}
-                    </div>
-                  </div>
 
-                  <ChevronRight className="hidden sm:block h-4 w-4 text-[var(--ink-muted)] group-hover:text-[var(--ink)] group-hover:translate-x-0.5 transition-all" />
+                    <div className="flex justify-center">
+                      <CreditImpactBadge impact={raw.creditImpact} />
+                    </div>
+
+                    <div className="flex justify-center">
+                      <EaseRing frictionScore={item.frictionScore} size={38} />
+                    </div>
+
+                    <div className="text-right">
+                      <div
+                        className={`font-mono-num text-[18px] font-bold tracking-tight ${
+                          isStrong
+                            ? "text-[var(--accent)]"
+                            : isSkip
+                              ? "text-[var(--ink-muted)]"
+                              : "text-[var(--ink)]"
+                        }`}
+                      >
+                        {formatCAD(breakdown.trueNetValue)}
+                      </div>
+                      <div className="font-mono-num text-[11px] text-[var(--ink-muted)]">
+                        {breakdown.totalCost > 0
+                          ? `${formatCAD(raw.headlineBonus)} − ${formatCAD(breakdown.totalCost)}`
+                          : `${formatCAD(raw.headlineBonus)} · $0 cost`}
+                      </div>
+                    </div>
+
+                    <ChevronRight className="h-4 w-4 text-[var(--ink-muted)] group-hover:text-[var(--ink)] group-hover:translate-x-0.5 transition-all" />
+                  </div>
                 </Link>
               );
             })}

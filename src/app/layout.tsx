@@ -43,24 +43,25 @@ export default function RootLayout({
       </head>
       <body className="min-h-screen flex flex-col bg-[var(--bg)] text-[var(--ink)]">
         <header className="sticky top-0 z-30 border-b border-[var(--border)] bg-[var(--bg)]/85 backdrop-blur-md">
-          <div className="mx-auto flex max-w-4xl items-center justify-between px-5 py-4 sm:px-6">
+          <div className="mx-auto flex max-w-4xl items-center justify-between gap-3 px-4 py-3.5 sm:px-6 sm:py-4">
             <Link
               href="/"
-              className="flex items-baseline gap-2 text-[17px] font-bold tracking-tight text-[var(--ink)] hover:opacity-80 transition-opacity"
+              className="flex items-baseline gap-1.5 text-[16px] sm:text-[17px] font-bold tracking-tight text-[var(--ink)] hover:opacity-80 transition-opacity whitespace-nowrap"
             >
               <span>ZeroCatch</span>
-              <span className="font-mono-num text-[11px] font-medium text-[var(--ink-muted)]">
+              <span className="font-mono-num text-[10px] sm:text-[11px] font-medium text-[var(--ink-muted)]">
                 CA
               </span>
             </Link>
 
-            <div className="flex items-center gap-5 sm:gap-6">
-              <nav className="flex items-center gap-5 text-[13px] font-medium text-[var(--ink-secondary)]">
-                <Link href="/" className="hover:text-[var(--ink)] transition-colors">
+            <div className="flex items-center gap-3.5 sm:gap-6">
+              <nav className="flex items-center gap-4 sm:gap-5 text-[13px] font-medium text-[var(--ink-secondary)] whitespace-nowrap">
+                <Link href="/" className="hidden sm:inline hover:text-[var(--ink)] transition-colors">
                   Offers
                 </Link>
                 <Link href="/check" className="hover:text-[var(--ink)] transition-colors">
-                  Check a promo
+                  <span className="sm:hidden">Check promo</span>
+                  <span className="hidden sm:inline">Check a promo</span>
                 </Link>
                 <Link href="/#alerts" className="hover:text-[var(--ink)] transition-colors">
                   Alerts
