@@ -1,12 +1,172 @@
 [
   {
+    "sourceId": "cibc-smart",
+    "institution": "CIBC",
+    "url": "https://www.cibc.com/en/special-offers/smart-cash-offer.html",
+    "checkedAt": "2026-12-08T02:43:34.275Z",
+    "status": "unchanged",
+    "httpStatus": 200,
+    "contentHash": "7e449e20bb56f9cc",
+    "note": "Page text hash unchanged since last scan."
+  },
+  {
+    "sourceId": "simplii-chequing",
+    "institution": "Simplii Financial",
+    "url": "https://www.simplii.com/en/bank-accounts/no-fee-chequing.html",
+    "checkedAt": "2026-12-08T02:43:34.400Z",
+    "status": "unchanged",
+    "httpStatus": 200,
+    "contentHash": "457280f05e7f088a",
+    "note": "Page text hash unchanged since last scan."
+  },
+  {
+    "sourceId": "tangerine-chequing",
+    "institution": "Tangerine",
+    "url": "https://www.tangerine.ca/en/personal/spend/chequing-account",
+    "checkedAt": "2026-12-08T02:43:34.523Z",
+    "status": "unchanged",
+    "httpStatus": 200,
+    "contentHash": "974a2f4d60bbf36f",
+    "note": "Page text hash unchanged since last scan."
+  },
+  {
+    "sourceId": "td-chequing",
+    "institution": "TD Canada Trust",
+    "url": "https://www.td.com/ca/en/personal-banking/products/bank-accounts/chequing-accounts/unlimited-chequing-account",
+    "checkedAt": "2026-12-08T02:43:34.436Z",
+    "status": "unchanged",
+    "httpStatus": 200,
+    "contentHash": "28a356b9d037dbe7",
+    "note": "Page text hash unchanged since last scan."
+  },
+  {
+    "sourceId": "bmo-performance",
+    "institution": "BMO",
+    "url": "https://www.bmo.com/main/personal/bank-accounts/new-bank-account-offers-and-promotions/",
+    "checkedAt": "2026-12-08T02:43:46.654Z",
+    "status": "error",
+    "httpStatus": null,
+    "contentHash": null,
+    "note": "Gemini request failed (429): {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \",\n    \"status\": \"RESOURCE_EXHAUSTED\",\n    \"details\": [\n      {\n        \"@type\": \"type.googleapis.com/google.rpc.Help"
+  },
+  {
+    "sourceId": "scotiabank-preferred",
+    "institution": "Scotiabank",
+    "url": "https://www.scotiabank.com/ca/en/personal/bank-accounts/chequing-accounts.html",
+    "checkedAt": "2026-12-08T02:43:34.749Z",
+    "status": "unchanged",
+    "httpStatus": 200,
+    "contentHash": "8e29ef02310824a8",
+    "note": "Page text hash unchanged since last scan."
+  },
+  {
+    "sourceId": "rbc-signature",
+    "institution": "RBC Royal Bank",
+    "url": "https://www.rbcroyalbank.com/dms/pba/open-an-account/offer-n-or.html",
+    "checkedAt": "2026-12-08T02:43:34.753Z",
+    "status": "unchanged",
+    "httpStatus": 200,
+    "contentHash": "e3b0c44298fc1c14",
+    "note": "Page text hash unchanged since last scan."
+  },
+  {
+    "sourceId": "wealthsimple-match",
+    "institution": "Wealthsimple",
+    "url": "https://www.wealthsimple.com/en-ca/match-offer",
+    "checkedAt": "2026-12-08T02:43:34.812Z",
+    "status": "unchanged",
+    "httpStatus": 200,
+    "contentHash": "9bf8d3941fc4ffbd",
+    "note": "Page text hash unchanged since last scan."
+  },
+  {
+    "sourceId": "questrade-transfer",
+    "institution": "Questrade",
+    "url": "https://www.questrade.com/about-us/programs-promotions",
+    "checkedAt": "2026-12-08T02:43:46.833Z",
+    "status": "error",
+    "httpStatus": 403,
+    "contentHash": "a9b086a484359f78",
+    "note": "Gemini request failed (429): {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \",\n    \"status\": \"RESOURCE_EXHAUSTED\",\n    \"details\": [\n      {\n        \"@type\": \"type.googleapis.com/google.rpc.Help"
+  },
+  {
+    "sourceId": "eqbank-personal",
+    "institution": "EQ Bank",
+    "url": "https://www.eqbank.ca/personal-banking/personal-account",
+    "checkedAt": "2026-12-08T02:43:47.099Z",
+    "status": "unchanged",
+    "httpStatus": 200,
+    "contentHash": "2d79cf03bfe318a9",
+    "note": "Page text hash unchanged since last scan."
+  },
+  {
+    "sourceId": "freedom-mobile-byop",
+    "institution": "Freedom Mobile",
+    "url": "https://www.freedommobile.ca/en-CA/special-offers",
+    "checkedAt": "2026-12-08T02:43:47.796Z",
+    "status": "unchanged",
+    "httpStatus": 200,
+    "contentHash": "6fc05cbc91d68da9",
+    "note": "Page text hash unchanged since last scan."
+  },
+  {
+    "sourceId": "fizz-mobile-referral",
+    "institution": "Fizz",
+    "url": "https://fizz.ca/en/offers",
+    "checkedAt": "2026-12-08T02:43:54.323Z",
+    "status": "updated",
+    "httpStatus": 200,
+    "contentHash": "7052b7fdf318fa70",
+    "note": "Fetched live promo HTML and extracted terms."
+  },
+  {
+    "sourceId": "public-mobile-switch",
+    "institution": "Public Mobile",
+    "url": "https://www.publicmobile.ca/en/offers",
+    "checkedAt": "2026-12-08T02:43:54.499Z",
+    "status": "unchanged",
+    "httpStatus": 403,
+    "contentHash": "301dc171e5fa8c5f",
+    "note": "Page text hash unchanged since last scan."
+  },
+  {
+    "sourceId": "oxio-internet-free-month",
+    "institution": "oxio",
+    "url": "https://oxio.ca/en",
+    "checkedAt": "2026-12-08T02:43:54.525Z",
+    "status": "error",
+    "httpStatus": 200,
+    "contentHash": "9a08b8da9f8747f4",
+    "note": "Gemini request failed (429): {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \",\n    \"status\": \"RESOURCE_EXHAUSTED\",\n    \"details\": [\n      {\n        \"@type\": \"type.googleapis.com/google.rpc.Help"
+  },
+  {
+    "sourceId": "koho-welcome-bonus",
+    "institution": "KOHO",
+    "url": "https://www.koho.ca/",
+    "checkedAt": "2026-12-08T02:43:54.581Z",
+    "status": "error",
+    "httpStatus": 200,
+    "contentHash": "6a59fcdf22cbc011",
+    "note": "Gemini request failed (429): {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \",\n    \"status\": \"RESOURCE_EXHAUSTED\",\n    \"details\": [\n      {\n        \"@type\": \"type.googleapis.com/google.rpc.Help"
+  },
+  {
     "sourceId": "neo-financial-bonus",
     "institution": "Neo Financial",
     "url": "https://www.neofinancial.com/",
-    "checkedAt": "2026-12-07T04:57:12.371Z",
-    "status": "fallback_search",
+    "checkedAt": "2026-12-08T02:43:54.612Z",
+    "status": "unchanged",
     "httpStatus": 200,
     "contentHash": "25b00d219199ef39",
-    "note": "Direct page was blocked or JS-only; verified via Google Search grounding."
+    "note": "Page text hash unchanged since last scan."
+  },
+  {
+    "sourceId": "rakuten-canada-bonus",
+    "institution": "Rakuten Canada",
+    "url": "https://www.rakuten.ca/",
+    "checkedAt": "2026-12-08T02:43:55.161Z",
+    "status": "error",
+    "httpStatus": 200,
+    "contentHash": "fddb687643aa81d9",
+    "note": "Gemini request failed (429): {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \",\n    \"status\": \"RESOURCE_EXHAUSTED\",\n    \"details\": [\n      {\n        \"@type\": \"type.googleapis.com/google.rpc.Help"
   }
 ]

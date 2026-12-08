@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-07T04:57:12.371Z",
+  "generatedAt": "2026-12-08T02:43:55.161Z",
   "country": "CA",
   "defaultHisaRate": 0.035,
   "offers": [
@@ -74,7 +74,7 @@
         "Account must remain open for at least 12 months or the bonus may be clawed back."
       ],
       "exitInstruction": "Maintain a $4,000 balance to avoid fees for 12 months, then you may close the account or downgrade to a lower-tier product after the one-year anniversary.",
-      "lastVerifiedAt": "2026-12-06T20:59:42.701Z",
+      "lastVerifiedAt": "2026-12-08T02:43:34.275Z",
       "verificationMethod": "live_html_ai",
       "sourceHash": "7e449e20bb56f9cc"
     },
@@ -141,7 +141,7 @@
         "Overdraft protection carries a $4.97 monthly fee if used, plus 19% interest."
       ],
       "exitInstruction": "Since there is no monthly fee and no explicit clawback period beyond the 4-month qualification, you can keep the account open at $0 cost or close it after the $350 bonus is paid.",
-      "lastVerifiedAt": "2026-12-06T20:59:42.488Z",
+      "lastVerifiedAt": "2026-12-08T02:43:34.400Z",
       "verificationMethod": "live_html_ai",
       "sourceHash": "457280f05e7f088a"
     },
@@ -200,7 +200,7 @@
         "Subject to promotional terms and conditions as specified on Tangerine's official promo page."
       ],
       "exitInstruction": "Since the account carries no monthly fees, you can keep the account open indefinitely or close it at any time through online banking once your bonus has been paid out.",
-      "lastVerifiedAt": "2026-12-06T20:59:42.542Z",
+      "lastVerifiedAt": "2026-12-08T02:43:34.523Z",
       "verificationMethod": "live_html_ai",
       "sourceHash": "974a2f4d60bbf36f"
     },
@@ -267,7 +267,7 @@
         "Closing or downgrading the account within 6 months of opening will result in a clawback of the bonus."
       ],
       "exitInstruction": "Maintain a $4,000 daily balance for at least 6 months to avoid fees and clawbacks, then you may close the account or downgrade to a lower-tier product.",
-      "lastVerifiedAt": "2026-12-06T20:59:42.515Z",
+      "lastVerifiedAt": "2026-12-08T02:43:34.436Z",
       "verificationMethod": "live_html_ai",
       "sourceHash": "28a356b9d037dbe7"
     },
@@ -430,7 +430,7 @@
         "Payout can take up to 6 months from account opening."
       ],
       "exitInstruction": "Maintain the account for at least 6 months to ensure the bonus is not clawed back, then you may downgrade to the Basic Bank Account ($3.95/mo) or close the account.",
-      "lastVerifiedAt": "2026-12-06T20:59:42.787Z",
+      "lastVerifiedAt": "2026-12-08T02:43:34.749Z",
       "verificationMethod": "live_html_ai",
       "sourceHash": "8e29ef02310824a8"
     },
@@ -498,7 +498,7 @@
         "The $100 anniversary bonus requires a manual check; you must notify RBC by May 25, 2028, if it is not received."
       ],
       "exitInstruction": "After the 13th month payout, you may downgrade to the $4/month Day to Day Banking account or close the account entirely without penalty.",
-      "lastVerifiedAt": "2026-12-06T20:59:42.877Z",
+      "lastVerifiedAt": "2026-12-08T02:43:34.753Z",
       "verificationMethod": "search_grounded_ai",
       "sourceHash": "e3b0c44298fc1c14"
     },
@@ -565,7 +565,7 @@
         "Assets must be 'net new' to the platform to qualify for the percentage match calculation."
       ],
       "exitInstruction": "Wait until the 365-day hold period has fully concluded and all 12 monthly bonus installments have been deposited before moving assets to avoid a pro-rated clawback.",
-      "lastVerifiedAt": "2026-12-06T20:59:43.013Z",
+      "lastVerifiedAt": "2026-12-08T02:43:34.812Z",
       "verificationMethod": "live_html_ai",
       "sourceHash": "9bf8d3941fc4ffbd"
     },
@@ -701,7 +701,7 @@
         "Quebec residents are eligible but excluded from certain features like EQ-to-EQ transfers."
       ],
       "exitInstruction": "Since there are no monthly fees or minimum hold periods, you can transfer your funds out via Interac e-Transfer or EFT and close the account at any time without penalty.",
-      "lastVerifiedAt": "2026-12-06T20:59:55.217Z",
+      "lastVerifiedAt": "2026-12-08T02:43:47.099Z",
       "verificationMethod": "live_html_ai",
       "sourceHash": "2d79cf03bfe318a9"
     },
@@ -754,7 +754,7 @@
         "Offers are subject to change or cancellation without notice."
       ],
       "exitInstruction": "Maintain your active Freedom Mobile line to continue receiving service credits.",
-      "lastVerifiedAt": "2026-12-06T20:59:58.398Z",
+      "lastVerifiedAt": "2026-12-08T02:43:47.796Z",
       "verificationMethod": "live_html_ai",
       "sourceHash": "6fc05cbc91d68da9"
     },
@@ -767,12 +767,12 @@
       "category": "telecom",
       "title": "Fizz Referral Program $25 Bill Credit",
       "accountName": "Fizz Mobile or Internet Plan",
-      "summary": "Sign up for a Fizz mobile or home internet plan using a member's referral code to receive a one-time $25 discount applied to your third monthly payment.",
+      "summary": "Sign up for your first Fizz mobile or internet plan using a member's referral code to receive a $25 credit applied to your third monthly payment.",
       "promoUrl": "https://fizz.ca/en/offers",
-      "termsUrl": "https://fizz.ca/en",
+      "termsUrl": "https://fizz.ca/en/offers",
       "headlineBonus": 25,
       "bonusType": "cash",
-      "bonusNote": "Applied as a one-time discount on your third monthly payment.",
+      "bonusNote": "Applied as a one-time $25 discount on your third monthly payment. Month-to-month plan costs vary starting at $20/mo for mobile or $45/mo for internet.",
       "monthlyFee": 0,
       "feeWaiverMinBalance": null,
       "introFeeFreeMonths": 0,
@@ -788,35 +788,35 @@
       "creditImpact": "none",
       "newCustomersOnly": true,
       "priorCustomerLookbackYears": null,
-      "eligibleProvinces": "Quebec, Alberta, British Columbia, Manitoba, Ontario",
+      "eligibleProvinces": "Alberta, British Columbia, Manitoba, Ontario, Quebec",
       "offerExpiresAt": null,
       "payoutTimelineDays": null,
       "requirements": [
         {
           "id": "open-account",
           "label": "Activate a Fizz plan",
-          "detail": "Activate your first Fizz mobile or home internet plan using a member's referral code.",
+          "detail": "Sign up for your first Fizz mobile or home internet plan using a valid member referral code.",
           "deadlineDays": null,
           "type": "open_account"
         },
         {
-          "id": "maintain-service",
-          "label": "Keep service active for 3 months",
-          "detail": "Maintain your active plan through your third billing cycle so the $25 referral credit can be applied.",
-          "deadlineDays": 90,
+          "id": "hold-account",
+          "label": "Maintain service for 3 months",
+          "detail": "Keep your plan active so the referral bonus can be applied as a discount on your third monthly payment.",
+          "deadlineDays": null,
           "type": "hold_account"
         }
       ],
       "finePrintGotchas": [
-        "The $25 bonus is only applied as a bill credit specifically on your third monthly payment.",
-        "Valid only for new members activating their very first Fizz plan.",
-        "Must use a valid member referral code during the initial sign-up process.",
-        "Plans are month-to-month, but closing the account before the third payment forfeits the bonus."
+        "Only applies to your very first Fizz plan activation as a new customer.",
+        "The $25 bonus is specifically applied as a one-time discount exclusively on your third monthly payment.",
+        "Closing or changing your plan before the third month may forfeit the referral credit.",
+        "Plans are month-to-month, but you must reach the third payment cycle to fully receive and utilize the credit."
       ],
-      "exitInstruction": "To safely cancel your service without penalty, ensure your third monthly payment with the $25 credit applied has cleared, then cancel your month-to-month plan directly from your Fizz online account.",
-      "lastVerifiedAt": "2026-12-06T20:59:57.058Z",
+      "exitInstruction": "You can change or cancel your month-to-month Fizz plan anytime directly through your online account after the third payment has successfully processed and the bonus has been applied.",
+      "lastVerifiedAt": "2026-12-08T02:43:54.321Z",
       "verificationMethod": "live_html_ai",
-      "sourceHash": "bad9a670192a67f9"
+      "sourceHash": "7052b7fdf318fa70"
     },
     {
       "id": "public-mobile-byop-credit",
@@ -882,7 +882,7 @@
         "SIM card kits ($10) or eSIM activation fees may apply depending on current hardware promotions."
       ],
       "exitInstruction": "Since there are no contracts, simply disable 'Subcription Auto-Renew' in the Public Mobile app to stop service at the end of your current 30-day cycle.",
-      "lastVerifiedAt": "2026-12-06T20:59:58.546Z",
+      "lastVerifiedAt": "2026-12-08T02:43:54.499Z",
       "verificationMethod": "search_grounded_ai",
       "sourceHash": "301dc171e5fa8c5f"
     },
@@ -1077,7 +1077,7 @@
         "Cashback on gas and groceries for the Neo Mastercard ended Oct 2026; it is now only available via the Neo Money card."
       ],
       "exitInstruction": "Since there are no monthly fees or minimum hold periods for the bonus, you can move your funds and close the account via the app settings or chat support at any time after the bonus is credited.",
-      "lastVerifiedAt": "2026-12-07T04:57:12.356Z",
+      "lastVerifiedAt": "2026-12-08T02:43:54.612Z",
       "verificationMethod": "search_grounded_ai",
       "sourceHash": "25b00d219199ef39"
     },
