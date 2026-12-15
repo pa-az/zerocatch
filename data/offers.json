@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-08T02:43:55.161Z",
+  "generatedAt": "2026-12-15T10:28:32.787Z",
   "country": "CA",
   "defaultHisaRate": 0.035,
   "offers": [
@@ -10,73 +10,72 @@
       "institutionColor": "#c41f3e",
       "country": "CA",
       "category": "chequing",
-      "title": "CIBC Smart Account $600 Cash Offer",
+      "title": "CIBC Smart Account $600 Cash Offer + $100 Credit Card Bonus",
       "accountName": "CIBC Smart Account",
-      "summary": "Earn $400 for opening a new chequing account with direct deposit and bill payments, plus a $100 Black Friday bonus and an extra $100 for adding an eligible credit card.",
+      "summary": "Get a $600 cash bonus when you open your first CIBC Smart Account, set up a direct deposit, and complete secondary qualifying actions (like bills, PADs, or debit purchases), plus an extra $100 if you bundle an eligible credit card.",
       "promoUrl": "https://www.cibc.com/en/special-offers/smart-cash-offer.html",
-      "termsUrl": "https://www.cibc.com/en/special-offers/smart-cash-offer.html",
-      "headlineBonus": 600,
+      "termsUrl": null,
+      "headlineBonus": 700,
       "bonusType": "cash",
-      "bonusNote": "Total bonus is comprised of: $400 base cash, $100 Black Friday limited-time bonus (ends Dec 14, 2026), and $100 for opening an eligible credit card within 1 month.",
+      "bonusNote": "Headline bonus includes $600 for the chequing account and $100 for bundling an eligible credit card. Does not include additional third-party card perks like credit card rewards or annual fee rebates.",
       "monthlyFee": 16.95,
       "feeWaiverMinBalance": 4000,
       "introFeeFreeMonths": 0,
-      "minHoldMonths": 12,
-      "clawbackWindowMonths": 12,
+      "minHoldMonths": 0,
+      "clawbackWindowMonths": 0,
       "requiresDirectDeposit": true,
       "directDepositMinAmount": 500,
-      "directDepositMonths": 1,
+      "directDepositMonths": null,
       "requiresBillOrPadCount": 2,
       "requiresBundleProduct": true,
       "minInvestedTransfer": null,
       "minCashDeposit": null,
-      "creditImpact": "soft",
+      "creditImpact": "hard",
       "newCustomersOnly": true,
       "priorCustomerLookbackYears": null,
       "eligibleProvinces": "All of Canada",
-      "offerExpiresAt": "2026-12-14",
-      "payoutTimelineDays": 210,
+      "offerExpiresAt": "2027-01-11",
+      "payoutTimelineDays": null,
       "requirements": [
         {
           "id": "open-account",
-          "label": "Open CIBC Smart Account",
-          "detail": "Open your first CIBC Smart Account as a new client.",
-          "deadlineDays": 0,
+          "label": "Open a CIBC Smart Account",
+          "detail": "Open your first CIBC Smart Account by January 11, 2027.",
+          "deadlineDays": null,
           "type": "open_account"
         },
         {
           "id": "direct-deposit",
-          "label": "Set up direct deposit",
-          "detail": "Set up at least one recurring direct deposit of $500+ (employer, government, or pension).",
+          "label": "Set up recurring direct deposit",
+          "detail": "Set up at least one recurring direct deposit of $500 or more per month from an employer, government, or pension within 60 days of opening.",
           "deadlineDays": 60,
           "type": "direct_deposit"
         },
         {
-          "id": "secondary-action",
-          "label": "Complete bill payments or PADs",
-          "detail": "Complete 2 recurring pre-authorized debits OR 2 online bill payments of $50+ each OR 5 Visa Debit purchases.",
+          "id": "secondary-actions",
+          "label": "Complete secondary qualifying actions",
+          "detail": "Within 60 days, complete either 2 recurring pre-authorized debits, 2 online bill payments of $50+, or 5 eligible Visa Debit purchases.",
           "deadlineDays": 60,
-          "type": "bill_payment"
+          "type": "other"
         },
         {
-          "id": "credit-card-bundle",
-          "label": "Apply for Credit Card",
-          "detail": "Apply and be approved for an eligible CIBC credit card to unlock the final $100 of the $600 total.",
+          "id": "bundle-card",
+          "label": "Apply and get approved for an eligible credit card",
+          "detail": "Apply and get approved for an eligible credit card within one month of opening your account to earn the additional $100 bonus.",
           "deadlineDays": 30,
           "type": "bundle_product"
         }
       ],
       "finePrintGotchas": [
-        "Monthly fee increases from $16.95 to $17.95 effective January 1, 2027.",
-        "The $100 Black Friday portion expires strictly on December 14, 2026.",
-        "To waive the monthly fee, a minimum daily end-of-day balance of $4,000 must be maintained.",
-        "Credit card annual fee rebates for Tier 2 and Tier 3 will be discontinued starting January 1, 2027.",
-        "Account must remain open for at least 12 months or the bonus may be clawed back."
+        "Must be your first CIBC Smart Account to qualify for the promotion.",
+        "Requires maintaining a $4,000 daily balance across the month to avoid the $16.95 monthly fee, unless qualifying for tier waivers.",
+        "Direct deposit must be recurring and at least $500/month from an employer, government, or pension.",
+        "Secondary qualifying actions must be completed within 60 days of account opening."
       ],
-      "exitInstruction": "Maintain a $4,000 balance to avoid fees for 12 months, then you may close the account or downgrade to a lower-tier product after the one-year anniversary.",
-      "lastVerifiedAt": "2026-12-08T02:43:34.275Z",
+      "exitInstruction": "You may safely close or downgrade your CIBC Smart Account once all promotional requirements are met and the bonus has been received, provided there are no active account balances or pending fees.",
+      "lastVerifiedAt": "2026-12-15T10:28:11.031Z",
       "verificationMethod": "live_html_ai",
-      "sourceHash": "7e449e20bb56f9cc"
+      "sourceHash": "a23fba8e8c409b31"
     },
     {
       "id": "simplii-no-fee-chequing",
@@ -141,7 +140,7 @@
         "Overdraft protection carries a $4.97 monthly fee if used, plus 19% interest."
       ],
       "exitInstruction": "Since there is no monthly fee and no explicit clawback period beyond the 4-month qualification, you can keep the account open at $0 cost or close it after the $350 bonus is paid.",
-      "lastVerifiedAt": "2026-12-08T02:43:34.400Z",
+      "lastVerifiedAt": "2026-12-15T10:28:08.481Z",
       "verificationMethod": "live_html_ai",
       "sourceHash": "457280f05e7f088a"
     },
@@ -267,7 +266,7 @@
         "Closing or downgrading the account within 6 months of opening will result in a clawback of the bonus."
       ],
       "exitInstruction": "Maintain a $4,000 daily balance for at least 6 months to avoid fees and clawbacks, then you may close the account or downgrade to a lower-tier product.",
-      "lastVerifiedAt": "2026-12-08T02:43:34.436Z",
+      "lastVerifiedAt": "2026-12-15T10:28:08.468Z",
       "verificationMethod": "live_html_ai",
       "sourceHash": "28a356b9d037dbe7"
     },
@@ -430,7 +429,7 @@
         "Payout can take up to 6 months from account opening."
       ],
       "exitInstruction": "Maintain the account for at least 6 months to ensure the bonus is not clawed back, then you may downgrade to the Basic Bank Account ($3.95/mo) or close the account.",
-      "lastVerifiedAt": "2026-12-08T02:43:34.749Z",
+      "lastVerifiedAt": "2026-12-15T10:28:11.241Z",
       "verificationMethod": "live_html_ai",
       "sourceHash": "8e29ef02310824a8"
     },
@@ -498,7 +497,7 @@
         "The $100 anniversary bonus requires a manual check; you must notify RBC by May 25, 2028, if it is not received."
       ],
       "exitInstruction": "After the 13th month payout, you may downgrade to the $4/month Day to Day Banking account or close the account entirely without penalty.",
-      "lastVerifiedAt": "2026-12-08T02:43:34.753Z",
+      "lastVerifiedAt": "2026-12-15T10:28:11.512Z",
       "verificationMethod": "search_grounded_ai",
       "sourceHash": "e3b0c44298fc1c14"
     },
@@ -565,7 +564,7 @@
         "Assets must be 'net new' to the platform to qualify for the percentage match calculation."
       ],
       "exitInstruction": "Wait until the 365-day hold period has fully concluded and all 12 monthly bonus installments have been deposited before moving assets to avoid a pro-rated clawback.",
-      "lastVerifiedAt": "2026-12-08T02:43:34.812Z",
+      "lastVerifiedAt": "2026-12-15T10:28:27.296Z",
       "verificationMethod": "live_html_ai",
       "sourceHash": "9bf8d3941fc4ffbd"
     },
@@ -646,64 +645,56 @@
       "category": "savings",
       "title": "EQ Bank Personal Account 3.00% Interest Boost",
       "accountName": "Personal Account",
-      "summary": "Earn a 3.00% interest rate (1.50% base + 1.50% bonus) on your balance by setting up a recurring monthly direct deposit of at least $2,000.",
+      "summary": "Earn a boosted 3.00% interest rate on your EQ Bank Personal Account balance by setting up qualifying recurring direct deposits of at least $2,000 per month.",
       "promoUrl": "https://www.eqbank.ca/personal-banking/personal-account",
-      "termsUrl": "https://www.eqbank.ca/legal/bonus-interest-terms-and-conditions",
-      "headlineBonus": 12.5,
+      "termsUrl": "https://www.eqbank.ca/legal/bonus-interest-offer-terms-and-conditions",
+      "headlineBonus": 150,
       "bonusType": "interest_boost",
-      "bonusNote": "Headline bonus of $12.50 is the estimated monthly interest gain on a $10,000 balance using the 1.50% bonus spread (3.00% total vs 1.50% base).",
+      "bonusNote": "Estimated annual interest bonus of approximately $150 based on maintaining a $10,000 balance at the boosted 3.00% rate versus the 1.50% base rate. Ongoing direct deposits of $2,000+/month are required to maintain the rate.",
       "monthlyFee": 0,
       "feeWaiverMinBalance": null,
       "introFeeFreeMonths": 0,
-      "minHoldMonths": 0,
+      "minHoldMonths": 1,
       "clawbackWindowMonths": 0,
       "requiresDirectDeposit": true,
       "directDepositMinAmount": 2000,
-      "directDepositMonths": 1,
+      "directDepositMonths": null,
       "requiresBillOrPadCount": 0,
       "requiresBundleProduct": false,
       "minInvestedTransfer": null,
       "minCashDeposit": null,
-      "creditImpact": "soft",
+      "creditImpact": "none",
       "newCustomersOnly": false,
       "priorCustomerLookbackYears": null,
       "eligibleProvinces": "All of Canada",
       "offerExpiresAt": null,
-      "payoutTimelineDays": 14,
+      "payoutTimelineDays": 30,
       "requirements": [
         {
           "id": "open-account",
-          "label": "Open Personal Account",
-          "detail": "Open an EQ Bank Personal Account; must be a Canadian resident and age of majority.",
+          "label": "Open a Personal Account",
+          "detail": "Open an EQ Bank Personal Account online or via the mobile app.",
           "deadlineDays": null,
           "type": "open_account"
         },
         {
-          "id": "setup-direct-deposit",
-          "label": "Set up direct deposit",
-          "detail": "Establish a recurring direct deposit of at least $2,000 per month into the account.",
+          "id": "direct-deposit",
+          "label": "Set up qualifying direct deposits",
+          "detail": "Set up recurring direct deposits totaling at least $2,000 per month into your Personal Account.",
           "deadlineDays": null,
           "type": "direct_deposit"
-        },
-        {
-          "id": "maintain-deposit",
-          "label": "Maintain monthly deposits",
-          "detail": "Continue depositing $2,000+ monthly to keep the 1.50% bonus interest rate active.",
-          "deadlineDays": null,
-          "type": "hold_account"
         }
       ],
       "finePrintGotchas": [
-        "The 3.00% rate is not a flat bonus but a 1.50% boost over the current 1.50% base rate.",
-        "Bonus interest only triggers in the month following the first qualifying $2,000 deposit.",
-        "If monthly direct deposits fall below $2,000, the rate reverts to the base rate (currently 1.50%).",
-        "EQ Bank does not support physical cash deposits or bank drafts.",
-        "Quebec residents are eligible but excluded from certain features like EQ-to-EQ transfers."
+        "The 3.00% rate is a promotional boost consisting of a 1.50% base rate plus an additional 1.50% bonus rate.",
+        "Direct deposits must total at least $2,000 each month to continuously qualify for the boosted rate.",
+        "Interest rate is subject to change without notice by EQ Bank.",
+        "The rate takes effect within the first two weeks of the month following the month qualifying transactions are detected."
       ],
-      "exitInstruction": "Since there are no monthly fees or minimum hold periods, you can transfer your funds out via Interac e-Transfer or EFT and close the account at any time without penalty.",
-      "lastVerifiedAt": "2026-12-08T02:43:47.099Z",
+      "exitInstruction": "You can close your EQ Bank Personal Account at any time through customer support or the app with no penalty, as there are no monthly fees or lock-in periods.",
+      "lastVerifiedAt": "2026-12-15T10:28:31.739Z",
       "verificationMethod": "live_html_ai",
-      "sourceHash": "2d79cf03bfe318a9"
+      "sourceHash": "3faf057a535b7770"
     },
     {
       "id": "freedom-mobile-byop-switch",
@@ -882,7 +873,7 @@
         "SIM card kits ($10) or eSIM activation fees may apply depending on current hardware promotions."
       ],
       "exitInstruction": "Since there are no contracts, simply disable 'Subcription Auto-Renew' in the Public Mobile app to stop service at the end of your current 30-day cycle.",
-      "lastVerifiedAt": "2026-12-08T02:43:54.499Z",
+      "lastVerifiedAt": "2026-12-15T10:28:31.997Z",
       "verificationMethod": "search_grounded_ai",
       "sourceHash": "301dc171e5fa8c5f"
     },
@@ -1077,7 +1068,7 @@
         "Cashback on gas and groceries for the Neo Mastercard ended Oct 2026; it is now only available via the Neo Money card."
       ],
       "exitInstruction": "Since there are no monthly fees or minimum hold periods for the bonus, you can move your funds and close the account via the app settings or chat support at any time after the bonus is credited.",
-      "lastVerifiedAt": "2026-12-08T02:43:54.612Z",
+      "lastVerifiedAt": "2026-12-15T10:28:32.130Z",
       "verificationMethod": "search_grounded_ai",
       "sourceHash": "25b00d219199ef39"
     },
