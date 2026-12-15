@@ -1,6 +1,22 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowLeft } from "lucide-react";
 import { PromoAnalyzer } from "@/components/PromoAnalyzer";
+
+export const metadata: Metadata = {
+  title: "Check a Promo",
+  description:
+    "Paste any Canadian bank, brokerage, or fintech promo link or fine print to see its true net cash value, friction score, and red flags.",
+  alternates: {
+    canonical: "/check",
+  },
+  openGraph: {
+    title: "Check a Promo | ZeroCatch",
+    description:
+      "Paste any Canadian bank, brokerage, or fintech promo link or fine print to see its true net cash value, friction score, and red flags.",
+    url: "/check",
+  },
+};
 
 export default function CheckPromoPage() {
   return (

@@ -19,10 +19,36 @@ const jetbrainsMono = JetBrains_Mono({
   display: "swap",
 });
 
+const SITE_URL = (
+  process.env.NEXT_PUBLIC_SITE_URL || "https://zerocatch.vercel.app"
+).replace(/\/$/, "");
+
 export const metadata: Metadata = {
-  title: "ZeroCatch — Canadian Offers After the Fine Print",
+  metadataBase: new URL(SITE_URL),
+  title: {
+    default: "ZeroCatch — Canadian Offers After the Fine Print",
+    template: "%s | ZeroCatch",
+  },
   description:
     "Net cash value on Canadian bank, brokerage, telecom, and fintech sign-up bonuses after monthly fees and lockups.",
+  alternates: {
+    canonical: "/",
+  },
+  openGraph: {
+    type: "website",
+    locale: "en_CA",
+    siteName: "ZeroCatch",
+    title: "ZeroCatch — Canadian Offers After the Fine Print",
+    description:
+      "Net cash value on Canadian bank, brokerage, telecom, and fintech sign-up bonuses after monthly fees and lockups.",
+    url: SITE_URL,
+  },
+  twitter: {
+    card: "summary",
+    title: "ZeroCatch — Canadian Offers After the Fine Print",
+    description:
+      "Net cash value on Canadian bank, brokerage, telecom, and fintech sign-up bonuses after monthly fees and lockups.",
+  },
 };
 
 const THEME_INIT_SCRIPT = `(function(){try{var s=localStorage.getItem("zerocatch-theme");var d=s==="dark"||s==="light"?s:(window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");document.documentElement.setAttribute("data-theme",d);document.documentElement.style.colorScheme=d;}catch(e){}})();`;
