@@ -49,6 +49,9 @@ export const metadata: Metadata = {
     description:
       "Net cash value on Canadian bank, brokerage, telecom, and fintech sign-up bonuses after monthly fees and lockups.",
   },
+  verification: {
+    google: "d-ITJKK8Npeyc1STsBa5luYhffTLcoOxWRDceOqn0UU",
+  },
 };
 
 const THEME_INIT_SCRIPT = `(function(){try{var s=localStorage.getItem("zerocatch-theme");var d=s==="dark"||s==="light"?s:(window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");document.documentElement.setAttribute("data-theme",d);document.documentElement.style.colorScheme=d;}catch(e){}})();`;
