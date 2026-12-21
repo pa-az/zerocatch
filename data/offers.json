@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-15T10:28:32.787Z",
+  "generatedAt": "2026-12-21T21:24:03.903Z",
   "country": "CA",
   "defaultHisaRate": 0.035,
   "offers": [
@@ -73,7 +73,7 @@
         "Secondary qualifying actions must be completed within 60 days of account opening."
       ],
       "exitInstruction": "You may safely close or downgrade your CIBC Smart Account once all promotional requirements are met and the bonus has been received, provided there are no active account balances or pending fees.",
-      "lastVerifiedAt": "2026-12-15T10:28:11.031Z",
+      "lastVerifiedAt": "2026-12-21T21:23:50.445Z",
       "verificationMethod": "live_html_ai",
       "sourceHash": "a23fba8e8c409b31"
     },
@@ -140,7 +140,7 @@
         "Overdraft protection carries a $4.97 monthly fee if used, plus 19% interest."
       ],
       "exitInstruction": "Since there is no monthly fee and no explicit clawback period beyond the 4-month qualification, you can keep the account open at $0 cost or close it after the $350 bonus is paid.",
-      "lastVerifiedAt": "2026-12-15T10:28:08.481Z",
+      "lastVerifiedAt": "2026-12-21T21:23:50.460Z",
       "verificationMethod": "live_html_ai",
       "sourceHash": "457280f05e7f088a"
     },
@@ -266,7 +266,7 @@
         "Closing or downgrading the account within 6 months of opening will result in a clawback of the bonus."
       ],
       "exitInstruction": "Maintain a $4,000 daily balance for at least 6 months to avoid fees and clawbacks, then you may close the account or downgrade to a lower-tier product.",
-      "lastVerifiedAt": "2026-12-15T10:28:08.468Z",
+      "lastVerifiedAt": "2026-12-21T21:23:50.398Z",
       "verificationMethod": "live_html_ai",
       "sourceHash": "28a356b9d037dbe7"
     },
@@ -429,7 +429,7 @@
         "Payout can take up to 6 months from account opening."
       ],
       "exitInstruction": "Maintain the account for at least 6 months to ensure the bonus is not clawed back, then you may downgrade to the Basic Bank Account ($3.95/mo) or close the account.",
-      "lastVerifiedAt": "2026-12-15T10:28:11.241Z",
+      "lastVerifiedAt": "2026-12-21T21:23:50.578Z",
       "verificationMethod": "live_html_ai",
       "sourceHash": "8e29ef02310824a8"
     },
@@ -497,7 +497,7 @@
         "The $100 anniversary bonus requires a manual check; you must notify RBC by May 25, 2028, if it is not received."
       ],
       "exitInstruction": "After the 13th month payout, you may downgrade to the $4/month Day to Day Banking account or close the account entirely without penalty.",
-      "lastVerifiedAt": "2026-12-15T10:28:11.512Z",
+      "lastVerifiedAt": "2026-12-21T21:23:50.685Z",
       "verificationMethod": "search_grounded_ai",
       "sourceHash": "e3b0c44298fc1c14"
     },
@@ -692,7 +692,7 @@
         "The rate takes effect within the first two weeks of the month following the month qualifying transactions are detected."
       ],
       "exitInstruction": "You can close your EQ Bank Personal Account at any time through customer support or the app with no penalty, as there are no monthly fees or lock-in periods.",
-      "lastVerifiedAt": "2026-12-15T10:28:31.739Z",
+      "lastVerifiedAt": "2026-12-21T21:24:02.949Z",
       "verificationMethod": "live_html_ai",
       "sourceHash": "3faf057a535b7770"
     },
@@ -873,7 +873,7 @@
         "SIM card kits ($10) or eSIM activation fees may apply depending on current hardware promotions."
       ],
       "exitInstruction": "Since there are no contracts, simply disable 'Subcription Auto-Renew' in the Public Mobile app to stop service at the end of your current 30-day cycle.",
-      "lastVerifiedAt": "2026-12-15T10:28:31.997Z",
+      "lastVerifiedAt": "2026-12-21T21:24:03.277Z",
       "verificationMethod": "search_grounded_ai",
       "sourceHash": "301dc171e5fa8c5f"
     },
@@ -1068,7 +1068,7 @@
         "Cashback on gas and groceries for the Neo Mastercard ended Oct 2026; it is now only available via the Neo Money card."
       ],
       "exitInstruction": "Since there are no monthly fees or minimum hold periods for the bonus, you can move your funds and close the account via the app settings or chat support at any time after the bonus is credited.",
-      "lastVerifiedAt": "2026-12-15T10:28:32.130Z",
+      "lastVerifiedAt": "2026-12-21T21:24:03.331Z",
       "verificationMethod": "search_grounded_ai",
       "sourceHash": "25b00d219199ef39"
     },
