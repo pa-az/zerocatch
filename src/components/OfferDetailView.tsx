@@ -79,8 +79,11 @@ export function OfferDetailView({
 
         <div className="flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
           <div className="space-y-2 max-w-xl">
-            <h1 className="text-2xl sm:text-3xl font-bold leading-tight tracking-tight text-[var(--ink)]">
+            <p className="text-xs font-medium text-[var(--ink-muted)]">
               {offer.accountName}
+            </p>
+            <h1 className="text-2xl sm:text-3xl font-bold leading-tight tracking-tight text-[var(--ink)]">
+              {offer.title}
             </h1>
             <p className="text-[15px] leading-relaxed text-[var(--ink-secondary)]">
               {offer.summary}

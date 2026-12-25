@@ -193,6 +193,18 @@ async function main() {
     )
   );
   console.log(`\nSaved ${orderedOffers.length} offers to ${OFFERS_PATH}`);
+
+  const authErrors = results.filter(
+    (r) =>
+      r.log.status === "error" &&
+      /401|UNAUTHENTICATED|API key not valid|ACCESS_TOKEN_TYPE_UNSUPPORTED/i.test(r.log.note)
+  );
+  if (authErrors.length > 0) {
+    console.error(
+      `::error::${authErrors.length} source(s) failed Gemini authentication (invalid GEMINI_API_KEY). Update the GEMINI_API_KEY secret with a valid Google AI Studio API key.`
+    );
+    process.exit(1);
+  }
 }
 
 main().catch((err) => {

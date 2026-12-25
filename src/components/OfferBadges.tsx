@@ -34,6 +34,10 @@ const MONOGRAMS: Record<string, string> = {
   KOHO: "KH",
   "Neo Financial": "NEO",
   "Rakuten Canada": "RK",
+  "National Bank": "NBC",
+  "PC Financial": "PCF",
+  "Webull Canada": "WB",
+  "Moomoo Canada": "MM",
 };
 
 export function InstitutionMonogram({

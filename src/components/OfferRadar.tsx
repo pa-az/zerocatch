@@ -236,6 +236,28 @@ export function OfferRadar({ offers }: { offers: RawOfferTerms[] }) {
             </button>
           ))}
         </div>
+
+        <nav aria-label="All active Canadian offers" className="space-y-2.5 pt-1">
+          <span className="block text-[11px] font-medium text-[var(--ink-muted)]">
+            Jump to any offer
+          </span>
+          <div className="flex flex-wrap gap-1.5">
+            {[...allScored]
+              .sort((a, b) => b.breakdown.trueNetValue - a.breakdown.trueNetValue)
+              .map(({ raw, breakdown }) => (
+                <Link
+                  key={raw.id}
+                  href={`/offers/${raw.slug}`}
+                  className="inline-flex items-center gap-1.5 rounded-lg border border-[var(--border)] bg-[var(--surface)] px-2.5 py-1 text-xs text-[var(--ink-secondary)] hover:border-[var(--border-strong)] hover:text-[var(--ink)] transition-colors"
+                >
+                  <span>{raw.institution}</span>
+                  <span className="font-mono-num font-semibold text-[var(--ink)]">
+                    {formatCAD(breakdown.trueNetValue)}
+                  </span>
+                </Link>
+              ))}
+          </div>
+        </nav>
       </section>
     );
   }

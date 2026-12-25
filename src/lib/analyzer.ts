@@ -163,7 +163,7 @@ async function callGemini(options: GeminiCallOptions): Promise<string> {
   }
 
   const controller = new AbortController();
-  const timeout = setTimeout(() => controller.abort(), 40_000);
+  const timeout = setTimeout(() => controller.abort(), 55_000);
   const res = await fetch(endpoint, {
     method: "POST",
     headers,
@@ -229,7 +229,7 @@ Extract the EXACT promotional terms of a bank, savings, brokerage, telecom/inter
 Be conservative and honest: never inflate bonuses, and NEVER count credit limits, cash advances, loans, overdrafts, or generic "earn up to $X/year in cashback or interest" marketing estimates as headlineBonus. Only count concrete one-time sign-up bonuses, referral credits, bill credits, transfer matches, or free-month credits. Always identify recurring monthly fees (for telecom/internet, set monthlyFee to 0 if the user is just switching an existing phone/internet bill rather than paying an extra fee, and note the monthly plan cost in bonusNote), minimum balance waivers, clawback windows, direct-deposit rules, and new-client lookbacks.
 
 If an offer is a percentage match (e.g., 1% match on $25,000+), compute headlineBonus for the minimum qualifying tier (e.g., $250 on $25,000) and explain the scaling in bonusNote.
-If an offer is an interest rate boost (e.g., 5.0% for 5 months vs ~2.5% base), estimate headlineBonus conservatively for a $10,000 deposit and explain the assumption in bonusNote.
+If an offer is an interest rate boost (e.g., 5.0% for 5 months vs ~2.5% base, or an ongoing direct-deposit boost calculated over 12 months), estimate headlineBonus conservatively for a $10,000 deposit over the promo duration (or 12 months if ongoing) and explain the assumption in bonusNote.
 
 Return ONLY valid JSON matching this exact shape (no markdown fences, no commentary):
 {

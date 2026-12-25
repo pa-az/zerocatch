@@ -33,6 +33,19 @@ export const OfferRequirementSchema = z.object({
 });
 export type OfferRequirement = z.infer<typeof OfferRequirementSchema>;
 
+const nonNegNumberOrZero = z.preprocess(
+  (v) => (v === null || v === undefined ? 0 : v),
+  z.number().nonnegative()
+);
+const nonNegIntOrZero = z.preprocess(
+  (v) => (v === null || v === undefined ? 0 : v),
+  z.number().int().nonnegative()
+);
+const nullableNonNegInt = z.preprocess(
+  (v) => (v === undefined ? null : v),
+  z.number().int().nonnegative().nullable()
+);
+
 /**
  * Structured facts extracted from an official promo page & T&Cs.
  * Numbers here are raw terms; all profit/friction/verdict math is computed deterministically.
@@ -51,20 +64,20 @@ export const RawOfferTermsSchema = z.object({
   termsUrl: z.string().url().nullable(),
 
   // Financial terms (CAD)
-  headlineBonus: z.number().nonnegative(),
+  headlineBonus: nonNegNumberOrZero,
   bonusType: z.enum(["cash", "match_percent", "perk_value", "interest_boost"]),
   bonusNote: z.string().nullable(),
-  monthlyFee: z.number().nonnegative(),
+  monthlyFee: nonNegNumberOrZero,
   feeWaiverMinBalance: z.number().nonnegative().nullable(),
-  introFeeFreeMonths: z.number().int().nonnegative().default(0),
+  introFeeFreeMonths: nonNegIntOrZero,
 
   // Commitments & constraints
-  minHoldMonths: z.number().nonnegative(),
-  clawbackWindowMonths: z.number().nonnegative(),
+  minHoldMonths: nonNegNumberOrZero,
+  clawbackWindowMonths: nonNegNumberOrZero,
   requiresDirectDeposit: z.boolean(),
   directDepositMinAmount: z.number().nonnegative().nullable(),
-  directDepositMonths: z.number().int().nonnegative().nullable(),
-  requiresBillOrPadCount: z.number().int().nonnegative().default(0),
+  directDepositMonths: nullableNonNegInt,
+  requiresBillOrPadCount: nonNegIntOrZero,
   requiresBundleProduct: z.boolean().default(false),
   minInvestedTransfer: z.number().nonnegative().nullable(),
   minCashDeposit: z.number().nonnegative().nullable(),
@@ -75,7 +88,7 @@ export const RawOfferTermsSchema = z.object({
 
   // Dates & metadata
   offerExpiresAt: z.string().nullable(), // ISO date YYYY-MM-DD
-  payoutTimelineDays: z.number().int().nonnegative().nullable(),
+  payoutTimelineDays: nullableNonNegInt,
   requirements: z.array(OfferRequirementSchema),
   finePrintGotchas: z.array(z.string()),
   exitInstruction: z.string(),

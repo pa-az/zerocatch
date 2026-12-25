@@ -155,5 +155,43 @@
     "promoUrl": "https://www.rakuten.ca/",
     "preferSearch": true,
     "searchHint": "Rakuten Canada referral sign up welcome cash bonus $30 $40 qualifying purchase terms 2026 2027"
+  },
+  {
+    "id": "nbc-no-fee-everyday",
+    "slug": "national-bank-no-fee-everyday",
+    "institution": "National Bank",
+    "institutionColor": "#e41c24",
+    "category": "chequing",
+    "promoUrl": "https://www.nbc.ca/personal/accounts/chequing/no-fee-everyday.html",
+    "searchHint": "National Bank Canada No-Fee Everyday Account $250 cash back offer terms direct deposit February 2027"
+  },
+  {
+    "id": "pc-money-account",
+    "slug": "pc-money-account-bonus",
+    "institution": "PC Financial",
+    "institutionColor": "#d71920",
+    "category": "fintech",
+    "promoUrl": "https://www.pcfinancial.ca/en/pc-money-account/",
+    "searchHint": "PC Financial PC Money Account $150 50000 PC Optimum bonus points offer terms direct deposit 2026 2027"
+  },
+  {
+    "id": "webull-canada-deposit",
+    "slug": "webull-canada-deposit-bonus",
+    "institution": "Webull Canada",
+    "institutionColor": "#1d4ed8",
+    "category": "brokerage",
+    "promoUrl": "https://www.webull.ca/offers-promotions/deposit",
+    "preferSearch": true,
+    "searchHint": "Webull Canada deposit cashback bonus up to $250 transfer fee reimbursement $150 terms 2026 2027"
+  },
+  {
+    "id": "moomoo-canada-transfer",
+    "slug": "moomoo-canada-transfer-bonus",
+    "institution": "Moomoo Canada",
+    "institutionColor": "#ff6a00",
+    "category": "brokerage",
+    "promoUrl": "https://www.moomoo.com/ca",
+    "preferSearch": true,
+    "searchHint": "Moomoo Canada welcome transfer promotion $400 $4000 cash coupons $10000 transfer terms January 2027"
   }
 ]

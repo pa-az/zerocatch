@@ -3,7 +3,7 @@
     "sourceId": "cibc-smart",
     "institution": "CIBC",
     "url": "https://www.cibc.com/en/special-offers/smart-cash-offer.html",
-    "checkedAt": "2026-12-21T21:23:50.445Z",
+    "checkedAt": "2026-12-25T20:20:32.845Z",
     "status": "unchanged",
     "httpStatus": 200,
     "contentHash": "a23fba8e8c409b31",
@@ -13,7 +13,7 @@
     "sourceId": "simplii-chequing",
     "institution": "Simplii Financial",
     "url": "https://www.simplii.com/en/bank-accounts/no-fee-chequing.html",
-    "checkedAt": "2026-12-21T21:23:50.460Z",
+    "checkedAt": "2026-12-25T20:20:32.856Z",
     "status": "unchanged",
     "httpStatus": 200,
     "contentHash": "457280f05e7f088a",
@@ -23,37 +23,37 @@
     "sourceId": "tangerine-chequing",
     "institution": "Tangerine",
     "url": "https://www.tangerine.ca/en/personal/spend/chequing-account",
-    "checkedAt": "2026-12-21T21:23:50.425Z",
-    "status": "error",
+    "checkedAt": "2026-12-25T20:20:32.868Z",
+    "status": "unchanged",
     "httpStatus": 200,
     "contentHash": "1914e0b02653d31a",
-    "note": "Gemini request failed (401): {\n  \"error\": {\n    \"code\": 401,\n    \"message\": \"API key not valid. Please pass a valid API key.\",\n    \"status\": \"UNAUTHENTICATED\",\n    \"details\": [\n      {\n        \"@type\": \"type.googleapis.com/google.rpc.ErrorInfo\",\n        \"reason\": \"ACCESS_TOKEN_TYPE_UNSUPPORTED\",\n        \"metadata\": {\n          \"method\": \"google.ai.generativelanguage.v1beta.GenerativeService.GenerateContent\",\n          \"servic"
+    "note": "Page text hash unchanged since last scan."
   },
   {
     "sourceId": "td-chequing",
     "institution": "TD Canada Trust",
     "url": "https://www.td.com/ca/en/personal-banking/products/bank-accounts/chequing-accounts/unlimited-chequing-account",
-    "checkedAt": "2026-12-21T21:23:50.398Z",
-    "status": "unchanged",
+    "checkedAt": "2026-12-25T20:20:39.695Z",
+    "status": "updated",
     "httpStatus": 200,
     "contentHash": "28a356b9d037dbe7",
-    "note": "Page text hash unchanged since last scan."
+    "note": "Fetched live promo HTML and extracted terms."
   },
   {
     "sourceId": "bmo-performance",
     "institution": "BMO",
     "url": "https://www.bmo.com/main/personal/bank-accounts/new-bank-account-offers-and-promotions/",
-    "checkedAt": "2026-12-21T21:24:02.491Z",
-    "status": "error",
-    "httpStatus": null,
-    "contentHash": null,
-    "note": "Gemini request failed (401): {\n  \"error\": {\n    \"code\": 401,\n    \"message\": \"API key not valid. Please pass a valid API key.\",\n    \"status\": \"UNAUTHENTICATED\",\n    \"details\": [\n      {\n        \"@type\": \"type.googleapis.com/google.rpc.ErrorInfo\",\n        \"reason\": \"ACCESS_TOKEN_TYPE_UNSUPPORTED\",\n        \"metadata\": {\n          \"method\": \"google.ai.generativelanguage.v1beta.GenerativeService.GenerateContent\",\n          \"servic"
+    "checkedAt": "2026-12-25T20:20:40.415Z",
+    "status": "unchanged",
+    "httpStatus": 200,
+    "contentHash": "2d9527eb6f15992f",
+    "note": "Page text hash unchanged since last scan."
   },
   {
     "sourceId": "scotiabank-preferred",
     "institution": "Scotiabank",
     "url": "https://www.scotiabank.com/ca/en/personal/bank-accounts/chequing-accounts.html",
-    "checkedAt": "2026-12-21T21:23:50.578Z",
+    "checkedAt": "2026-12-25T20:20:39.960Z",
     "status": "unchanged",
     "httpStatus": 200,
     "contentHash": "8e29ef02310824a8",
@@ -63,7 +63,7 @@
     "sourceId": "rbc-signature",
     "institution": "RBC Royal Bank",
     "url": "https://www.rbcroyalbank.com/dms/pba/open-an-account/offer-n-or.html",
-    "checkedAt": "2026-12-21T21:23:50.685Z",
+    "checkedAt": "2026-12-25T20:20:39.890Z",
     "status": "unchanged",
     "httpStatus": 200,
     "contentHash": "e3b0c44298fc1c14",
@@ -73,57 +73,57 @@
     "sourceId": "wealthsimple-match",
     "institution": "Wealthsimple",
     "url": "https://www.wealthsimple.com/en-ca/match-offer",
-    "checkedAt": "2026-12-21T21:23:50.727Z",
-    "status": "error",
+    "checkedAt": "2026-12-25T20:20:46.741Z",
+    "status": "updated",
     "httpStatus": 200,
     "contentHash": "8bdc3b056a79a5e0",
-    "note": "Gemini request failed (401): {\n  \"error\": {\n    \"code\": 401,\n    \"message\": \"API key not valid. Please pass a valid API key.\",\n    \"status\": \"UNAUTHENTICATED\",\n    \"details\": [\n      {\n        \"@type\": \"type.googleapis.com/google.rpc.ErrorInfo\",\n        \"reason\": \"ACCESS_TOKEN_TYPE_UNSUPPORTED\",\n        \"metadata\": {\n          \"method\": \"google.ai.generativelanguage.v1beta.GenerativeService.GenerateContent\",\n          \"servic"
+    "note": "Fetched live promo HTML and extracted terms."
   },
   {
     "sourceId": "questrade-transfer",
     "institution": "Questrade",
     "url": "https://www.questrade.com/about-us/programs-promotions",
-    "checkedAt": "2026-12-21T21:24:02.617Z",
-    "status": "error",
+    "checkedAt": "2026-12-25T20:20:53.194Z",
+    "status": "fallback_search",
     "httpStatus": 403,
-    "contentHash": "081138d9469aadf8",
-    "note": "Gemini request failed (401): {\n  \"error\": {\n    \"code\": 401,\n    \"message\": \"API key not valid. Please pass a valid API key.\",\n    \"status\": \"UNAUTHENTICATED\",\n    \"details\": [\n      {\n        \"@type\": \"type.googleapis.com/google.rpc.ErrorInfo\",\n        \"reason\": \"ACCESS_TOKEN_TYPE_UNSUPPORTED\",\n        \"metadata\": {\n          \"service\": \"generativelanguage.googleapis.com\",\n          \"method\": \"google.ai.generativelanguage.v1"
+    "contentHash": "cb50790657199e1d",
+    "note": "Direct page was blocked or JS-only; verified via Google Search grounding."
   },
   {
     "sourceId": "eqbank-personal",
     "institution": "EQ Bank",
     "url": "https://www.eqbank.ca/personal-banking/personal-account",
-    "checkedAt": "2026-12-21T21:24:02.949Z",
-    "status": "unchanged",
+    "checkedAt": "2026-12-25T20:20:53.192Z",
+    "status": "updated",
     "httpStatus": 200,
-    "contentHash": "3faf057a535b7770",
-    "note": "Page text hash unchanged since last scan."
+    "contentHash": "7ae11d573e74815b",
+    "note": "Fetched live promo HTML and extracted terms."
   },
   {
     "sourceId": "freedom-mobile-byop",
     "institution": "Freedom Mobile",
     "url": "https://www.freedommobile.ca/en-CA/special-offers",
-    "checkedAt": "2026-12-21T21:24:02.776Z",
-    "status": "error",
+    "checkedAt": "2026-12-25T20:20:46.842Z",
+    "status": "unchanged",
     "httpStatus": 200,
-    "contentHash": "260b81aac6320851",
-    "note": "Gemini request failed (401): {\n  \"error\": {\n    \"code\": 401,\n    \"message\": \"API key not valid. Please pass a valid API key.\",\n    \"status\": \"UNAUTHENTICATED\",\n    \"details\": [\n      {\n        \"@type\": \"type.googleapis.com/google.rpc.ErrorInfo\",\n        \"reason\": \"ACCESS_TOKEN_TYPE_UNSUPPORTED\",\n        \"metadata\": {\n          \"service\": \"generativelanguage.googleapis.com\",\n          \"method\": \"google.ai.generativelanguage.v1"
+    "contentHash": "c1d6b8df7e10965b",
+    "note": "Page text hash unchanged since last scan."
   },
   {
     "sourceId": "fizz-mobile-referral",
     "institution": "Fizz",
     "url": "https://fizz.ca/en/offers",
-    "checkedAt": "2026-12-21T21:24:03.116Z",
-    "status": "error",
+    "checkedAt": "2026-12-25T20:20:50.829Z",
+    "status": "updated",
     "httpStatus": 200,
-    "contentHash": "736a0333a17b6093",
-    "note": "Gemini request failed (401): {\n  \"error\": {\n    \"code\": 401,\n    \"message\": \"API key not valid. Please pass a valid API key.\",\n    \"status\": \"UNAUTHENTICATED\",\n    \"details\": [\n      {\n        \"@type\": \"type.googleapis.com/google.rpc.ErrorInfo\",\n        \"reason\": \"ACCESS_TOKEN_TYPE_UNSUPPORTED\",\n        \"metadata\": {\n          \"service\": \"generativelanguage.googleapis.com\",\n          \"method\": \"google.ai.generativelanguage.v1"
+    "contentHash": "d905019283410975",
+    "note": "Fetched live promo HTML and extracted terms."
   },
   {
     "sourceId": "public-mobile-switch",
     "institution": "Public Mobile",
     "url": "https://www.publicmobile.ca/en/offers",
-    "checkedAt": "2026-12-21T21:24:03.277Z",
+    "checkedAt": "2026-12-25T20:20:53.277Z",
     "status": "unchanged",
     "httpStatus": 403,
     "contentHash": "301dc171e5fa8c5f",
@@ -133,27 +133,27 @@
     "sourceId": "oxio-internet-free-month",
     "institution": "oxio",
     "url": "https://oxio.ca/en",
-    "checkedAt": "2026-12-21T21:24:03.266Z",
-    "status": "error",
+    "checkedAt": "2026-12-25T20:20:53.345Z",
+    "status": "unchanged",
     "httpStatus": 200,
     "contentHash": "9a08b8da9f8747f4",
-    "note": "Gemini request failed (401): {\n  \"error\": {\n    \"code\": 401,\n    \"message\": \"API key not valid. Please pass a valid API key.\",\n    \"status\": \"UNAUTHENTICATED\",\n    \"details\": [\n      {\n        \"@type\": \"type.googleapis.com/google.rpc.ErrorInfo\",\n        \"reason\": \"ACCESS_TOKEN_TYPE_UNSUPPORTED\",\n        \"metadata\": {\n          \"service\": \"generativelanguage.googleapis.com\",\n          \"method\": \"google.ai.generativelanguage.v1"
+    "note": "Page text hash unchanged since last scan."
   },
   {
     "sourceId": "koho-welcome-bonus",
     "institution": "KOHO",
     "url": "https://www.koho.ca/",
-    "checkedAt": "2026-12-21T21:24:03.300Z",
-    "status": "error",
+    "checkedAt": "2026-12-25T20:20:53.446Z",
+    "status": "unchanged",
     "httpStatus": 200,
     "contentHash": "4dba0fcca825ecf1",
-    "note": "Gemini request failed (401): {\n  \"error\": {\n    \"code\": 401,\n    \"message\": \"API key not valid. Please pass a valid API key.\",\n    \"status\": \"UNAUTHENTICATED\",\n    \"details\": [\n      {\n        \"@type\": \"type.googleapis.com/google.rpc.ErrorInfo\",\n        \"reason\": \"ACCESS_TOKEN_TYPE_UNSUPPORTED\",\n        \"metadata\": {\n          \"service\": \"generativelanguage.googleapis.com\",\n          \"method\": \"google.ai.generativelanguage.v1"
+    "note": "Page text hash unchanged since last scan."
   },
   {
     "sourceId": "neo-financial-bonus",
     "institution": "Neo Financial",
     "url": "https://www.neofinancial.com/",
-    "checkedAt": "2026-12-21T21:24:03.331Z",
+    "checkedAt": "2026-12-25T20:20:53.343Z",
     "status": "unchanged",
     "httpStatus": 200,
     "contentHash": "25b00d219199ef39",
@@ -163,10 +163,50 @@
     "sourceId": "rakuten-canada-bonus",
     "institution": "Rakuten Canada",
     "url": "https://www.rakuten.ca/",
-    "checkedAt": "2026-12-21T21:24:03.903Z",
-    "status": "error",
+    "checkedAt": "2026-12-25T20:20:53.582Z",
+    "status": "unchanged",
     "httpStatus": 200,
-    "contentHash": "54ac1d6fa57044eb",
-    "note": "Gemini request failed (401): {\n  \"error\": {\n    \"code\": 401,\n    \"message\": \"API key not valid. Please pass a valid API key.\",\n    \"status\": \"UNAUTHENTICATED\",\n    \"details\": [\n      {\n        \"@type\": \"type.googleapis.com/google.rpc.ErrorInfo\",\n        \"reason\": \"ACCESS_TOKEN_TYPE_UNSUPPORTED\",\n        \"metadata\": {\n          \"service\": \"generativelanguage.googleapis.com\",\n          \"method\": \"google.ai.generativelanguage.v1"
+    "contentHash": "1cca8dd549d1a343",
+    "note": "Page text hash unchanged since last scan."
+  },
+  {
+    "sourceId": "nbc-no-fee-everyday",
+    "institution": "National Bank",
+    "url": "https://www.nbc.ca/personal/accounts/chequing/no-fee-everyday.html",
+    "checkedAt": "2026-12-25T20:20:53.763Z",
+    "status": "unchanged",
+    "httpStatus": 200,
+    "contentHash": "77d693301574a2d4",
+    "note": "Page text hash unchanged since last scan."
+  },
+  {
+    "sourceId": "pc-money-account",
+    "institution": "PC Financial",
+    "url": "https://www.pcfinancial.ca/en/pc-money-account/",
+    "checkedAt": "2026-12-25T20:20:59.026Z",
+    "status": "updated",
+    "httpStatus": 200,
+    "contentHash": "c6d2e5077e4e2d93",
+    "note": "Fetched live promo HTML and extracted terms."
+  },
+  {
+    "sourceId": "webull-canada-deposit",
+    "institution": "Webull Canada",
+    "url": "https://www.webull.ca/offers-promotions/deposit",
+    "checkedAt": "2026-12-25T20:20:54.182Z",
+    "status": "unchanged",
+    "httpStatus": 200,
+    "contentHash": "71c6a31fbf84d26e",
+    "note": "Page text hash unchanged since last scan."
+  },
+  {
+    "sourceId": "moomoo-canada-transfer",
+    "institution": "Moomoo Canada",
+    "url": "https://www.moomoo.com/ca",
+    "checkedAt": "2026-12-25T20:21:00.577Z",
+    "status": "unchanged",
+    "httpStatus": 200,
+    "contentHash": "5768c581f39345e6",
+    "note": "Page text hash unchanged since last scan."
   }
 ]
