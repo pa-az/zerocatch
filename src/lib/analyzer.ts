@@ -117,11 +117,88 @@ async function getGcloudAccessToken(): Promise<string> {
 interface GeminiCallOptions {
   prompt: string;
   useGoogleSearch?: boolean;
+  maxRetries?: number;
+  maxRetryWaitMs?: number;
+}
+
+export interface RateLimitInfo {
+  retryDelayMs: number | null;
+  isHardZeroQuota: boolean;
+  summary: string;
+}
+
+function sleep(ms: number): Promise<void> {
+  return new Promise((resolve) => setTimeout(resolve, ms));
+}
+
+/**
+ * Extracts Google API RetryInfo delay and whether a 429 is a hard zero-quota error (limit: 0).
+ */
+export function parseGeminiRateLimit(errBody: string): RateLimitInfo {
+  let retryDelayMs: number | null = null;
+  let isHardZeroQuota = false;
+  let summary = errBody.slice(0, 600);
+
+  try {
+    const parsed = JSON.parse(errBody) as {
+      error?: {
+        message?: string;
+        details?: Array<{
+          "@type"?: string;
+          retryDelay?: string;
+          violations?: Array<{ quotaMetric?: string; quotaId?: string; quotaValue?: string }>;
+        }>;
+      };
+    };
+    const err = parsed.error;
+    if (err?.message) {
+      summary = err.message;
+      if (/\blimit:\s*0\b/i.test(err.message)) {
+        isHardZeroQuota = true;
+      }
+    }
+    for (const detail of err?.details ?? []) {
+      if (detail.retryDelay) {
+        const match = /^([\d.]+)s$/i.exec(detail.retryDelay.trim());
+        if (match) {
+          retryDelayMs = Math.ceil(Number(match[1]) * 1000);
+        }
+      }
+      if (detail.violations?.length) {
+        const metrics = detail.violations
+          .map((v) => `${v.quotaId || v.quotaMetric || "quota"}${v.quotaValue !== undefined ? `=${v.quotaValue}` : ""}`)
+          .join(", ");
+        if (detail.violations.some((v) => v.quotaValue === "0")) {
+          isHardZeroQuota = true;
+        }
+        if (metrics) {
+          summary = `${summary} [${metrics}]`;
+        }
+      }
+    }
+  } catch {
+    // Non-JSON error body; keep sliced summary
+  }
+
+  return { retryDelayMs, isHardZeroQuota, summary: summary.slice(0, 600) };
+}
+
+export class GeminiRateLimitError extends Error {
+  readonly status: number;
+  readonly isHardZeroQuota: boolean;
+  constructor(status: number, info: RateLimitInfo) {
+    super(`Gemini request failed (${status}): ${info.summary}`);
+    this.name = "GeminiRateLimitError";
+    this.status = status;
+    this.isHardZeroQuota = info.isHardZeroQuota;
+  }
 }
 
 async function callGemini(options: GeminiCallOptions): Promise<string> {
   const apiKey = process.env.GEMINI_API_KEY;
   const tools = options.useGoogleSearch ? [{ google_search: {} }] : undefined;
+  const maxRetries = options.maxRetries ?? 1;
+  const maxRetryWaitMs = options.maxRetryWaitMs ?? 6_000;
 
   const generationConfig: Record<string, unknown> = {
     temperature: 0.1,
@@ -162,30 +239,52 @@ async function callGemini(options: GeminiCallOptions): Promise<string> {
     headers.Authorization = `Bearer ${token}`;
   }
 
-  const controller = new AbortController();
-  const timeout = setTimeout(() => controller.abort(), 55_000);
-  const res = await fetch(endpoint, {
-    method: "POST",
-    headers,
-    signal: controller.signal,
-    body: JSON.stringify(body),
-  }).finally(() => clearTimeout(timeout));
+  for (let attempt = 0; attempt <= maxRetries; attempt++) {
+    const controller = new AbortController();
+    const timeout = setTimeout(() => controller.abort(), 55_000);
+    const res = await fetch(endpoint, {
+      method: "POST",
+      headers,
+      signal: controller.signal,
+      body: JSON.stringify(body),
+    }).finally(() => clearTimeout(timeout));
 
-  if (!res.ok) {
+    if (res.ok) {
+      const data = (await res.json()) as {
+        candidates?: Array<{
+          content?: { parts?: Array<{ text?: string }> };
+        }>;
+      };
+      const text = data.candidates?.[0]?.content?.parts?.map((p) => p.text ?? "").join("") ?? "";
+      if (!text.trim()) {
+        throw new Error("Gemini returned an empty response.");
+      }
+      return text;
+    }
+
     const errBody = await res.text();
-    throw new Error(`Gemini request failed (${res.status}): ${errBody.slice(0, 400)}`);
+    if (res.status === 429 || res.status === 503) {
+      const info = parseGeminiRateLimit(errBody);
+      const canRetry =
+        attempt < maxRetries &&
+        !info.isHardZeroQuota &&
+        (info.retryDelayMs === null || info.retryDelayMs + 1000 <= maxRetryWaitMs);
+      if (canRetry) {
+        const defaultDelay = Math.min(maxRetryWaitMs, 15_000 * (attempt + 1));
+        const waitMs = info.retryDelayMs !== null ? info.retryDelayMs + 1000 : defaultDelay;
+        console.warn(
+          `[rate-limit] HTTP ${res.status}, retrying in ${Math.round(waitMs / 1000)}s (attempt ${attempt + 1}/${maxRetries})...`
+        );
+        await sleep(waitMs);
+        continue;
+      }
+      throw new GeminiRateLimitError(res.status, info);
+    }
+
+    throw new Error(`Gemini request failed (${res.status}): ${errBody.slice(0, 600)}`);
   }
 
-  const data = (await res.json()) as {
-    candidates?: Array<{
-      content?: { parts?: Array<{ text?: string }> };
-    }>;
-  };
-  const text = data.candidates?.[0]?.content?.parts?.map((p) => p.text ?? "").join("") ?? "";
-  if (!text.trim()) {
-    throw new Error("Gemini returned an empty response.");
-  }
-  return text;
+  throw new Error("Gemini request failed after retries.");
 }
 
 function extractJsonObject(raw: string): Record<string, unknown> {
@@ -222,6 +321,8 @@ export interface AnalyzeInput {
   useGoogleSearch?: boolean;
   searchQuery?: string;
   verificationMethodHint?: RawOfferTerms["verificationMethod"];
+  maxRetries?: number;
+  maxRetryWaitMs?: number;
 }
 
 const EXTRACTION_INSTRUCTIONS = `You are ZeroCatch, an impartial Canadian consumer finance analyst.
@@ -325,7 +426,12 @@ Category hint: ${input.categoryHint ?? "Determine from search results"}
 Today's date: ${new Date().toISOString().slice(0, 10)}`;
   }
 
-  const rawReply = await callGemini({ prompt, useGoogleSearch: useSearch });
+  const rawReply = await callGemini({
+    prompt,
+    useGoogleSearch: useSearch,
+    maxRetries: input.maxRetries,
+    maxRetryWaitMs: input.maxRetryWaitMs,
+  });
   const parsed = extractJsonObject(rawReply);
 
   const institution = String(parsed.institution || input.institutionHint || "Canadian Institution");

@@ -1,6 +1,6 @@
 import fs from "node:fs";
 import path from "node:path";
-import { analyzeOffer, fetchReadablePage } from "../src/lib/analyzer";
+import { analyzeOffer, fetchReadablePage, GeminiRateLimitError } from "../src/lib/analyzer";
 import { scoreOffer } from "../src/lib/scoring";
 import type { OfferCategory, OffersCatalog, RawOfferTerms, ScanLogEntry } from "../src/lib/types";
 
@@ -64,19 +64,46 @@ async function scanSingleSource(
       !src.preferSearch &&
       pageText.length > 500 &&
       /\$\d{2,4}|\bbonus\b|\bcash\b|\bmatch\b|\boffer\b/i.test(pageText);
-    const useGoogleSearch = !hasPromoSignal;
+    let useGoogleSearch = !hasPromoSignal;
 
-    const { offer, verificationMethod } = await analyzeOffer({
-      text: useGoogleSearch ? undefined : pageText,
-      url: src.promoUrl,
-      institutionHint: src.institution,
-      institutionColorHint: src.institutionColor,
-      slugHint: src.slug,
-      categoryHint: src.category,
-      useGoogleSearch,
-      searchQuery: src.searchHint,
-      verificationMethodHint: useGoogleSearch ? "search_grounded_ai" : "live_html_ai",
-    });
+    let analyzed: Awaited<ReturnType<typeof analyzeOffer>>;
+    try {
+      analyzed = await analyzeOffer({
+        text: useGoogleSearch ? undefined : pageText,
+        url: src.promoUrl,
+        institutionHint: src.institution,
+        institutionColorHint: src.institutionColor,
+        slugHint: src.slug,
+        categoryHint: src.category,
+        useGoogleSearch,
+        searchQuery: src.searchHint,
+        verificationMethodHint: useGoogleSearch ? "search_grounded_ai" : "live_html_ai",
+        maxRetries: 2,
+        maxRetryWaitMs: 70_000,
+      });
+    } catch (err) {
+      // If Google Search grounding hits a quota/rate limit (429) and we already fetched readable HTML, fall back to direct HTML extraction
+      if (err instanceof GeminiRateLimitError && useGoogleSearch && pageText.length > 500) {
+        console.warn(`[fallback-html] ${src.institution}: search rate-limited, retrying with fetched HTML`);
+        useGoogleSearch = false;
+        analyzed = await analyzeOffer({
+          text: pageText,
+          url: src.promoUrl,
+          institutionHint: src.institution,
+          institutionColorHint: src.institutionColor,
+          slugHint: src.slug,
+          categoryHint: src.category,
+          useGoogleSearch: false,
+          verificationMethodHint: "live_html_ai",
+          maxRetries: 2,
+          maxRetryWaitMs: 70_000,
+        });
+      } else {
+        throw err;
+      }
+    }
+
+    const { offer, verificationMethod } = analyzed;
 
     // Guard against overwriting a valid active bonus with a $0 homepage extraction
     if (offer.headlineBonus <= 0 && prev && prev.headlineBonus > 0) {
@@ -157,14 +184,18 @@ async function main() {
   const toScan = filterSlug ? sources.filter((s) => s.slug === filterSlug) : sources;
   const results: Array<{ offer: RawOfferTerms | null; log: ScanLogEntry }> = [];
 
-  // Process in concurrent batches of 4 for speed
-  const BATCH_SIZE = 4;
+  // Process in smaller batches with a brief pause to stay comfortably under Free-tier RPM limits
+  const BATCH_SIZE = 2;
   for (let i = 0; i < toScan.length; i += BATCH_SIZE) {
     const batch = toScan.slice(i, i + BATCH_SIZE);
     const batchResults = await Promise.all(
       batch.map((src) => scanSingleSource(src, existingBySlug.get(src.slug), forceAll))
     );
     results.push(...batchResults);
+    const ranAiInBatch = batchResults.some((r) => r.log.status !== "unchanged");
+    if (ranAiInBatch && i + BATCH_SIZE < toScan.length) {
+      await new Promise((resolve) => setTimeout(resolve, 1500));
+    }
   }
 
   const updatedMap = new Map(existingBySlug);
