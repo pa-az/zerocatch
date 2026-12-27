@@ -43,11 +43,11 @@
     "sourceId": "bmo-performance",
     "institution": "BMO",
     "url": "https://www.bmo.com/main/personal/bank-accounts/new-bank-account-offers-and-promotions/",
-    "checkedAt": "2026-12-27T01:09:17.086Z",
-    "status": "error",
-    "httpStatus": null,
-    "contentHash": null,
-    "note": "Gemini request failed (429): You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. "
+    "checkedAt": "2026-12-27T17:37:55.556Z",
+    "status": "updated",
+    "httpStatus": 200,
+    "contentHash": "2d9527eb6f15992f",
+    "note": "Fetched live promo HTML and extracted terms."
   },
   {
     "sourceId": "scotiabank-preferred",
@@ -83,11 +83,11 @@
     "sourceId": "questrade-transfer",
     "institution": "Questrade",
     "url": "https://www.questrade.com/about-us/programs-promotions",
-    "checkedAt": "2026-12-27T01:10:04.456Z",
-    "status": "error",
+    "checkedAt": "2026-12-27T17:38:05.132Z",
+    "status": "fallback_search",
     "httpStatus": 403,
-    "contentHash": "c1ed19fb28340dcb",
-    "note": "Gemini request failed (429): You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. "
+    "contentHash": "dfb5583ba9d5425f",
+    "note": "Direct page was blocked or JS-only; verified via Google Search grounding."
   },
   {
     "sourceId": "eqbank-personal",
@@ -163,11 +163,11 @@
     "sourceId": "rakuten-canada-bonus",
     "institution": "Rakuten Canada",
     "url": "https://www.rakuten.ca/",
-    "checkedAt": "2026-12-27T01:11:45.434Z",
-    "status": "updated",
+    "checkedAt": "2026-12-27T17:38:14.868Z",
+    "status": "fallback_search",
     "httpStatus": 200,
-    "contentHash": "6bc7d2fe9bead296",
-    "note": "Fetched live promo HTML and extracted terms."
+    "contentHash": "84f3c1fe3b1380f6",
+    "note": "Direct page was blocked or JS-only; verified via Google Search grounding."
   },
   {
     "sourceId": "nbc-no-fee-everyday",

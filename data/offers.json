@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-27T01:11:58.235Z",
+  "generatedAt": "2026-12-27T17:38:14.869Z",
   "country": "CA",
   "defaultHisaRate": 0.035,
   "offers": [
@@ -273,17 +273,17 @@
       "country": "CA",
       "category": "bundle",
       "title": "BMO $1,100 Cash Bonus Bundle",
-      "accountName": "Performance or Premium Chequing + Savings Amplifier + Credit Card",
-      "summary": "Earn up to $800 for opening a Performance or Premium chequing account, $200 for a Savings Amplifier deposit, and $100 for a new credit card.",
+      "accountName": "Performance or Premium Chequing + Savings Amplifier",
+      "summary": "Earn up to $800 for opening a Performance or Premium chequing account with direct deposit, plus an extra $200 for a $10,000 savings deposit and $100 for an eligible credit card.",
       "promoUrl": "https://www.bmo.com/main/personal/bank-accounts/new-bank-account-offers-and-promotions/",
       "termsUrl": "https://www.bmo.com/main/personal/bank-accounts/new-bank-account-offers-and-promotions/terms-and-conditions/",
       "headlineBonus": 1100,
       "bonusType": "cash",
-      "bonusNote": "Bonus scales: $800 for chequing (Performance/Premium), $200 for savings ($10,000 deposit), and $100 for credit card approval. Practical Plan chequing is eligible for a lower, unspecified online-only bonus.",
+      "bonusNote": "Bonus is tiered: $800 for chequing (Performance/Premium), $200 for Savings Amplifier ($10k deposit), and $100 for an eligible credit card. A Walmart+ membership is also included but not valued in the headline cash bonus.",
       "monthlyFee": 17.95,
       "feeWaiverMinBalance": 4000,
       "introFeeFreeMonths": 0,
-      "minHoldMonths": 6,
+      "minHoldMonths": 12,
       "clawbackWindowMonths": 12,
       "requiresDirectDeposit": true,
       "directDepositMinAmount": 500,
@@ -292,7 +292,7 @@
       "requiresBundleProduct": true,
       "minInvestedTransfer": null,
       "minCashDeposit": 10000,
-      "creditImpact": "hard",
+      "creditImpact": "soft",
       "newCustomersOnly": true,
       "priorCustomerLookbackYears": 1,
       "eligibleProvinces": "All of Canada",
@@ -300,49 +300,49 @@
       "payoutTimelineDays": 120,
       "requirements": [
         {
-          "id": "open-account",
-          "label": "Open Performance or Premium Account",
-          "detail": "Open and fund a new BMO Performance or Premium chequing account by March 1, 2027.",
+          "id": "open-chequing",
+          "label": "Open Chequing Account",
+          "detail": "Open a Performance or Premium Plan chequing account by March 1, 2027.",
           "deadlineDays": 0,
           "type": "open_account"
         },
         {
           "id": "direct-deposit",
           "label": "Set up Direct Deposit",
-          "detail": "Set up a recurring direct deposit of at least $500 by April 30, 2027.",
-          "deadlineDays": 126,
+          "detail": "Set up a recurring direct deposit of at least $500.",
+          "deadlineDays": 60,
           "type": "direct_deposit"
         },
         {
           "id": "bill-or-pad",
           "label": "Complete Bill Payments or PADs",
-          "detail": "Make two bill payments of $50+ to different payees OR set up two pre-authorized debits of $50+ from different payees by April 30, 2027.",
-          "deadlineDays": 126,
+          "detail": "Make two bill payments of $50+ to different payees OR set up two pre-authorized debits of $50+ from different payees.",
+          "deadlineDays": 60,
           "type": "bill_payment"
         },
         {
           "id": "savings-deposit",
-          "label": "Deposit $10,000 to Savings",
-          "detail": "Open a Savings Amplifier Account and deposit $10,000+ within 30 days; maintain for 90 days after the initial 4-month promo period.",
+          "label": "Deposit to Savings",
+          "detail": "Open a Savings Amplifier account and deposit $10,000+ within 30 days and maintain for 90 days.",
           "deadlineDays": 30,
           "type": "deposit_cash"
         },
         {
-          "id": "credit-card",
+          "id": "credit-card-bundle",
           "label": "Apply for Credit Card",
-          "detail": "Be approved for an eligible BMO Credit Card to earn the final $100 bonus.",
-          "deadlineDays": null,
+          "detail": "Be approved for an eligible BMO credit card to earn the final $100.",
+          "deadlineDays": 60,
           "type": "bundle_product"
         }
       ],
       "finePrintGotchas": [
         "Existing BMO chequing customers or those who closed an account after Nov 3, 2025 are ineligible.",
         "Bill payments must be made via online/mobile banking; transfers to BMO credit cards do not count as bill payments.",
-        "Savings bonus requires maintaining the $10,000 balance for a total of approximately 7 months (4 months promo rate + 90 days).",
-        "Performance Plan fee ($17.95) is only waived with a $4,000 minimum daily balance; Premium Plan ($30.00) requires $6,000."
+        "The $200 savings bonus requires the chequing account requirements to also be met.",
+        "Closing or downgrading the account before the bonus payout (June 30, 2027) results in forfeiture."
       ],
-      "exitInstruction": "Keep the account open until at least July 2027 to ensure the bonus is paid out (June 30, 2027) and to avoid clawbacks for early closure.",
-      "lastVerifiedAt": "2026-12-25T20:20:40.415Z",
+      "exitInstruction": "Maintain the minimum balance ($4,000 for Performance, $6,000 for Premium) to waive fees until July 2027, then you may downgrade to the 'Practical' plan or close the account.",
+      "lastVerifiedAt": "2026-12-27T17:37:55.534Z",
       "verificationMethod": "live_html_ai",
       "sourceHash": "2d9527eb6f15992f"
     },
@@ -569,14 +569,14 @@
       "institutionColor": "#1d8348",
       "country": "CA",
       "category": "brokerage",
-      "title": "Questrade Tiered Transfer Bonus & $50 Referral Offer",
+      "title": "Questrade Tiered Transfer Bonus (Up to $1,500)",
       "accountName": "Questrade Self-Directed Investing",
-      "summary": "Earn a tiered cash bonus up to $1,500 for transferring assets, plus a $50 referral bonus for new accounts. Questrade also rebates up to $150 in transfer-out fees per account for transfers of $25,000+.",
+      "summary": "Earn a tiered cash bonus of $150 to $1,500 when you transfer at least $20,000 in assets from another Canadian institution by December 31, 2026.",
       "promoUrl": "https://www.questrade.com/about-us/programs-promotions",
-      "termsUrl": "https://www.questrade.com/disclosure/legal-notices-and-disclosures/promotions",
+      "termsUrl": null,
       "headlineBonus": 150,
       "bonusType": "cash",
-      "bonusNote": "Headline bonus of $150 is for the minimum qualifying transfer tier of $20,000. Tiers scale to $500 for $50,000+ and $1,500 for $100,000+. A separate $50 referral bonus is available for new accounts with a $250 deposit.",
+      "bonusNote": "Headline bonus of $150 is for the minimum qualifying tier ($20,000 - $49,999.99). Scaling: $500 for $50,000 - $99,999.99; $1,500 for $100,000+. Tiers do not stack.",
       "monthlyFee": 0,
       "feeWaiverMinBalance": null,
       "introFeeFreeMonths": 0,
@@ -588,54 +588,54 @@
       "requiresBillOrPadCount": 0,
       "requiresBundleProduct": false,
       "minInvestedTransfer": 20000,
-      "minCashDeposit": 250,
+      "minCashDeposit": null,
       "creditImpact": "soft",
       "newCustomersOnly": false,
       "priorCustomerLookbackYears": null,
       "eligibleProvinces": "Excludes Quebec",
       "offerExpiresAt": "2026-12-31",
-      "payoutTimelineDays": 145,
+      "payoutTimelineDays": 142,
       "requirements": [
         {
-          "id": "opt-in-transfer",
-          "label": "Opt-in and initiate transfer",
-          "detail": "Must opt-in via the Customer Portal and initiate a transfer of at least $20,000 by Dec 31, 2026.",
-          "deadlineDays": 0,
+          "id": "opt-in",
+          "label": "Opt-in to promotion",
+          "detail": "Must opt-in via the 'Rewards and Benefits' section of the Questrade Customer Portal.",
+          "deadlineDays": 4,
+          "type": "other"
+        },
+        {
+          "id": "initiate-transfer",
+          "label": "Initiate asset transfer",
+          "detail": "Start a transfer-in of at least $20,000 from another Canadian financial institution through the Questrade portal.",
+          "deadlineDays": 4,
           "type": "transfer_assets"
         },
         {
           "id": "settle-assets",
-          "label": "Settle assets",
-          "detail": "Transferred assets must be fully settled in the account by Feb 28, 2027.",
-          "deadlineDays": 65,
+          "label": "Settle transferred assets",
+          "detail": "Transferred assets must be fully settled in the account by February 28, 2027.",
+          "deadlineDays": 63,
           "type": "hold_account"
         },
         {
           "id": "hold-balance",
-          "label": "Maintain balance",
-          "detail": "Must maintain the net new asset balance at or above the tier minimum through April 30, 2027.",
-          "deadlineDays": 126,
+          "label": "Maintain net transfer balance",
+          "detail": "Maintain the net transfer-in amount (less any withdrawals) through the snapshot date of April 30, 2027.",
+          "deadlineDays": 124,
           "type": "hold_account"
-        },
-        {
-          "id": "referral-trade",
-          "label": "Place a trade (Referral Only)",
-          "detail": "For the $50 referral bonus, you must deposit $250 and execute at least one trade within 60 days.",
-          "deadlineDays": 60,
-          "type": "debit_purchases"
         }
       ],
       "finePrintGotchas": [
-        "Quebec residents are strictly excluded from the tiered transfer bonus and the Porsche/Rolex deposit contest.",
-        "Joint accounts and entity/corporate accounts are ineligible for the tiered transfer bonus.",
-        "The transfer fee rebate ($150) only applies to transfers of $25,000 or more; smaller transfers will not be reimbursed.",
-        "The tiered bonus is paid out very late (estimated May 18, 2027) and requires holding the balance through April 30, 2027.",
-        "Referral codes must be entered during the initial application; they cannot be applied retroactively once the account is open."
+        "Targeted offer: Only available to clients who see the promotion in their Customer Portal hub.",
+        "Excludes Quebec residents and joint accounts.",
+        "Net transfer calculation: Any withdrawals made after the transfer will reduce your qualifying tier.",
+        "Transfer method: Requests made via the 'other' financial institution (manual forms) do not qualify; must use Questrade portal.",
+        "Transfer fee rebate: Separate from this bonus, Questrade rebates up to $150 in fees for transfers of $25,000+."
       ],
-      "exitInstruction": "Once the bonus is paid in May 2027, you can withdraw funds or close the account, but note that Questrade charges a $150 fee for full account transfers out.",
-      "lastVerifiedAt": "2026-12-25T20:20:53.193Z",
+      "exitInstruction": "Wait until after the payout date (approx. May 18, 2027) to ensure the bonus is credited before initiating any withdrawals or account closures.",
+      "lastVerifiedAt": "2026-12-27T17:38:05.106Z",
       "verificationMethod": "search_grounded_ai",
-      "sourceHash": "cb50790657199e1d"
+      "sourceHash": "dfb5583ba9d5425f"
     },
     {
       "id": "eqbank-personal-direct-deposit",
@@ -1106,18 +1106,18 @@
       "institutionColor": "#bf0000",
       "country": "CA",
       "category": "fintech",
-      "title": "Rakuten Canada Free Membership & Cash Back",
-      "accountName": "Rakuten Member Account",
-      "summary": "Join Canada's largest cash back shopping site for free and earn cash back on everyday online and in-store purchases from over 750 retailers.",
+      "title": "Rakuten Canada $30 Referral Bonus",
+      "accountName": "Rakuten Canada Membership",
+      "summary": "Join Rakuten Canada via a referral link and earn a $30 cash bonus after making $30+ in qualifying cash-back purchases within 90 days.",
       "promoUrl": "https://www.rakuten.ca/",
-      "termsUrl": "https://www.rakuten.ca/help/terms-conditions",
-      "headlineBonus": 5,
+      "termsUrl": "https://www.rakuten.ca/help/article/refer-a-friend-program-360002101348",
+      "headlineBonus": 30,
       "bonusType": "cash",
-      "bonusNote": "Standard sign-up bonus is $5 upon joining and completing a qualifying purchase, though promotional landing pages may feature varying welcome offers.",
+      "bonusNote": "The standard bonus is $30 for a $30 spend. Periodic 'boost' windows (e.g., Dec 9-16, 2026) may increase this to $40 for a $40 spend; always verify the amount shown on the landing page at the time of sign-up.",
       "monthlyFee": 0,
       "feeWaiverMinBalance": null,
       "introFeeFreeMonths": 0,
-      "minHoldMonths": 0,
+      "minHoldMonths": 3,
       "clawbackWindowMonths": 0,
       "requiresDirectDeposit": false,
       "directDepositMinAmount": null,
@@ -1134,30 +1134,38 @@
       "payoutTimelineDays": 90,
       "requirements": [
         {
-          "id": "open-account",
-          "label": "Sign up for a free account",
-          "detail": "Create a new Rakuten Canada member account online or via the mobile app.",
-          "deadlineDays": null,
+          "id": "referral-signup",
+          "label": "Sign up via referral link",
+          "detail": "Must create a new account specifically through a tracked referral link; joining directly on the homepage usually forfeits the bonus.",
+          "deadlineDays": 0,
           "type": "open_account"
         },
         {
-          "id": "make-purchase",
-          "label": "Make a qualifying shopping trip",
-          "detail": "Activate cash back through Rakuten and make a qualifying purchase from a partner store.",
+          "id": "qualifying-purchase",
+          "label": "Spend $30+ at partner stores",
+          "detail": "Complete one or more purchases totaling $30+ (before taxes/shipping) that earn Cash Back at partner retailers.",
           "deadlineDays": 90,
           "type": "debit_purchases"
+        },
+        {
+          "id": "payout-threshold",
+          "label": "Earn $5.01 in regular Cash Back",
+          "detail": "You must earn at least $5.01 in standard shopping Cash Back (excluding the bonus) to trigger a quarterly payout.",
+          "deadlineDays": null,
+          "type": "other"
         }
       ],
       "finePrintGotchas": [
-        "Cash back is paid out quarterly rather than instantly.",
-        "Ad-blockers or browser extensions can disrupt tracking and prevent cash back from registering.",
-        "Certain items and categories at partner stores may be excluded from cash back earnings.",
-        "Accounts can be deemed inactive and closed if there is no earning activity over an extended period."
+        "The $30 spend requirement is calculated BEFORE taxes, shipping, and after any store discounts or gift card redemptions.",
+        "Returns or cancellations that drop your total qualifying spend below $30 will disqualify the bonus.",
+        "Referral bonuses do not count toward the $5.01 minimum 'Confirmed Cash Back' threshold required to receive a payment.",
+        "Payments are only issued quarterly (Feb 15, May 15, Aug 15, Nov 15); you may wait months for the actual cash.",
+        "Self-referrals or multiple accounts for the same person are strictly prohibited and result in account closure."
       ],
-      "exitInstruction": "You can stop using the service at any time or contact customer support to close your account with no penalty.",
-      "lastVerifiedAt": "2026-12-27T01:11:45.421Z",
-      "verificationMethod": "live_html_ai",
-      "sourceHash": "6bc7d2fe9bead296"
+      "exitInstruction": "There is no fee to keep the account; simply stop using the portal or contact member services to close the account once your final Big Fat Check has cleared.",
+      "lastVerifiedAt": "2026-12-27T17:38:14.848Z",
+      "verificationMethod": "search_grounded_ai",
+      "sourceHash": "84f3c1fe3b1380f6"
     },
     {
       "id": "national-bank-no-fee-everyday",

@@ -65,6 +65,7 @@ async function scanSingleSource(
       pageText.length > 500 &&
       /\$\d{2,4}|\bbonus\b|\bcash\b|\bmatch\b|\boffer\b/i.test(pageText);
     let useGoogleSearch = !hasPromoSignal;
+    let usedPreferSearchHtmlFallback = false;
 
     let analyzed: Awaited<ReturnType<typeof analyzeOffer>>;
     try {
@@ -86,6 +87,7 @@ async function scanSingleSource(
       if (err instanceof GeminiRateLimitError && useGoogleSearch && pageText.length > 500) {
         console.warn(`[fallback-html] ${src.institution}: search rate-limited, retrying with fetched HTML`);
         useGoogleSearch = false;
+        usedPreferSearchHtmlFallback = Boolean(src.preferSearch);
         analyzed = await analyzeOffer({
           text: pageText,
           url: src.promoUrl,
@@ -105,9 +107,12 @@ async function scanSingleSource(
 
     const { offer, verificationMethod } = analyzed;
 
-    // Guard against overwriting a valid active bonus with a $0 homepage extraction
-    if (offer.headlineBonus <= 0 && prev && prev.headlineBonus > 0) {
-      console.log(`[kept-prev] ${src.institution} -> new scan returned $0; keeping previous $${prev.headlineBonus} offer`);
+    // Guard against overwriting a valid active bonus with a $0 or downgraded homepage-only extraction
+    if (
+      (offer.headlineBonus <= 0 && prev && prev.headlineBonus > 0) ||
+      (usedPreferSearchHtmlFallback && prev && offer.headlineBonus < prev.headlineBonus)
+    ) {
+      console.log(`[kept-prev] ${src.institution} -> fallback returned $${offer.headlineBonus}; keeping previous $${prev.headlineBonus} offer`);
       return {
         offer: { ...prev, lastVerifiedAt: new Date().toISOString() },
         log: {
@@ -118,7 +123,7 @@ async function scanSingleSource(
           status: "unchanged",
           httpStatus,
           contentHash,
-          note: "Scan found no headline bonus on landing page; retained previous verified offer.",
+          note: `Scan returned $${offer.headlineBonus} on landing page; retained previous $${prev.headlineBonus} verified offer.`,
         },
       };
     }
@@ -207,6 +212,19 @@ async function main() {
     .map((s) => updatedMap.get(s.slug))
     .filter((o): o is RawOfferTerms => Boolean(o));
 
+  const existingLogs: ScanLogEntry[] = fs.existsSync(SCAN_LOG_PATH)
+    ? (JSON.parse(fs.readFileSync(SCAN_LOG_PATH, "utf8")) as ScanLogEntry[])
+    : [];
+  const logBySourceId = new Map<string, ScanLogEntry>(
+    existingLogs.map((entry) => [entry.sourceId, entry])
+  );
+  for (const r of results) {
+    logBySourceId.set(r.log.sourceId, r.log);
+  }
+  const orderedLogs = sources
+    .map((s) => logBySourceId.get(s.id))
+    .filter((entry): entry is ScanLogEntry => Boolean(entry));
+
   fs.mkdirSync(DATA_DIR, { recursive: true });
   const nextCatalog: OffersCatalog = {
     generatedAt: new Date().toISOString(),
@@ -215,14 +233,7 @@ async function main() {
     offers: orderedOffers,
   };
   fs.writeFileSync(OFFERS_PATH, JSON.stringify(nextCatalog, null, 2));
-  fs.writeFileSync(
-    SCAN_LOG_PATH,
-    JSON.stringify(
-      results.map((r) => r.log),
-      null,
-      2
-    )
-  );
+  fs.writeFileSync(SCAN_LOG_PATH, JSON.stringify(orderedLogs, null, 2));
   console.log(`\nSaved ${orderedOffers.length} offers to ${OFFERS_PATH}`);
 
   const authErrors = results.filter(
