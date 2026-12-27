@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-25T20:21:00.577Z",
+  "generatedAt": "2026-12-27T00:40:47.610Z",
   "country": "CA",
   "defaultHisaRate": 0.035,
   "offers": [
@@ -67,7 +67,7 @@
         "Account must remain open and in good standing for at least 12 months to prevent bonus clawback."
       ],
       "exitInstruction": "After 12 months, ensure your balance is moved to another institution and close the account via a CIBC banking centre or phone to avoid the $17.95 monthly fee.",
-      "lastVerifiedAt": "2026-12-25T20:20:32.844Z",
+      "lastVerifiedAt": "2026-12-27T00:40:25.944Z",
       "verificationMethod": "live_html_ai",
       "sourceHash": "a23fba8e8c409b31"
     },
@@ -134,7 +134,7 @@
         "The $350 bonus is only paid after the 4-month consecutive deposit requirement is met."
       ],
       "exitInstruction": "Since the account has no monthly fee, you can safely keep it open or close it via phone/chat after the $350 bonus has been deposited into your account.",
-      "lastVerifiedAt": "2026-12-25T20:20:32.856Z",
+      "lastVerifiedAt": "2026-12-27T00:40:25.999Z",
       "verificationMethod": "live_html_ai",
       "sourceHash": "457280f05e7f088a"
     },
@@ -194,7 +194,7 @@
         "Additional cheque books after the first free 50-cheque book cost $50 each."
       ],
       "exitInstruction": "Since there is no monthly fee or minimum balance, you can safely keep the account open with a $0 balance or close it via phone/chat after the bonus is paid.",
-      "lastVerifiedAt": "2026-12-25T20:20:32.868Z",
+      "lastVerifiedAt": "2026-12-27T00:40:27.578Z",
       "verificationMethod": "live_html_ai",
       "sourceHash": "1914e0b02653d31a"
     },
@@ -261,7 +261,7 @@
         "Direct deposits must be 'qualifying' (e.g., employer or government); simple transfers from other banks do not count."
       ],
       "exitInstruction": "Maintain the account with at least the minimum balance for 12 months to avoid the fee and clawback, then visit a branch to close or downgrade after the one-year anniversary.",
-      "lastVerifiedAt": "2026-12-25T20:20:39.673Z",
+      "lastVerifiedAt": "2026-12-27T00:40:25.985Z",
       "verificationMethod": "live_html_ai",
       "sourceHash": "28a356b9d037dbe7"
     },
@@ -423,7 +423,7 @@
         "Payout timeline is long; bonus is typically deposited within 6 months of account opening."
       ],
       "exitInstruction": "Maintain the minimum balance to avoid fees for at least 6 months until the bonus is paid, then you may downgrade to a Basic account or close after ensuring no clawback period remains.",
-      "lastVerifiedAt": "2026-12-25T20:20:39.960Z",
+      "lastVerifiedAt": "2026-12-27T00:40:27.826Z",
       "verificationMethod": "live_html_ai",
       "sourceHash": "8e29ef02310824a8"
     },
@@ -491,7 +491,7 @@
         "Monthly fee is $16.95 and cannot be waived by balance; only reduced via the 'Value Program' (multi-product rebate)."
       ],
       "exitInstruction": "Wait until the 14th month to ensure the $100 anniversary bonus has posted, then you may close the account or downgrade to a lower-tier product without penalty.",
-      "lastVerifiedAt": "2026-12-25T20:20:39.890Z",
+      "lastVerifiedAt": "2026-12-27T00:40:27.943Z",
       "verificationMethod": "search_grounded_ai",
       "sourceHash": "e3b0c44298fc1c14"
     },
@@ -558,7 +558,7 @@
         "If the account is closed or assets are moved out before the 365-day mark, Wealthsimple reserves the right to claw back the entire bonus."
       ],
       "exitInstruction": "Ensure 365 days have passed since the final bonus installment was received before transferring assets out to avoid a pro-rated recovery of the match.",
-      "lastVerifiedAt": "2026-12-25T20:20:46.740Z",
+      "lastVerifiedAt": "2026-12-27T00:40:28.107Z",
       "verificationMethod": "live_html_ai",
       "sourceHash": "8bdc3b056a79a5e0"
     },
@@ -700,7 +700,7 @@
         "Interest rates are per annum and subject to change without notice at the bank's discretion."
       ],
       "exitInstruction": "Since there are no monthly fees or minimum hold periods, you can transfer your funds out via Interac e-Transfer or EFT and close the account at any time without penalty.",
-      "lastVerifiedAt": "2026-12-25T20:20:53.192Z",
+      "lastVerifiedAt": "2026-12-27T00:40:40.875Z",
       "verificationMethod": "live_html_ai",
       "sourceHash": "7ae11d573e74815b"
     },
@@ -786,19 +786,19 @@
       "institutionColor": "#00c853",
       "country": "CA",
       "category": "telecom",
-      "title": "Fizz Referral Bonus $25 Credit",
-      "accountName": "Fizz Mobile or Home Internet Plan",
-      "summary": "New members who sign up for a Fizz mobile or internet plan using a referral code receive a $25 bill credit applied to their third monthly payment.",
+      "title": "Fizz Referral Program $25 Bill Credit",
+      "accountName": "Fizz Mobile / Internet Plan",
+      "summary": "Get a one-time $25 bill credit applied to your third monthly payment when you activate your first Fizz mobile or internet plan using a member's referral code.",
       "promoUrl": "https://fizz.ca/en/offers",
-      "termsUrl": "https://fizz.ca/en/faq/how-do-i-invite-friends-to-join-fizz",
+      "termsUrl": null,
       "headlineBonus": 25,
       "bonusType": "cash",
-      "bonusNote": "The $25 bonus is applied as a one-time credit on the member's third monthly bill. The user must use a referral code during the initial activation.",
+      "bonusNote": "The $25 referral bonus is applied as a one-time discount on your third monthly payment. Can be combined with other offers like select phone discounts.",
       "monthlyFee": 0,
       "feeWaiverMinBalance": null,
       "introFeeFreeMonths": 0,
       "minHoldMonths": 3,
-      "clawbackWindowMonths": 0,
+      "clawbackWindowMonths": 3,
       "requiresDirectDeposit": false,
       "directDepositMinAmount": null,
       "directDepositMonths": null,
@@ -809,35 +809,34 @@
       "creditImpact": "none",
       "newCustomersOnly": true,
       "priorCustomerLookbackYears": null,
-      "eligibleProvinces": "BC, AB, MB, ON, QC",
+      "eligibleProvinces": "Quebec, Ontario, Alberta, British Columbia, Manitoba",
       "offerExpiresAt": null,
-      "payoutTimelineDays": 90,
+      "payoutTimelineDays": null,
       "requirements": [
         {
-          "id": "referral-code",
-          "label": "Use referral code",
-          "detail": "Enter a valid member referral code during the activation of your first Fizz plan.",
-          "deadlineDays": 0,
+          "id": "open-account",
+          "label": "Activate your first Fizz plan",
+          "detail": "Activate your first mobile or internet plan using a member's referral code.",
+          "deadlineDays": null,
           "type": "open_account"
         },
         {
-          "id": "active-account",
-          "label": "Maintain active service",
-          "detail": "Keep the account active and pay the first two monthly bills in full.",
-          "deadlineDays": 60,
+          "id": "hold-account",
+          "label": "Maintain service for 3 months",
+          "detail": "Keep your plan active so the $25 credit can be applied to your third monthly payment.",
+          "deadlineDays": null,
           "type": "hold_account"
         }
       ],
       "finePrintGotchas": [
-        "Bonus is only applied to the third monthly payment, meaning you must pay for at least two full months first.",
-        "Referral code must be entered at the time of activation; it cannot be added retroactively.",
-        "The bonus has no cash value and is only applicable as a bill credit.",
-        "If the account is cancelled before the third month, the bonus is forfeited."
+        "The $25 bonus is only applicable when activating your very first Fizz plan.",
+        "The credit is applied specifically as a discount on your third monthly payment, meaning you must keep the service active through month three to receive it.",
+        "Plans are month-to-month, but closing the account before the third payment will forfeit the credit."
       ],
-      "exitInstruction": "Since Fizz plans are month-to-month with no contracts, you can cancel via your online account portal anytime after the $25 credit is applied to your third bill.",
-      "lastVerifiedAt": "2026-12-25T20:20:50.828Z",
+      "exitInstruction": "Since Fizz plans are month-to-month with no contracts, you can cancel or change your plan anytime directly from your online account after the third month once the referral credit has been successfully applied.",
+      "lastVerifiedAt": "2026-12-27T00:40:42.540Z",
       "verificationMethod": "live_html_ai",
-      "sourceHash": "d905019283410975"
+      "sourceHash": "f3a3f246d1c683db"
     },
     {
       "id": "public-mobile-byop-credit",
@@ -902,7 +901,7 @@
         "Physical SIM cards typically cost $10, which may offset the initial bonus unless using a $0 eSIM promotion."
       ],
       "exitInstruction": "Since Public Mobile is a prepaid service with no contracts, simply disable 'Auto-Pay' in the app or portal and the account will naturally close after the current 30-day cycle expires.",
-      "lastVerifiedAt": "2026-12-25T20:20:53.277Z",
+      "lastVerifiedAt": "2026-12-27T00:40:42.820Z",
       "verificationMethod": "search_grounded_ai",
       "sourceHash": "301dc171e5fa8c5f"
     },
@@ -969,7 +968,7 @@
         "Pricing is address-specific and can vary significantly based on the underlying infrastructure (Rogers, Cogeco, or Videotron) at your location."
       ],
       "exitInstruction": "Log in to the oxio Client Portal, navigate to 'Account Settings' under the 'Overview' tab, select 'Cancel services,' and follow the prompts to choose a cancellation date 2 to 30 days in advance.",
-      "lastVerifiedAt": "2026-12-25T20:20:53.345Z",
+      "lastVerifiedAt": "2026-12-27T00:40:42.805Z",
       "verificationMethod": "search_grounded_ai",
       "sourceHash": "9a08b8da9f8747f4"
     },
@@ -1037,7 +1036,7 @@
         "Referral codes have a usage cap (typically 50 referrals per referrer); if the referrer is capped, the bonus may not trigger."
       ],
       "exitInstruction": "Since the Core plan has no monthly fee or minimum balance, you can simply stop using the card or close the account via in-app chat once the bonus is spent.",
-      "lastVerifiedAt": "2026-12-25T20:20:53.446Z",
+      "lastVerifiedAt": "2026-12-27T00:40:43.074Z",
       "verificationMethod": "search_grounded_ai",
       "sourceHash": "4dba0fcca825ecf1"
     },
@@ -1104,7 +1103,7 @@
         "Application must be completed within 90 days of using the referral link/code."
       ],
       "exitInstruction": "Since there are no monthly fees or minimum hold periods, you can withdraw your funds and close the account via the app or customer support at any time without penalty.",
-      "lastVerifiedAt": "2026-12-25T20:20:53.343Z",
+      "lastVerifiedAt": "2026-12-27T00:40:42.978Z",
       "verificationMethod": "search_grounded_ai",
       "sourceHash": "25b00d219199ef39"
     },
@@ -1247,7 +1246,7 @@
         "A 2% fee applies to cash withdrawals exceeding $500 per billing cycle at ABMs."
       ],
       "exitInstruction": "After 12 months, you may close the account without penalty, but ensure all automated deposits are redirected first as this is a no-fee account.",
-      "lastVerifiedAt": "2026-12-25T20:20:53.763Z",
+      "lastVerifiedAt": "2026-12-27T00:40:43.537Z",
       "verificationMethod": "live_html_ai",
       "sourceHash": "77d693301574a2d4"
     },
@@ -1258,14 +1257,14 @@
       "institutionColor": "#d71920",
       "country": "CA",
       "category": "fintech",
-      "title": "PC Money Account $100 Welcome Offer",
+      "title": "PC Money Account $150 Welcome Offer",
       "accountName": "PC Money Account",
-      "summary": "A no-fee spending and savings account that rewards everyday banking with PC Optimum points instead of traditional cash.",
+      "summary": "Get $150 in PC Optimum points when you open a no-fee PC Money Account and fulfill introductory requirements.",
       "promoUrl": "https://www.pcfinancial.ca/en/pc-money-account/",
-      "termsUrl": "https://www.pcfinancial.ca/en/legal-stuff/",
-      "headlineBonus": 100,
+      "termsUrl": null,
+      "headlineBonus": 150,
       "bonusType": "perk_value",
-      "bonusNote": "Bonus is paid as 100,000 PC Optimum points, which have a fixed redemption value of $100 at participating retailers. Note: One section of the page mentions $150, but the primary offer and legal details specify $100 for opening the account.",
+      "bonusNote": "Bonus is awarded as $150 in PC Optimum points.",
       "monthlyFee": 0,
       "feeWaiverMinBalance": null,
       "introFeeFreeMonths": 0,
@@ -1278,7 +1277,7 @@
       "requiresBundleProduct": false,
       "minInvestedTransfer": null,
       "minCashDeposit": null,
-      "creditImpact": "soft",
+      "creditImpact": "none",
       "newCustomersOnly": true,
       "priorCustomerLookbackYears": null,
       "eligibleProvinces": "All of Canada",
@@ -1288,29 +1287,20 @@
         {
           "id": "open-account",
           "label": "Open a PC Money Account",
-          "detail": "Complete the online application for a new PC Money Account.",
+          "detail": "Submit an application and open a new PC Money Account.",
           "deadlineDays": null,
           "type": "open_account"
-        },
-        {
-          "id": "add-savings",
-          "label": "Add Savings feature",
-          "detail": "Provide SIN to activate the optional savings feature to earn the 3% interest rate.",
-          "deadlineDays": null,
-          "type": "other"
         }
       ],
       "finePrintGotchas": [
-        "Bonus is paid in loyalty points (PC Optimum), not cash deposited into the account.",
-        "Account does not support writing or depositing paper cheques.",
-        "The card is a prepaid Mastercard; it may not be accepted by merchants that do not accept Mastercard payments.",
-        "Points for direct deposit and bill payments are recurring monthly caps (up to 5,000 points each) rather than a single lump sum.",
-        "Foreign exchange transaction fees are waived, but standard Mastercard exchange rates still apply."
+        "Bonus is paid in PC Optimum points rather than direct cash.",
+        "Offer terms and promotional amounts may vary based on specific landing page offers.",
+        "Requires meeting standard eligibility criteria including residency and age requirements."
       ],
-      "exitInstruction": "Since there is no monthly fee or minimum hold period specified for the welcome bonus, you can transfer your balance out via Interac e-Transfer and close the account via the mobile app or customer service at any time.",
-      "lastVerifiedAt": "2026-12-25T20:20:59.026Z",
+      "exitInstruction": "You can close your PC Money Account at any time through customer service with no penalty or fee since there are no monthly fees or minimum balance requirements.",
+      "lastVerifiedAt": "2026-12-27T00:40:46.152Z",
       "verificationMethod": "live_html_ai",
-      "sourceHash": "c6d2e5077e4e2d93"
+      "sourceHash": "e47df4d92ae21853"
     },
     {
       "id": "webull-canada-deposit-bonus",
@@ -1376,7 +1366,7 @@
         "Internal transfers between Webull accounts do not count as new funding."
       ],
       "exitInstruction": "After the 180-day hold period is complete and the bonus is settled, you may withdraw funds or transfer the account out without penalty, though a standard outgoing transfer fee may apply.",
-      "lastVerifiedAt": "2026-12-25T20:20:54.182Z",
+      "lastVerifiedAt": "2026-12-27T00:40:44.122Z",
       "verificationMethod": "search_grounded_ai",
       "sourceHash": "71c6a31fbf84d26e"
     },
@@ -1451,7 +1441,7 @@
         "Asset value is calculated as 'Net Assets' (Transfers in minus Withdrawals out)."
       ],
       "exitInstruction": "Once the 90-day (or tier-specific) hold period concludes and coupons are unlocked/cashed, you can transfer assets out, but note that Moomoo does not typically reimburse outgoing transfer fees.",
-      "lastVerifiedAt": "2026-12-25T20:21:00.577Z",
+      "lastVerifiedAt": "2026-12-27T00:40:47.609Z",
       "verificationMethod": "search_grounded_ai",
       "sourceHash": "5768c581f39345e6"
     }
