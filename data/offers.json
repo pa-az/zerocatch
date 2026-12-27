@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-27T00:40:47.610Z",
+  "generatedAt": "2026-12-27T01:11:58.235Z",
   "country": "CA",
   "defaultHisaRate": 0.035,
   "offers": [
@@ -67,7 +67,7 @@
         "Account must remain open and in good standing for at least 12 months to prevent bonus clawback."
       ],
       "exitInstruction": "After 12 months, ensure your balance is moved to another institution and close the account via a CIBC banking centre or phone to avoid the $17.95 monthly fee.",
-      "lastVerifiedAt": "2026-12-27T00:40:25.944Z",
+      "lastVerifiedAt": "2026-12-27T01:08:19.133Z",
       "verificationMethod": "live_html_ai",
       "sourceHash": "a23fba8e8c409b31"
     },
@@ -134,7 +134,7 @@
         "The $350 bonus is only paid after the 4-month consecutive deposit requirement is met."
       ],
       "exitInstruction": "Since the account has no monthly fee, you can safely keep it open or close it via phone/chat after the $350 bonus has been deposited into your account.",
-      "lastVerifiedAt": "2026-12-27T00:40:25.999Z",
+      "lastVerifiedAt": "2026-12-27T01:08:19.250Z",
       "verificationMethod": "live_html_ai",
       "sourceHash": "457280f05e7f088a"
     },
@@ -194,7 +194,7 @@
         "Additional cheque books after the first free 50-cheque book cost $50 each."
       ],
       "exitInstruction": "Since there is no monthly fee or minimum balance, you can safely keep the account open with a $0 balance or close it via phone/chat after the bonus is paid.",
-      "lastVerifiedAt": "2026-12-27T00:40:27.578Z",
+      "lastVerifiedAt": "2026-12-27T01:08:19.709Z",
       "verificationMethod": "live_html_ai",
       "sourceHash": "1914e0b02653d31a"
     },
@@ -261,7 +261,7 @@
         "Direct deposits must be 'qualifying' (e.g., employer or government); simple transfers from other banks do not count."
       ],
       "exitInstruction": "Maintain the account with at least the minimum balance for 12 months to avoid the fee and clawback, then visit a branch to close or downgrade after the one-year anniversary.",
-      "lastVerifiedAt": "2026-12-27T00:40:25.985Z",
+      "lastVerifiedAt": "2026-12-27T01:08:19.389Z",
       "verificationMethod": "live_html_ai",
       "sourceHash": "28a356b9d037dbe7"
     },
@@ -423,7 +423,7 @@
         "Payout timeline is long; bonus is typically deposited within 6 months of account opening."
       ],
       "exitInstruction": "Maintain the minimum balance to avoid fees for at least 6 months until the bonus is paid, then you may downgrade to a Basic account or close after ensuring no clawback period remains.",
-      "lastVerifiedAt": "2026-12-27T00:40:27.826Z",
+      "lastVerifiedAt": "2026-12-27T01:08:19.837Z",
       "verificationMethod": "live_html_ai",
       "sourceHash": "8e29ef02310824a8"
     },
@@ -491,7 +491,7 @@
         "Monthly fee is $16.95 and cannot be waived by balance; only reduced via the 'Value Program' (multi-product rebate)."
       ],
       "exitInstruction": "Wait until the 14th month to ensure the $100 anniversary bonus has posted, then you may close the account or downgrade to a lower-tier product without penalty.",
-      "lastVerifiedAt": "2026-12-27T00:40:27.943Z",
+      "lastVerifiedAt": "2026-12-27T01:09:18.819Z",
       "verificationMethod": "search_grounded_ai",
       "sourceHash": "e3b0c44298fc1c14"
     },
@@ -558,7 +558,7 @@
         "If the account is closed or assets are moved out before the 365-day mark, Wealthsimple reserves the right to claw back the entire bonus."
       ],
       "exitInstruction": "Ensure 365 days have passed since the final bonus installment was received before transferring assets out to avoid a pro-rated recovery of the match.",
-      "lastVerifiedAt": "2026-12-27T00:40:28.107Z",
+      "lastVerifiedAt": "2026-12-27T01:09:19.038Z",
       "verificationMethod": "live_html_ai",
       "sourceHash": "8bdc3b056a79a5e0"
     },
@@ -700,7 +700,7 @@
         "Interest rates are per annum and subject to change without notice at the bank's discretion."
       ],
       "exitInstruction": "Since there are no monthly fees or minimum hold periods, you can transfer your funds out via Interac e-Transfer or EFT and close the account at any time without penalty.",
-      "lastVerifiedAt": "2026-12-27T00:40:40.875Z",
+      "lastVerifiedAt": "2026-12-27T01:09:19.821Z",
       "verificationMethod": "live_html_ai",
       "sourceHash": "7ae11d573e74815b"
     },
@@ -711,73 +711,65 @@
       "institutionColor": "#f47920",
       "country": "CA",
       "category": "telecom",
-      "title": "Freedom Mobile $25 Refer a Friend Credit",
-      "accountName": "Prepaid or Postpaid Wireless Plan ($25+)",
-      "summary": "New customers who sign up via a referral link receive a one-time $25 bill credit after 30 days of active service.",
+      "title": "Freedom Mobile Starter TV One Year Free Offer",
+      "accountName": "Starter TV & Freedom Home Internet Bundle",
+      "summary": "Get 12 months of free Starter TV ($19/mo value) when you subscribe to Freedom Home Internet as a new customer and add Starter TV within 30 days.",
       "promoUrl": "https://www.freedommobile.ca/en-CA/special-offers",
-      "termsUrl": "https://refer.freedommobile.ca/common/terms",
-      "headlineBonus": 25,
-      "bonusType": "cash",
-      "bonusNote": "Applied as a one-time service credit to the bill. Requires a minimum plan of $25/month after Digital Discount.",
-      "monthlyFee": 0,
+      "termsUrl": "https://www.freedommobile.ca/en-CA/special-offers",
+      "headlineBonus": 228,
+      "bonusType": "perk_value",
+      "bonusNote": "Calculated as $19/month free Starter TV discount for 12 months ($10 special promotional discount plus $9 ongoing promotional discount).",
+      "monthlyFee": 10,
       "feeWaiverMinBalance": null,
-      "introFeeFreeMonths": 0,
-      "minHoldMonths": 1,
-      "clawbackWindowMonths": 1,
+      "introFeeFreeMonths": 12,
+      "minHoldMonths": 12,
+      "clawbackWindowMonths": 12,
       "requiresDirectDeposit": false,
       "directDepositMinAmount": null,
       "directDepositMonths": null,
       "requiresBillOrPadCount": 0,
-      "requiresBundleProduct": false,
+      "requiresBundleProduct": true,
       "minInvestedTransfer": null,
       "minCashDeposit": null,
-      "creditImpact": "hard",
+      "creditImpact": "none",
       "newCustomersOnly": true,
       "priorCustomerLookbackYears": null,
-      "eligibleProvinces": "Excludes Quebec",
-      "offerExpiresAt": null,
-      "payoutTimelineDays": 45,
+      "eligibleProvinces": "AB, BC, MB, ON",
+      "offerExpiresAt": "2026-09-30",
+      "payoutTimelineDays": null,
       "requirements": [
         {
-          "id": "claim-referral",
-          "label": "Claim referral offer",
-          "detail": "Click a unique referral link and 'Lock in' the offer with your name and email BEFORE activating service.",
-          "deadlineDays": 30,
-          "type": "other"
+          "id": "open-internet",
+          "label": "Subscribe to Freedom Home Internet",
+          "detail": "Subscribe to Freedom Home Internet for the first time between August 21, 2026, and September 30, 2026.",
+          "deadlineDays": null,
+          "type": "open_account"
         },
         {
-          "id": "activate-plan",
-          "label": "Activate eligible plan",
-          "detail": "Activate a new prepaid or postpaid line with a minimum monthly cost of $25 (after Digital Discount).",
+          "id": "add-tv",
+          "label": "Subscribe to Starter TV",
+          "detail": "Subscribe to Freedom's Starter TV within 30 days of activating Freedom Home Internet.",
           "deadlineDays": 30,
           "type": "open_account"
         },
         {
-          "id": "register-number",
-          "label": "Register phone number",
-          "detail": "Return to the referral portal to enter your new Freedom phone number to link the reward.",
-          "deadlineDays": 30,
-          "type": "other"
-        },
-        {
-          "id": "stay-active",
-          "label": "Maintain active service",
-          "detail": "Keep the account active and in good standing for at least 30 days for validation.",
-          "deadlineDays": 30,
+          "id": "keep-wireless",
+          "label": "Maintain Freedom Mobile account",
+          "detail": "Keep an active Freedom Mobile wireless account in good standing.",
+          "deadlineDays": null,
           "type": "hold_account"
         }
       ],
       "finePrintGotchas": [
-        "You MUST claim the referral link before visiting a store or signing up online; retroactive referrals are generally denied.",
-        "The $25 credit cannot be used toward the upfront cost of a phone (MyTab) or accessories.",
-        "Credit is applied 'before tax', meaning it reduces the taxable balance of your bill.",
-        "Referral limit is 10 per year ($250) and 20 total over the lifetime of your account.",
-        "Postpaid activations involve a hard credit check which may impact your credit score."
+        "Must be a new Freedom Home Internet customer who has never subscribed previously.",
+        "Must have an active Freedom Mobile wireless account.",
+        "After 12 months, the price increases to the ongoing promotional price of $10/month plus applicable taxes.",
+        "If you cancel Home Internet, Starter TV, or your wireless account at any time, the monthly discount is entirely forfeited."
       ],
-      "exitInstruction": "Since Freedom Mobile plans are typically no-contract (BYOP), you can port your number out to another carrier at any time after the 30-day validation period to close the account.",
-      "lastVerifiedAt": "2026-12-25T20:20:46.842Z",
-      "verificationMethod": "search_grounded_ai",
-      "sourceHash": "c1d6b8df7e10965b"
+      "exitInstruction": "You can cancel or change your services after the 12-month promotional period ends without penalty, ensuring you return any rental equipment like modems or eero routers within 30 days of cancellation to avoid hardware charges.",
+      "lastVerifiedAt": "2026-12-27T01:10:55.652Z",
+      "verificationMethod": "live_html_ai",
+      "sourceHash": "da80624cb8ab6826"
     },
     {
       "id": "fizz-mobile-switch-credit",
@@ -834,7 +826,7 @@
         "Plans are month-to-month, but closing the account before the third payment will forfeit the credit."
       ],
       "exitInstruction": "Since Fizz plans are month-to-month with no contracts, you can cancel or change your plan anytime directly from your online account after the third month once the referral credit has been successfully applied.",
-      "lastVerifiedAt": "2026-12-27T00:40:42.540Z",
+      "lastVerifiedAt": "2026-12-27T01:10:06.443Z",
       "verificationMethod": "live_html_ai",
       "sourceHash": "f3a3f246d1c683db"
     },
@@ -901,7 +893,7 @@
         "Physical SIM cards typically cost $10, which may offset the initial bonus unless using a $0 eSIM promotion."
       ],
       "exitInstruction": "Since Public Mobile is a prepaid service with no contracts, simply disable 'Auto-Pay' in the app or portal and the account will naturally close after the current 30-day cycle expires.",
-      "lastVerifiedAt": "2026-12-27T00:40:42.820Z",
+      "lastVerifiedAt": "2026-12-27T01:10:57.224Z",
       "verificationMethod": "search_grounded_ai",
       "sourceHash": "301dc171e5fa8c5f"
     },
@@ -968,7 +960,7 @@
         "Pricing is address-specific and can vary significantly based on the underlying infrastructure (Rogers, Cogeco, or Videotron) at your location."
       ],
       "exitInstruction": "Log in to the oxio Client Portal, navigate to 'Account Settings' under the 'Overview' tab, select 'Cancel services,' and follow the prompts to choose a cancellation date 2 to 30 days in advance.",
-      "lastVerifiedAt": "2026-12-27T00:40:42.805Z",
+      "lastVerifiedAt": "2026-12-27T01:10:57.352Z",
       "verificationMethod": "search_grounded_ai",
       "sourceHash": "9a08b8da9f8747f4"
     },
@@ -1036,7 +1028,7 @@
         "Referral codes have a usage cap (typically 50 referrals per referrer); if the referrer is capped, the bonus may not trigger."
       ],
       "exitInstruction": "Since the Core plan has no monthly fee or minimum balance, you can simply stop using the card or close the account via in-app chat once the bonus is spent.",
-      "lastVerifiedAt": "2026-12-27T00:40:43.074Z",
+      "lastVerifiedAt": "2026-12-27T01:10:57.591Z",
       "verificationMethod": "search_grounded_ai",
       "sourceHash": "4dba0fcca825ecf1"
     },
@@ -1103,7 +1095,7 @@
         "Application must be completed within 90 days of using the referral link/code."
       ],
       "exitInstruction": "Since there are no monthly fees or minimum hold periods, you can withdraw your funds and close the account via the app or customer support at any time without penalty.",
-      "lastVerifiedAt": "2026-12-27T00:40:42.978Z",
+      "lastVerifiedAt": "2026-12-27T01:10:57.545Z",
       "verificationMethod": "search_grounded_ai",
       "sourceHash": "25b00d219199ef39"
     },
@@ -1114,19 +1106,19 @@
       "institutionColor": "#bf0000",
       "country": "CA",
       "category": "fintech",
-      "title": "Rakuten Canada $30 Referral Sign-Up Bonus",
-      "accountName": "Rakuten Canada Member Account",
-      "summary": "Join Rakuten Canada via a referral link and spend at least $30 on qualifying cash-back purchases within 90 days to receive a $30 one-time cash bonus.",
+      "title": "Rakuten Canada Free Membership & Cash Back",
+      "accountName": "Rakuten Member Account",
+      "summary": "Join Canada's largest cash back shopping site for free and earn cash back on everyday online and in-store purchases from over 750 retailers.",
       "promoUrl": "https://www.rakuten.ca/",
-      "termsUrl": "https://www.rakuten.ca/help/article/refer-a-friend-program-360002101348",
-      "headlineBonus": 30,
+      "termsUrl": "https://www.rakuten.ca/help/terms-conditions",
+      "headlineBonus": 5,
       "bonusType": "cash",
-      "bonusNote": "The standard bonus is $30 for a $30 spend. Periodic 'boost' windows (e.g., Dec 9-16, 2026) may increase this to $40 for a $40 spend; always verify the amount shown on the landing page at the time of sign-up.",
+      "bonusNote": "Standard sign-up bonus is $5 upon joining and completing a qualifying purchase, though promotional landing pages may feature varying welcome offers.",
       "monthlyFee": 0,
       "feeWaiverMinBalance": null,
       "introFeeFreeMonths": 0,
-      "minHoldMonths": 3,
-      "clawbackWindowMonths": 12,
+      "minHoldMonths": 0,
+      "clawbackWindowMonths": 0,
       "requiresDirectDeposit": false,
       "directDepositMinAmount": null,
       "directDepositMonths": null,
@@ -1142,31 +1134,30 @@
       "payoutTimelineDays": 90,
       "requirements": [
         {
-          "id": "referral-signup",
-          "label": "Sign up via referral link",
-          "detail": "Must create a new Rakuten.ca account specifically through a valid referral link; direct sign-ups on the homepage do not qualify.",
+          "id": "open-account",
+          "label": "Sign up for a free account",
+          "detail": "Create a new Rakuten Canada member account online or via the mobile app.",
           "deadlineDays": null,
           "type": "open_account"
         },
         {
-          "id": "qualifying-purchase",
-          "label": "Spend $30+ on Cash Back purchases",
-          "detail": "Make one or more purchases totaling $30+ (excluding taxes/shipping) at partner stores that earn at least some amount of Cash Back.",
+          "id": "make-purchase",
+          "label": "Make a qualifying shopping trip",
+          "detail": "Activate cash back through Rakuten and make a qualifying purchase from a partner store.",
           "deadlineDays": 90,
           "type": "debit_purchases"
         }
       ],
       "finePrintGotchas": [
-        "Purchases that do not earn at least 0.01% base cash back (e.g., excluded categories like gift cards or certain electronics) do not count toward the $30 spend requirement.",
-        "Returns or cancellations that drop your net spend below the $30 threshold will result in the bonus being revoked.",
-        "The bonus is paid out according to Rakuten's quarterly schedule (Feb 15, May 15, Aug 15, Nov 15) and requires a minimum confirmed balance of $5.01.",
-        "Self-referrals or multiple accounts for the same household/individual are strictly prohibited and lead to account closure.",
-        "Bonus may expire if not 'redeemed' (payout threshold met) within one year of the referral."
+        "Cash back is paid out quarterly rather than instantly.",
+        "Ad-blockers or browser extensions can disrupt tracking and prevent cash back from registering.",
+        "Certain items and categories at partner stores may be excluded from cash back earnings.",
+        "Accounts can be deemed inactive and closed if there is no earning activity over an extended period."
       ],
-      "exitInstruction": "There is no fee to keep the account; simply stop using the portal or contact member services to close the account once your final 'Big Fat Cheque' has cleared.",
-      "lastVerifiedAt": "2026-12-25T20:20:53.581Z",
-      "verificationMethod": "search_grounded_ai",
-      "sourceHash": "1cca8dd549d1a343"
+      "exitInstruction": "You can stop using the service at any time or contact customer support to close your account with no penalty.",
+      "lastVerifiedAt": "2026-12-27T01:11:45.421Z",
+      "verificationMethod": "live_html_ai",
+      "sourceHash": "6bc7d2fe9bead296"
     },
     {
       "id": "national-bank-no-fee-everyday",
@@ -1246,7 +1237,7 @@
         "A 2% fee applies to cash withdrawals exceeding $500 per billing cycle at ABMs."
       ],
       "exitInstruction": "After 12 months, you may close the account without penalty, but ensure all automated deposits are redirected first as this is a no-fee account.",
-      "lastVerifiedAt": "2026-12-27T00:40:43.537Z",
+      "lastVerifiedAt": "2026-12-27T01:10:57.909Z",
       "verificationMethod": "live_html_ai",
       "sourceHash": "77d693301574a2d4"
     },
@@ -1257,14 +1248,14 @@
       "institutionColor": "#d71920",
       "country": "CA",
       "category": "fintech",
-      "title": "PC Money Account $150 Welcome Offer",
-      "accountName": "PC Money Account",
-      "summary": "Get $150 in PC Optimum points when you open a no-fee PC Money Account and fulfill introductory requirements.",
+      "title": "PC Financial PC Money Account $100 Sign-Up Offer",
+      "accountName": "PC Money™ Account",
+      "summary": "Get $100 in PC Optimum points when you open a no-fee PC Money Account for your everyday banking.",
       "promoUrl": "https://www.pcfinancial.ca/en/pc-money-account/",
       "termsUrl": null,
-      "headlineBonus": 150,
-      "bonusType": "perk_value",
-      "bonusNote": "Bonus is awarded as $150 in PC Optimum points.",
+      "headlineBonus": 100,
+      "bonusType": "cash",
+      "bonusNote": "Bonus is awarded as PC Optimum points valued at approximately $100.",
       "monthlyFee": 0,
       "feeWaiverMinBalance": null,
       "introFeeFreeMonths": 0,
@@ -1287,20 +1278,20 @@
         {
           "id": "open-account",
           "label": "Open a PC Money Account",
-          "detail": "Submit an application and open a new PC Money Account.",
+          "detail": "Complete the online application to open a new PC Money Account.",
           "deadlineDays": null,
           "type": "open_account"
         }
       ],
       "finePrintGotchas": [
         "Bonus is paid in PC Optimum points rather than direct cash.",
-        "Offer terms and promotional amounts may vary based on specific landing page offers.",
-        "Requires meeting standard eligibility criteria including residency and age requirements."
+        "Offer terms and point valuations are subject to President's Choice Bank discretion.",
+        "Must meet general eligibility requirements such as age and residency in Canada."
       ],
-      "exitInstruction": "You can close your PC Money Account at any time through customer service with no penalty or fee since there are no monthly fees or minimum balance requirements.",
-      "lastVerifiedAt": "2026-12-27T00:40:46.152Z",
+      "exitInstruction": "You may close your account at any time through customer support since there are no monthly fees or minimum hold periods.",
+      "lastVerifiedAt": "2026-12-27T01:11:55.266Z",
       "verificationMethod": "live_html_ai",
-      "sourceHash": "e47df4d92ae21853"
+      "sourceHash": "c6d2e5077e4e2d93"
     },
     {
       "id": "webull-canada-deposit-bonus",
@@ -1366,7 +1357,7 @@
         "Internal transfers between Webull accounts do not count as new funding."
       ],
       "exitInstruction": "After the 180-day hold period is complete and the bonus is settled, you may withdraw funds or transfer the account out without penalty, though a standard outgoing transfer fee may apply.",
-      "lastVerifiedAt": "2026-12-27T00:40:44.122Z",
+      "lastVerifiedAt": "2026-12-27T01:11:47.859Z",
       "verificationMethod": "search_grounded_ai",
       "sourceHash": "71c6a31fbf84d26e"
     },
@@ -1441,7 +1432,7 @@
         "Asset value is calculated as 'Net Assets' (Transfers in minus Withdrawals out)."
       ],
       "exitInstruction": "Once the 90-day (or tier-specific) hold period concludes and coupons are unlocked/cashed, you can transfer assets out, but note that Moomoo does not typically reimburse outgoing transfer fees.",
-      "lastVerifiedAt": "2026-12-27T00:40:47.609Z",
+      "lastVerifiedAt": "2026-12-27T01:11:58.234Z",
       "verificationMethod": "search_grounded_ai",
       "sourceHash": "5768c581f39345e6"
     }
