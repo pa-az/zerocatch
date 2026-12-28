@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-27T17:38:14.869Z",
+  "generatedAt": "2026-12-28T23:13:24.326Z",
   "country": "CA",
   "defaultHisaRate": 0.035,
   "offers": [
@@ -67,7 +67,7 @@
         "Account must remain open and in good standing for at least 12 months to prevent bonus clawback."
       ],
       "exitInstruction": "After 12 months, ensure your balance is moved to another institution and close the account via a CIBC banking centre or phone to avoid the $17.95 monthly fee.",
-      "lastVerifiedAt": "2026-12-27T01:08:19.133Z",
+      "lastVerifiedAt": "2026-12-28T23:09:11.157Z",
       "verificationMethod": "live_html_ai",
       "sourceHash": "a23fba8e8c409b31"
     },
@@ -134,7 +134,7 @@
         "The $350 bonus is only paid after the 4-month consecutive deposit requirement is met."
       ],
       "exitInstruction": "Since the account has no monthly fee, you can safely keep it open or close it via phone/chat after the $350 bonus has been deposited into your account.",
-      "lastVerifiedAt": "2026-12-27T01:08:19.250Z",
+      "lastVerifiedAt": "2026-12-28T23:09:11.254Z",
       "verificationMethod": "live_html_ai",
       "sourceHash": "457280f05e7f088a"
     },
@@ -194,7 +194,7 @@
         "Additional cheque books after the first free 50-cheque book cost $50 each."
       ],
       "exitInstruction": "Since there is no monthly fee or minimum balance, you can safely keep the account open with a $0 balance or close it via phone/chat after the bonus is paid.",
-      "lastVerifiedAt": "2026-12-27T01:08:19.709Z",
+      "lastVerifiedAt": "2026-12-28T23:09:11.895Z",
       "verificationMethod": "live_html_ai",
       "sourceHash": "1914e0b02653d31a"
     },
@@ -261,7 +261,7 @@
         "Direct deposits must be 'qualifying' (e.g., employer or government); simple transfers from other banks do not count."
       ],
       "exitInstruction": "Maintain the account with at least the minimum balance for 12 months to avoid the fee and clawback, then visit a branch to close or downgrade after the one-year anniversary.",
-      "lastVerifiedAt": "2026-12-27T01:08:19.389Z",
+      "lastVerifiedAt": "2026-12-28T23:09:11.582Z",
       "verificationMethod": "live_html_ai",
       "sourceHash": "28a356b9d037dbe7"
     },
@@ -423,7 +423,7 @@
         "Payout timeline is long; bonus is typically deposited within 6 months of account opening."
       ],
       "exitInstruction": "Maintain the minimum balance to avoid fees for at least 6 months until the bonus is paid, then you may downgrade to a Basic account or close after ensuring no clawback period remains.",
-      "lastVerifiedAt": "2026-12-27T01:08:19.837Z",
+      "lastVerifiedAt": "2026-12-28T23:09:12.304Z",
       "verificationMethod": "live_html_ai",
       "sourceHash": "8e29ef02310824a8"
     },
@@ -491,7 +491,7 @@
         "Monthly fee is $16.95 and cannot be waived by balance; only reduced via the 'Value Program' (multi-product rebate)."
       ],
       "exitInstruction": "Wait until the 14th month to ensure the $100 anniversary bonus has posted, then you may close the account or downgrade to a lower-tier product without penalty.",
-      "lastVerifiedAt": "2026-12-27T01:09:18.819Z",
+      "lastVerifiedAt": "2026-12-28T23:10:10.929Z",
       "verificationMethod": "search_grounded_ai",
       "sourceHash": "e3b0c44298fc1c14"
     },
@@ -558,7 +558,7 @@
         "If the account is closed or assets are moved out before the 365-day mark, Wealthsimple reserves the right to claw back the entire bonus."
       ],
       "exitInstruction": "Ensure 365 days have passed since the final bonus installment was received before transferring assets out to avoid a pro-rated recovery of the match.",
-      "lastVerifiedAt": "2026-12-27T01:09:19.038Z",
+      "lastVerifiedAt": "2026-12-28T23:10:11.084Z",
       "verificationMethod": "live_html_ai",
       "sourceHash": "8bdc3b056a79a5e0"
     },
@@ -700,7 +700,7 @@
         "Interest rates are per annum and subject to change without notice at the bank's discretion."
       ],
       "exitInstruction": "Since there are no monthly fees or minimum hold periods, you can transfer your funds out via Interac e-Transfer or EFT and close the account at any time without penalty.",
-      "lastVerifiedAt": "2026-12-27T01:09:19.821Z",
+      "lastVerifiedAt": "2026-12-28T23:10:11.806Z",
       "verificationMethod": "live_html_ai",
       "sourceHash": "7ae11d573e74815b"
     },
@@ -767,7 +767,7 @@
         "If you cancel Home Internet, Starter TV, or your wireless account at any time, the monthly discount is entirely forfeited."
       ],
       "exitInstruction": "You can cancel or change your services after the 12-month promotional period ends without penalty, ensuring you return any rental equipment like modems or eero routers within 30 days of cancellation to avoid hardware charges.",
-      "lastVerifiedAt": "2026-12-27T01:10:55.652Z",
+      "lastVerifiedAt": "2026-12-28T23:10:58.152Z",
       "verificationMethod": "live_html_ai",
       "sourceHash": "da80624cb8ab6826"
     },
@@ -826,7 +826,7 @@
         "Plans are month-to-month, but closing the account before the third payment will forfeit the credit."
       ],
       "exitInstruction": "Since Fizz plans are month-to-month with no contracts, you can cancel or change your plan anytime directly from your online account after the third month once the referral credit has been successfully applied.",
-      "lastVerifiedAt": "2026-12-27T01:10:06.443Z",
+      "lastVerifiedAt": "2026-12-28T23:10:58.664Z",
       "verificationMethod": "live_html_ai",
       "sourceHash": "f3a3f246d1c683db"
     },
@@ -893,7 +893,7 @@
         "Physical SIM cards typically cost $10, which may offset the initial bonus unless using a $0 eSIM promotion."
       ],
       "exitInstruction": "Since Public Mobile is a prepaid service with no contracts, simply disable 'Auto-Pay' in the app or portal and the account will naturally close after the current 30-day cycle expires.",
-      "lastVerifiedAt": "2026-12-27T01:10:57.224Z",
+      "lastVerifiedAt": "2026-12-28T23:10:58.745Z",
       "verificationMethod": "search_grounded_ai",
       "sourceHash": "301dc171e5fa8c5f"
     },
@@ -960,7 +960,7 @@
         "Pricing is address-specific and can vary significantly based on the underlying infrastructure (Rogers, Cogeco, or Videotron) at your location."
       ],
       "exitInstruction": "Log in to the oxio Client Portal, navigate to 'Account Settings' under the 'Overview' tab, select 'Cancel services,' and follow the prompts to choose a cancellation date 2 to 30 days in advance.",
-      "lastVerifiedAt": "2026-12-27T01:10:57.352Z",
+      "lastVerifiedAt": "2026-12-28T23:10:58.861Z",
       "verificationMethod": "search_grounded_ai",
       "sourceHash": "9a08b8da9f8747f4"
     },
@@ -1028,7 +1028,7 @@
         "Referral codes have a usage cap (typically 50 referrals per referrer); if the referrer is capped, the bonus may not trigger."
       ],
       "exitInstruction": "Since the Core plan has no monthly fee or minimum balance, you can simply stop using the card or close the account via in-app chat once the bonus is spent.",
-      "lastVerifiedAt": "2026-12-27T01:10:57.591Z",
+      "lastVerifiedAt": "2026-12-28T23:11:45.956Z",
       "verificationMethod": "search_grounded_ai",
       "sourceHash": "4dba0fcca825ecf1"
     },
@@ -1095,7 +1095,7 @@
         "Application must be completed within 90 days of using the referral link/code."
       ],
       "exitInstruction": "Since there are no monthly fees or minimum hold periods, you can withdraw your funds and close the account via the app or customer support at any time without penalty.",
-      "lastVerifiedAt": "2026-12-27T01:10:57.545Z",
+      "lastVerifiedAt": "2026-12-28T23:10:58.942Z",
       "verificationMethod": "search_grounded_ai",
       "sourceHash": "25b00d219199ef39"
     },
@@ -1163,7 +1163,7 @@
         "Self-referrals or multiple accounts for the same person are strictly prohibited and result in account closure."
       ],
       "exitInstruction": "There is no fee to keep the account; simply stop using the portal or contact member services to close the account once your final Big Fat Check has cleared.",
-      "lastVerifiedAt": "2026-12-27T17:38:14.848Z",
+      "lastVerifiedAt": "2026-12-28T23:12:32.944Z",
       "verificationMethod": "search_grounded_ai",
       "sourceHash": "84f3c1fe3b1380f6"
     },
@@ -1245,7 +1245,7 @@
         "A 2% fee applies to cash withdrawals exceeding $500 per billing cycle at ABMs."
       ],
       "exitInstruction": "After 12 months, you may close the account without penalty, but ensure all automated deposits are redirected first as this is a no-fee account.",
-      "lastVerifiedAt": "2026-12-27T01:10:57.909Z",
+      "lastVerifiedAt": "2026-12-28T23:11:46.403Z",
       "verificationMethod": "live_html_ai",
       "sourceHash": "77d693301574a2d4"
     },
@@ -1256,14 +1256,14 @@
       "institutionColor": "#d71920",
       "country": "CA",
       "category": "fintech",
-      "title": "PC Financial PC Money Account $100 Sign-Up Offer",
-      "accountName": "PC Money™ Account",
-      "summary": "Get $100 in PC Optimum points when you open a no-fee PC Money Account for your everyday banking.",
+      "title": "PC Money Account $100 Welcome Offer",
+      "accountName": "PC Money Account",
+      "summary": "Get $100 in PC Optimum points when you open a no-fee PC Money Account.",
       "promoUrl": "https://www.pcfinancial.ca/en/pc-money-account/",
       "termsUrl": null,
       "headlineBonus": 100,
       "bonusType": "cash",
-      "bonusNote": "Bonus is awarded as PC Optimum points valued at approximately $100.",
+      "bonusNote": "Bonus awarded in PC Optimum points equivalent to $100.",
       "monthlyFee": 0,
       "feeWaiverMinBalance": null,
       "introFeeFreeMonths": 0,
@@ -1292,14 +1292,13 @@
         }
       ],
       "finePrintGotchas": [
-        "Bonus is paid in PC Optimum points rather than direct cash.",
-        "Offer terms and point valuations are subject to President's Choice Bank discretion.",
-        "Must meet general eligibility requirements such as age and residency in Canada."
+        "Bonus is provided in PC Optimum points rather than direct cash.",
+        "Offer terms and point values are subject to change by President's Choice Bank."
       ],
-      "exitInstruction": "You may close your account at any time through customer support since there are no monthly fees or minimum hold periods.",
-      "lastVerifiedAt": "2026-12-27T01:11:55.266Z",
+      "exitInstruction": "You can close your account at any time with no penalty since there are no monthly fees or minimum balance requirements.",
+      "lastVerifiedAt": "2026-12-28T23:12:34.846Z",
       "verificationMethod": "live_html_ai",
-      "sourceHash": "c6d2e5077e4e2d93"
+      "sourceHash": "e47df4d92ae21853"
     },
     {
       "id": "webull-canada-deposit-bonus",
@@ -1365,7 +1364,7 @@
         "Internal transfers between Webull accounts do not count as new funding."
       ],
       "exitInstruction": "After the 180-day hold period is complete and the bonus is settled, you may withdraw funds or transfer the account out without penalty, though a standard outgoing transfer fee may apply.",
-      "lastVerifiedAt": "2026-12-27T01:11:47.859Z",
+      "lastVerifiedAt": "2026-12-28T23:12:33.411Z",
       "verificationMethod": "search_grounded_ai",
       "sourceHash": "71c6a31fbf84d26e"
     },
@@ -1376,19 +1375,19 @@
       "institutionColor": "#ff6a00",
       "country": "CA",
       "category": "brokerage",
-      "title": "Moomoo Canada Welcome Transfer Promotion (Up to $32,000)",
-      "accountName": "Moomoo Self-Directed Investing Account",
-      "summary": "Transfer an investment account of $10,000+ to earn a 1% cash bonus for holding assets, plus an optional 3% bonus for active trading.",
+      "title": "Moomoo Canada Transfer Rewards - 4% Match",
+      "accountName": "Moomoo Broking Account (TFSA, RRSP, FHSA, Margin, Cash)",
+      "summary": "Moomoo Canada offers a 4% match bonus on asset transfers into a new brokerage account, subject to minimum asset transfer thresholds and holding periods.",
       "promoUrl": "https://www.moomoo.com/ca",
-      "termsUrl": "https://www.moomoo.com/ca/support/topic11_101",
-      "headlineBonus": 100,
+      "termsUrl": null,
+      "headlineBonus": 400,
       "bonusType": "match_percent",
-      "bonusNote": "Headline bonus of $100 is the 1% 'hold' reward for a $10,000 transfer. An additional 3% ($300) can be earned via 'trading coupons' if you complete 50+ trades per month for 3 months. Total potential at $10k is $400. Scaling: $100k transfer = $900 hold bonus + $3,100 trading bonus ($4,000 total). Max bonus is $32,000 on $800k+.",
+      "bonusNote": "Computed as a 4% match on the minimum entry tier of $10,000 in transferred assets. Higher transfer tiers scale the bonus accordingly.",
       "monthlyFee": 0,
       "feeWaiverMinBalance": null,
       "introFeeFreeMonths": 0,
-      "minHoldMonths": 3,
-      "clawbackWindowMonths": 3,
+      "minHoldMonths": 6,
+      "clawbackWindowMonths": 6,
       "requiresDirectDeposit": false,
       "directDepositMinAmount": null,
       "directDepositMonths": null,
@@ -1396,53 +1395,44 @@
       "requiresBundleProduct": false,
       "minInvestedTransfer": 10000,
       "minCashDeposit": null,
-      "creditImpact": "soft",
+      "creditImpact": "none",
       "newCustomersOnly": true,
       "priorCustomerLookbackYears": null,
       "eligibleProvinces": "All of Canada",
-      "offerExpiresAt": "2027-01-31",
-      "payoutTimelineDays": 105,
+      "offerExpiresAt": null,
+      "payoutTimelineDays": 30,
       "requirements": [
         {
           "id": "open-account",
-          "label": "Open a Moomoo CA account",
-          "detail": "Register and open a new self-directed brokerage account (Cash, Margin, TFSA, or RRSP).",
+          "label": "Open a Moomoo account",
+          "detail": "Open a new Moomoo Financial Canada Inc. brokerage account.",
           "deadlineDays": null,
           "type": "open_account"
         },
         {
           "id": "transfer-assets",
-          "label": "Transfer $10,000+ in assets",
-          "detail": "Initiate an institutional transfer-in of at least $10,000 CAD from another financial institution.",
-          "deadlineDays": 60,
+          "label": "Transfer qualifying assets",
+          "detail": "Transfer a minimum of $10,000 in eligible stocks, ETFs, or cash from another institution.",
+          "deadlineDays": 30,
           "type": "transfer_assets"
         },
         {
           "id": "hold-assets",
-          "label": "Maintain balance for 90 days",
-          "detail": "Maintain the net asset value for 90 calendar days. A market fluctuation drop of up to 15-30% is typically permitted.",
-          "deadlineDays": 90,
+          "label": "Maintain asset balance",
+          "detail": "Keep the transferred assets and account open for at least 6 months.",
+          "deadlineDays": 180,
           "type": "hold_account"
-        },
-        {
-          "id": "active-trading",
-          "label": "Complete 50 trades per month (Optional)",
-          "detail": "To earn the additional 3% 'trading' portion of the bonus, you must complete 50+ transactions each month.",
-          "deadlineDays": 30,
-          "type": "other"
         }
       ],
       "finePrintGotchas": [
-        "The 4% headline is split: only 1% is a passive 'hold' bonus; the other 3% requires 50+ trades per month.",
-        "Rewards are issued as 'Cash Coupons' which must be activated in the app to be credited to the account.",
-        "Transfer must be an 'institutional transfer' (ACATS/Aton); simple cash deposits may fall under a different, lower-value 'Deposit' promo.",
-        "The holding period for higher tiers (e.g., $100k+) extends significantly, up to 24 months for the maximum reward.",
-        "Asset value is calculated as 'Net Assets' (Transfers in minus Withdrawals out)."
+        "Assets must be maintained in the account for the required holding period to avoid clawback.",
+        "Only net new transfers from external financial institutions qualify for the promotion.",
+        "Promotional terms, eligible instruments, and exact match calculations are subject to Moomoo Financial Canada Inc. specific campaign rules."
       ],
-      "exitInstruction": "Once the 90-day (or tier-specific) hold period concludes and coupons are unlocked/cashed, you can transfer assets out, but note that Moomoo does not typically reimburse outgoing transfer fees.",
-      "lastVerifiedAt": "2026-12-27T01:11:58.234Z",
-      "verificationMethod": "search_grounded_ai",
-      "sourceHash": "5768c581f39345e6"
+      "exitInstruction": "Maintain the required minimum balance and asset holdings for 6 full months before withdrawing funds or closing the account to ensure the bonus is fully secured.",
+      "lastVerifiedAt": "2026-12-28T23:13:24.316Z",
+      "verificationMethod": "live_html_ai",
+      "sourceHash": "decaa7074771b549"
     }
   ]
 }
